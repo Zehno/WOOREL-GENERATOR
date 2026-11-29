@@ -5722,7 +5722,7 @@ resetTimer();
  function decodePlanningCategories(details){const m=String(details||'').match(/\[\[WODFACTORY_CATEGORIES:([\s\S]*?)\]\]/);if(!m)return null;try{const a=JSON.parse(decodeURIComponent(m[1]));return Array.isArray(a)?a.filter(x=>categoryChoices.some(([v])=>v===x)):null;}catch(_){return null;}}
  function encodePlanningCategoryTypes(){return PLANNING_CATEGORY_TYPES_MARKER+encodeURIComponent(JSON.stringify(planningCategoryTypes))+']]';}
  function decodePlanningCategoryTypes(details){const m=String(details||'').match(/\[\[WODFACTORY_CATEGORY_TYPES:([\s\S]*?)\]\]/);if(!m)return {};try{const o=JSON.parse(decodeURIComponent(m[1]));return o&&typeof o==='object'&&!Array.isArray(o)?o:{ };}catch(_){return {};}}
- function stripPlanningCategories(details){return String(details||'').replace(/\n?\[\[WODFACTORY_CATEGORIES:[\s\S]*?\]\]/,'').replace(/\n?\[\[WODFACTORY_CATEGORY_TYPES:[\s\S]*?\]\]/,'').trim();}
+ function stripPlanningCategories(details){return String(details||'').replace(/\s*\[\[WODFACTORY_CATEGORIES:[\s\S]*?\]\]/g,'').replace(/\s*\[\[WODFACTORY_CATEGORY_TYPES:[\s\S]*?\]\]/g,'').trim();}
  function planningTypeBadges(item){const details=String(item?.details||''),selected=decodePlanningCategories(details)||[normalizeCategory(item?.category)],types=decodePlanningCategoryTypes(details);return selected.map(cat=>types[cat]||(cat===normalizeCategory(item?.category)?item?.session_type:'')).filter(Boolean);}
  function planningTypeBadgesMarkup(item){const values=planningTypeBadges(item);return values.length?`<div class="planning-card-badges">${values.map(v=>`<span class="planning-card-badge">${esc(v)}</span>`).join('')}</div>`:`<span class="planning-card-format">${esc(item?.session_type||categoryName(item?.category))}</span>`;}
  const specialtyChoices=[['HYROX','HYROX'],['CrossFit','CROSSFIT']];
@@ -6086,15 +6086,18 @@ resetTimer();
   $('planningWeekSelector').innerHTML=html+'</div>';
  }
  function planningCardExerciseText(details){
-  const blocks=decodePlanningBlocks(details);if(blocks?.length)return planningBlocksText(blocks);const standalone=decodeStandaloneForce(details);if(standalone?.length)return standalone.map(x=>`${x.group&&x.group!=='SOLO'?`[SUPERSET ${x.group}] `:''}${x.sets||3} x ${x.reps||8} ${x.name||'Exercice'}${x.load?` · ${x.load} kg`:''} · repos ${x.rest??90}s`).join('\n');
-  return stripPlanningBlocks(String(details||'')).split(/\r?\n/).map(line=>line.trim()).filter(line=>{
+  // Les marqueurs de catégories sont des métadonnées internes : ils ne doivent jamais
+  // être injectés dans le texte visible des cartes (hebdo, mensuel, annuel ou accueil).
+  const cleanDetails=stripPlanningCategories(String(details||''));
+  const blocks=decodePlanningBlocks(cleanDetails);if(blocks?.length)return planningBlocksText(blocks);const standalone=decodeStandaloneForce(cleanDetails);if(standalone?.length)return standalone.map(x=>`${x.group&&x.group!=='SOLO'?`[SUPERSET ${x.group}] `:''}${x.sets||3} x ${x.reps||8} ${x.name||'Exercice'}${x.load?` · ${x.load} kg`:''} · repos ${x.rest??90}s`).join('\n');
+  return stripPlanningBlocks(cleanDetails).split(/\r?\n/).map(line=>line.trim()).filter(line=>{
    if(!line)return false;
    if(/^(FORMAT\s*:|SOUS-FORMAT FOR TIME\s*:|TIME CAP\s*:|NOMBRE DE ROUNDS\s*:|REPOS APRÈS CHAQUE ROUND\s*:|DÉCLENCHEMENT TOUTES LES\s*:|SPECIALITÉ SÉANCE\s*:|MOUVEMENTS INTERMÉDIAIRES BEGIN|MOUVEMENTS INTERMÉDIAIRES END)/i.test(line))return false;
    return true;
   }).join('\n').trim();
  }
  function planningCardFormatSummary(details){
-  const raw=String(details||'');
+  const raw=stripPlanningCategories(String(details||''));
   const format=raw.match(/^FORMAT\s*:\s*(AMRAP|EMOM|TABATA|FOR TIME)\b/im)?.[1]?.toUpperCase();
   if(!format)return '';
   const get=label=>raw.match(new RegExp('^'+label+'\\s*:\\s*(.*)$','im'))?.[1]?.trim()||'';
