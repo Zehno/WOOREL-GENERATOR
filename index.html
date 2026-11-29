@@ -2345,7 +2345,7 @@ button:focus-visible{outline:2px solid #48b8e5 !important;outline-offset:2px !im
             <button class="manual-choice-btn" type="button" data-manual-choice="collection" data-value="ELODIE" aria-pressed="false">ELODIE ❤️</button>
           </div>
           <select id="manualWodCollection" class="hidden" aria-hidden="true" tabindex="-1"><option value="PERSONAL">MES WOD</option><option value="ELODIE">ELODIE ❤️</option></select>
-          <p class="small-note">Les séances d’Élodie restent séparées de ta bibliothèque personnelle.</p>
+          
         </div>
         <div class="field">
           <label>CATÉGORIE DU WOD</label>
@@ -2356,11 +2356,11 @@ button:focus-visible{outline:2px solid #48b8e5 !important;outline-offset:2px !im
             <button class="manual-choice-btn" type="button" data-manual-choice="category" data-value="WOD GIRL" aria-pressed="false">WOD GIRL</button>
           </div>
           <select id="manualWodCategory" class="hidden" aria-hidden="true" tabindex="-1"><option value="WOD">WOD</option><option value="HYROX">HYROX</option><option value="WOD HEROES">WOD HEROES</option><option value="WOD GIRL">WOD GIRL</option></select>
-          <p class="small-note">Choisis la catégorie dans laquelle classer ce WOD. La collection (MES WOD / ELODIE) reste indépendante.</p>
+          
         </div>
         <div class="field">
           <label><input type="checkbox" id="manualMultiBlock"> CRÉER UNE SÉANCE AVEC PLUSIEURS BLOCS</label>
-          <p class="small-note">Ajoute autant de blocs que nécessaire, avec un format et un temps de repos entre chaque bloc.</p>
+          
         </div>
         <div id="singleWodFields">
         <div class="field"><label>FORMAT</label>
@@ -2372,7 +2372,7 @@ button:focus-visible{outline:2px solid #48b8e5 !important;outline-offset:2px !im
           </div>
           <select id="manualWodFormat" class="hidden" aria-hidden="true" tabindex="-1"><option>AMRAP</option><option>EMOM</option><option>TABATA</option><option>FOR TIME</option></select>
         </div>
-        <div id="manualAmrapFields" class="field"><label for="manualAmrapDuration">DURÉE TOTALE (MM:SS)</label><input id="manualAmrapDuration" type="text" inputmode="numeric" value="20:00" placeholder="MM:SS (ex. 20:30)"><p class="small-note">Saisis MM:SS pour régler précisément la durée (ex. 12:30).</p></div>
+        <div id="manualAmrapFields" class="field"><label for="manualAmrapDuration">DURÉE TOTALE (MM:SS)</label><input id="manualAmrapDuration" type="text" inputmode="numeric" value="20:00" placeholder="MM:SS (ex. 20:30)"></div>
         <div id="manualEmomFields" class="hidden"><div class="grid">
           <div class="field"><label for="manualEmomDuration">DURÉE TOTALE (MM:SS)</label><input id="manualEmomDuration" type="text" inputmode="numeric" value="12:00" placeholder="MM:SS (ex. 12:30)"></div>
           <div class="field"><label for="manualEmomWork">TEMPS DE TRAVAIL PAR MINUTE (SECONDES)</label><input id="manualEmomWork" type="number" min="1" max="1200" value="40"></div>
@@ -2399,13 +2399,13 @@ button:focus-visible{outline:2px solid #48b8e5 !important;outline-offset:2px !im
           </div>
           <div class="panel hidden" id="manualFortimeIntermediateFields" style="margin:12px 0">
             <div class="field"><label for="manualFortimeTriggerInterval">DÉCLENCHEMENT TOUTES LES (MINUTES)</label><input id="manualFortimeTriggerInterval" type="number" min="1" step="1" value="5"></div>
-            <div class="field"><label for="manualFortimeIntermediateMoves">MOUVEMENT(S) INTERMÉDIAIRE(S)</label><textarea id="manualFortimeIntermediateMoves" rows="3" placeholder="20 Burpees&#10;30 Wall Balls"></textarea><p class="small-note">Ces mouvements se déclenchent toutes les X minutes, en complément du corps de séance.</p></div>
+            <div class="field"><label for="manualFortimeIntermediateMoves">MOUVEMENT(S) INTERMÉDIAIRE(S)</label><textarea id="manualFortimeIntermediateMoves" rows="3" placeholder="20 Burpees&#10;30 Wall Balls"></textarea></div>
           </div>
-          <p class="small-note" id="manualFortimeFormatHelp">FOR TIME SIMPLE : termine le WOD le plus vite possible. Mets le Time Cap à 0 pour un chrono sans limite.</p>
+          
         </div>
-        <div class="field"><label for="manualWodExercises">EXERCICES À EFFECTUER (UN EXERCICE PAR LIGNE)</label><textarea id="manualWodExercises" rows="7" required placeholder="15 Wall Balls&#10;12 Burpees&#10;10 Pull-ups"></textarea><div id="manualExerciseSuggestions" class="timer-exercise-suggestions" role="listbox" aria-label="Suggestions de mouvements" hidden></div><p class="small-note" id="manualExercisesHelp">Commence à écrire le nom d’un exercice : les mouvements correspondants s’affichent pour chaque ligne. AMRAP / FOR TIME : chaque ligne correspond à un exercice à réaliser, dans l’ordre.</p></div>
+        <div class="field"><label for="manualWodExercises">EXERCICES À EFFECTUER (UN EXERCICE PAR LIGNE)</label><textarea id="manualWodExercises" rows="7" required placeholder="15 Wall Balls&#10;12 Burpees&#10;10 Pull-ups"></textarea><div id="manualExerciseSuggestions" class="timer-exercise-suggestions" role="listbox" aria-label="Suggestions de mouvements" hidden></div></div>
         <div class="timer-demo-heading">DÉMONSTRATIONS DES EXERCICES</div>
-        <div id="manualDemoPreview" class="timer-demo-list" aria-live="polite"><p class="small-note">Les démonstrations des mouvements reconnus apparaîtront ici.</p></div>
+        <div id="manualDemoPreview" class="timer-demo-list" aria-live="polite"></div>
         </div>
         <div class="field"><label for="manualWodConsigne">CONSIGNE</label><textarea id="manualWodConsigne" rows="3" placeholder="Ex. : Garder une intensité régulière, respecter les amplitudes..."></textarea></div>
         <div id="multiBlockEditor" class="hidden">
@@ -2421,7 +2421,7 @@ button:focus-visible{outline:2px solid #48b8e5 !important;outline-offset:2px !im
   <div id="movementLibraryPanel" class="library-panel">
     <div class="panel">
       <h2>BIBLIOTHÈQUE DE MOUVEMENTS</h2>
-      <p class="small-note">Mouvements classés par famille : PUSH, PULL, LEGS, POIDS DE CORPS, PLYOMÉTRIE et ERGOMÈTRES, ainsi que KETTLEBELL et HALTÉROPHILIE. Chaque fiche indique le matériel, les muscles sollicités et renvoie vers sa source d’origine.</p>
+      
       <div class="grid">
         <div class="field"><label for="movementSearch">RECHERCHER</label><input id="movementSearch" placeholder="Nom français ou anglais..."></div>
         <div class="field"><label for="movementCategory">CATÉGORIE</label><select id="movementCategory"><option value="">Toutes</option><option>PUSH</option><option>PULL</option><option>LEGS</option><option>KETTLEBELL</option><option>HALTÉROPHILIE - CLEAN</option><option>HALTÉROPHILIE - SNATCH</option><option>POIDS DE CORPS</option><option>MED BALL</option><option>ERGOMÈTRES</option><option>PLYOMÉTRIE</option></select></div>
@@ -2704,15 +2704,15 @@ button:focus-visible{outline:2px solid #48b8e5 !important;outline-offset:2px !im
         <div class="panel hidden" id="fortimeIntermediateFields" style="margin:12px 0">
           <div class="field"><label for="fortimeTriggerInterval">DÉCLENCHEMENT TOUTES LES (MINUTES)</label><input id="fortimeTriggerInterval" type="number" min="1" step="1" value="5"></div>
           <div class="field"><label for="fortimeIntermediateMoves">MOUVEMENT(S) INTERMÉDIAIRE(S) — EN DEHORS DU CORPS DE SÉANCE</label><textarea id="fortimeIntermediateMoves" rows="3" placeholder="20 Burpees
-30 Wall Balls"></textarea><p class="small-note">Ces mouvements s'affichent à chaque déclenchement. Le chronomètre principal continue de tourner pendant leur réalisation.</p></div>
+30 Wall Balls"></textarea></div>
         </div>
-        <p class="small-note" id="fortimeFormatHelp">FOR TIME SIMPLE : termine le WOD le plus vite possible. Mets le Time Cap à 0 pour un chrono sans limite.</p>
+        
       </div>
       <div id="stopwatchSettings" class="hidden">
-        <p class="small-note">Chronomètre libre (Stopwatch) : compte vers le haut à partir de 00:00 sans limite de temps.</p>
+        
       </div>
       <div id="mixSettings" class="hidden">
-        <p class="small-note">Compose une séance avec deux blocs chronométrés. Tu peux choisir le même format deux fois ou mélanger AMRAP et EMOM.</p>
+        
         <div class="panel" style="margin:12px 0">
           <h3 style="margin-top:0">BLOC 1</h3>
           <div class="field"><label for="mixType1">TYPE DE WOD</label><select id="mixType1"><option value="AMRAP">AMRAP</option><option value="EMOM">EMOM</option></select></div>
@@ -2728,7 +2728,7 @@ button:focus-visible{outline:2px solid #48b8e5 !important;outline-offset:2px !im
           <div class="field hidden" id="mixWorkWrap2"><label for="mixWork2">TEMPS DE TRAVAIL PAR MINUTE (SECONDES)</label><input id="mixWork2" type="number" min="1" max="59" value="40"></div>
           <div class="field"><label for="mixExercises2">EXERCICES DU BLOC 2</label><textarea id="mixExercises2" rows="4" placeholder="10 Pull-ups&#10;15 Sit-ups"></textarea></div>
         </div>
-        <p class="small-note" id="mixTotalPreview">Durée totale : 37 min (repos compris).</p>
+        
       </div>
 
     </div>
@@ -2801,7 +2801,7 @@ button:focus-visible{outline:2px solid #48b8e5 !important;outline-offset:2px !im
     <div>
       <div class="planning-eyebrow">PRÉPARATION PHYSIQUE</div>
       <h2>PLANNING HEBDOMADAIRE</h2>
-      <div class="small-note">Organise tes entraînements et visualise ta semaine en un coup d’œil.</div>
+      
     </div>
     <button class="primary planning-main-add" id="planningAddSession" type="button">＋ AJOUTER UNE SÉANCE</button>
   </div>
@@ -2951,27 +2951,27 @@ button:focus-visible{outline:2px solid #48b8e5 !important;outline-offset:2px !im
           </div><select id="planningWodFortimeFormat" class="hidden" aria-hidden="true" tabindex="-1"><option value="simple">FOR TIME SIMPLE</option><option value="rft">ROUNDS CHRONOMÉTRÉ (RFT)</option><option value="rft-rest">RFT AVEC RÉCUPÉRATION</option><option value="intermediate">FOR TIME AVEC MOUVEMENT INTERMÉDIAIRE</option></select></div>
           <div class="planning-form-grid"><div class="field"><label for="planningWodFortimeCap">TIME CAP (MM:SS, 0:00 = SANS LIMITE)</label><input type="text" inputmode="numeric" id="planningWodFortimeCap" value="0:00" placeholder="MM:SS"></div></div>
           <div class="planning-form-grid hidden" id="planningWodFortimeRftFields"><div class="field"><label for="planningWodFortimeRounds">NOMBRE DE ROUNDS</label><input type="number" id="planningWodFortimeRounds" min="1" value="5"></div><div class="field hidden" id="planningWodFortimeRestField"><label for="planningWodFortimeRest">REPOS APRÈS CHAQUE ROUND (SECONDES)</label><input type="number" id="planningWodFortimeRest" min="0" value="60"></div></div>
-          <div class="panel hidden" id="planningWodFortimeIntermediateFields" style="margin:12px 0"><div class="field"><label for="planningWodFortimeTriggerInterval">DÉCLENCHEMENT TOUTES LES (MINUTES)</label><input type="number" id="planningWodFortimeTriggerInterval" min="1" step="1" value="5"></div><div class="field"><label for="planningWodFortimeIntermediateMoves">MOUVEMENT(S) INTERMÉDIAIRE(S)</label><textarea id="planningWodFortimeIntermediateMoves" rows="3" placeholder="20 Burpees&#10;30 Wall Balls"></textarea><p class="small-note">Ces mouvements se déclenchent toutes les X minutes, en complément du corps de séance.</p></div></div>
-          <p class="small-note" id="planningWodFortimeFormatHelp">FOR TIME SIMPLE : termine le WOD le plus vite possible. Mets le Time Cap à 0 pour un chrono sans limite.</p>
+          <div class="panel hidden" id="planningWodFortimeIntermediateFields" style="margin:12px 0"><div class="field"><label for="planningWodFortimeTriggerInterval">DÉCLENCHEMENT TOUTES LES (MINUTES)</label><input type="number" id="planningWodFortimeTriggerInterval" min="1" step="1" value="5"></div><div class="field"><label for="planningWodFortimeIntermediateMoves">MOUVEMENT(S) INTERMÉDIAIRE(S)</label><textarea id="planningWodFortimeIntermediateMoves" rows="3" placeholder="20 Burpees&#10;30 Wall Balls"></textarea></div></div>
+          
         </div>
-        <p class="small-note" id="planningWodFormatSummary">Les paramètres du format sélectionné seront repris dans le contenu de la séance.</p>
+        
       </div>
-      <div class="field hidden" id="planningWodSourceWrap"><label for="planningWodSource">CHOISIR DANS MA BIBLIOTHÈQUE DE WOD</label><select id="planningWodSource"><option value="">— CRÉATION MANUELLE —</option></select><p class="small-note">Sélectionne un WOD existant pour préremplir le contenu, ou laisse la création manuelle.</p></div>
+      <div class="field hidden" id="planningWodSourceWrap"><label for="planningWodSource">CHOISIR DANS MA BIBLIOTHÈQUE DE WOD</label><select id="planningWodSource"><option value="">— CRÉATION MANUELLE —</option></select></div>
       <div class="field"><label for="planningTitle">INTITULÉ DE LA SÉANCE</label><input id="planningTitle" maxlength="120" required placeholder="Ex. : VMA 10 × 400 m"></div>
       <div class="planning-form-grid"><div class="field"><label for="planningDuration">DURÉE PRÉVUE (MINUTES)</label><input type="number" id="planningDuration" min="0" max="1440" placeholder="Ex. : 60"></div><div class="field"><label>STATUT</label><div id="planningStatusButtons" class="planning-choice-group compact" role="group" aria-label="Statut de la séance"></div><select id="planningStatusSelect" class="hidden" aria-hidden="true" tabindex="-1"><option value="PLANNED">À FAIRE</option><option value="DONE">RÉALISÉE</option><option value="CANCELLED">ANNULÉE</option></select></div></div>
-      <div class="field" id="planningActualDurationWrap"><label for="planningActualDuration">DURÉE RÉELLE EFFECTUÉE (MINUTES)</label><input type="number" id="planningActualDuration" min="0" max="1440" placeholder="Ex. : 52"><p class="small-note">À renseigner lorsque la séance est réalisée. Cette durée alimentera les statistiques.</p></div>
-      <div class="field hidden" id="planningDistanceWrap"><label for="planningDistanceKm">DISTANCE RÉELLE — COURSE À PIED (KM)</label><input type="number" id="planningDistanceKm" min="0" max="500" step="0.01" placeholder="Ex. : 8.5"><p class="small-note" id="planningDistanceHelp">À renseigner pour toutes les séances de course à pied.</p></div>
+      <div class="field" id="planningActualDurationWrap"><label for="planningActualDuration">DURÉE RÉELLE EFFECTUÉE (MINUTES)</label><input type="number" id="planningActualDuration" min="0" max="1440" placeholder="Ex. : 52"></div>
+      <div class="field hidden" id="planningDistanceWrap"><label for="planningDistanceKm">DISTANCE RÉELLE — COURSE À PIED (KM)</label><input type="number" id="planningDistanceKm" min="0" max="500" step="0.01" placeholder="Ex. : 8.5"></div>
       <div class="field hidden" id="planningHrZonesWrap"><label>TEMPS PASSÉ DANS LES ZONES CARDIAQUES (MINUTES)</label><div class="hr-zone-inputs">
         <div class="field"><label for="planningHrZone1">Z1 · GRIS</label><input type="number" id="planningHrZone1" min="0" max="1440" step="1" value="0" placeholder="0"></div>
         <div class="field"><label for="planningHrZone2">Z2 · BLEU</label><input type="number" id="planningHrZone2" min="0" max="1440" step="1" value="0" placeholder="0"></div>
         <div class="field"><label for="planningHrZone3">Z3 · VERT</label><input type="number" id="planningHrZone3" min="0" max="1440" step="1" value="0" placeholder="0"></div>
         <div class="field"><label for="planningHrZone4">Z4 · ORANGE</label><input type="number" id="planningHrZone4" min="0" max="1440" step="1" value="0" placeholder="0"></div>
         <div class="field"><label for="planningHrZone5">Z5 · ROUGE</label><input type="number" id="planningHrZone5" min="0" max="1440" step="1" value="0" placeholder="0"></div>
-      </div><p class="small-note">Saisis les minutes de chaque zone (Garmin ou autre). Charge cardiovasculaire : Z1 ×1 · Z2 ×2 · Z3 ×3 · Z4 ×4 · Z5 ×5.</p></div>
-      <div class="field hidden" id="planningRpeWrap"><label for="planningSessionRpe">DIFFICULTÉ GLOBALE DE LA SÉANCE — RPE (1 À 10)</label><input type="number" id="planningSessionRpe" min="1" max="10" step="1" placeholder="Ex. : 8"><p class="small-note">À renseigner 20 à 30 minutes après un WOD, HYROX ou une séance de force. 1 = très facile · 10 = effort maximal. Charge globale = durée réelle (min) × RPE.</p></div>
-      <div id="planningStandaloneForceEditor" class="panel hidden" style="margin:12px 0"><div class="planning-force-head"><strong>PROGRAMME DE MUSCULATION</strong><button type="button" class="secondary" id="planningStandaloneForceAdd">+ AJOUTER UN EXERCICE</button></div><div id="planningStandaloneForceList"></div><p class="small-note">Renseigne les séries, répétitions, charge et temps de repos pour chaque exercice. Cette séance de musculation peut être planifiée indépendamment d’un WOD.</p></div>
-      <div class="field" id="planningDetailsWrap"><label for="planningDetails">CONTENU DE LA SÉANCE</label><textarea id="planningDetails" rows="7" placeholder="Échauffement, séries, répétitions, distances, allures, charges, récupération..."></textarea><div id="planningExerciseSuggestions" class="timer-exercise-suggestions" role="listbox" aria-label="Suggestions de mouvements" hidden></div><p class="small-note">Commence à saisir un mouvement (ex. Back Squat ou Rameur), puis sélectionne-le dans la bibliothèque. Les prescriptions comme 4x10, 80 kg ou 1000 m sont conservées.</p></div>
-      <div class="field planning-composite-toggle"><label><input type="checkbox" id="planningMultiBlockToggle"> CRÉER UNE SÉANCE AVEC PLUSIEURS BLOCS</label><p class="small-note">Compose une seule séance avec plusieurs blocs de musculation et/ou de WOD, dans l'ordre souhaité.</p></div>
+      </div></div>
+      <div class="field hidden" id="planningRpeWrap"><label for="planningSessionRpe">DIFFICULTÉ GLOBALE DE LA SÉANCE — RPE (1 À 10)</label><input type="number" id="planningSessionRpe" min="1" max="10" step="1" placeholder="Ex. : 8"></div>
+      <div id="planningStandaloneForceEditor" class="panel hidden" style="margin:12px 0"><div class="planning-force-head"><strong>PROGRAMME DE MUSCULATION</strong><button type="button" class="secondary" id="planningStandaloneForceAdd">+ AJOUTER UN EXERCICE</button></div><div id="planningStandaloneForceList"></div></div>
+      <div class="field" id="planningDetailsWrap"><label for="planningDetails">CONTENU DE LA SÉANCE</label><textarea id="planningDetails" rows="7" placeholder="Échauffement, séries, répétitions, distances, allures, charges, récupération..."></textarea><div id="planningExerciseSuggestions" class="timer-exercise-suggestions" role="listbox" aria-label="Suggestions de mouvements" hidden></div></div>
+      <div class="field planning-composite-toggle"><label><input type="checkbox" id="planningMultiBlockToggle"> CRÉER UNE SÉANCE AVEC PLUSIEURS BLOCS</label></div>
       <div id="planningMultiBlockEditor" class="panel hidden" style="margin:12px 0">
         <div id="planningMultiBlocksList"></div>
         <button class="secondary" type="button" id="planningAddBlock">＋ AJOUTER UN BLOC</button>
@@ -2995,7 +2995,7 @@ button:focus-visible{outline:2px solid #48b8e5 !important;outline-offset:2px !im
       <div class="field"><label for="vmaInput">TA VMA (KM/H)</label><input type="number" id="vmaInput" min="5" max="30" step="0.1" value="16.0" inputmode="decimal" placeholder="Ex. : 16.0"></div>
       <div class="field"><label for="vmaStep">INCRÉMENT DU TABLEAU</label><select id="vmaStep"><option value="5">Tous les 5 %</option><option value="1">Tous les 1 %</option><option value="2">Tous les 2 %</option><option value="10">Tous les 10 %</option></select></div>
     </div>
-    <p class="small-note">Modifie la VMA pour recalculer automatiquement toutes les vitesses et allures. La valeur est conservée sur cet appareil.</p>
+    
     <div class="vma-kpis">
       <div class="vma-kpi"><small>VMA DE RÉFÉRENCE</small><strong id="vmaKpiSpeed">16,0 km/h</strong></div>
       <div class="vma-kpi"><small>ALLURE À 100 % VMA</small><strong id="vmaKpiPace">3:45 /km</strong></div>
@@ -3005,7 +3005,7 @@ button:focus-visible{outline:2px solid #48b8e5 !important;outline-offset:2px !im
 
   <div class="panel" id="vmaTestsPanel">
     <h3 style="margin-top:0">TESTS DE TERRAIN — CALCUL DE VMA</h3>
-    <p class="small-note">Sélectionne ton test puis renseigne le résultat brut obtenu. Le calcul est effectué automatiquement ; les tests ne donnent pas tous une mesure strictement équivalente de la VMA.</p>
+    
     <div class="planning-form-grid">
       <div class="field">
         <label for="vmaTestType">TEST RÉALISÉ</label>
@@ -3030,11 +3030,11 @@ button:focus-visible{outline:2px solid #48b8e5 !important;outline-offset:2px !im
       <div class="vma-kpi"><small>ALLURE CORRESPONDANTE</small><strong id="vmaTestPace">—</strong></div>
       <div class="vma-kpi"><small>DONNÉE DU TEST</small><strong id="vmaTestRaw">—</strong></div>
     </div>
-    <p class="small-note" id="vmaTestExplanation" style="margin-top:12px">VAMEVAL : départ à 8 km/h, puis +0,5 km/h par palier d'une minute. La vitesse du dernier palier entièrement validé donne l'estimation de VMA.</p>
+    
     <div class="actions" style="margin-top:12px">
       <button class="primary" type="button" id="applyVmaTestBtn">UTILISER CE RÉSULTAT COMME VMA DE RÉFÉRENCE</button>
     </div>
-    <p class="small-note" id="vmaTestApplyNote">Le résultat sera reporté dans le champ « Ta VMA » et recalculera le tableau des allures.</p>
+    
   </div>
 
   <div class="panel">
@@ -3057,7 +3057,7 @@ button:focus-visible{outline:2px solid #48b8e5 !important;outline-offset:2px !im
           <tbody id="vmaTableBody"></tbody>
         </table>
       </div>
-      <p class="small-note" style="margin-top:12px">Repères indicatifs : les seuils physiologiques varient selon le profil, le protocole de test et la durée soutenable. Le pourcentage de VMA ne permet pas, à lui seul, de déterminer précisément les seuils lactiques ou la VO₂max. À affiner avec tes données de terrain et tes tests.</p>
+      
     </div>
   </div>
 </section>
@@ -3080,12 +3080,12 @@ button:focus-visible{outline:2px solid #48b8e5 !important;outline-offset:2px !im
       <div class="field">
         <label for="karvonenMax">FC MAXIMALE (BPM)</label>
         <input type="number" id="karvonenMax" min="100" max="240" step="1" value="196" inputmode="numeric">
-        <small class="small-note">Privilégie une FC max réellement observée lors d'un effort maximal ou d'un test adapté.</small>
+        
       </div>
       <div class="field">
         <label for="karvonenRest">FC AU REPOS (BPM)</label>
         <input type="number" id="karvonenRest" min="25" max="120" step="1" value="46" inputmode="numeric">
-        <small class="small-note">À mesurer au calme, idéalement au réveil, sur plusieurs jours.</small>
+        
       </div>
     </div>
     <div class="karvonen-result-grid">
@@ -3093,7 +3093,7 @@ button:focus-visible{outline:2px solid #48b8e5 !important;outline-offset:2px !im
       <div class="karvonen-kpi"><small>FC MAXIMALE UTILISÉE</small><strong id="karvonenMaxDisplay">196 bpm</strong></div>
       <div class="karvonen-kpi"><small>FC AU REPOS UTILISÉE</small><strong id="karvonenRestDisplay">46 bpm</strong></div>
     </div>
-    <p class="small-note" style="margin-top:12px">Valeurs initiales modifiables : vérifie-les avant d'utiliser les zones pour programmer tes séances.</p>
+    
   </div>
 
   <div class="panel">
@@ -3107,7 +3107,7 @@ button:focus-visible{outline:2px solid #48b8e5 !important;outline-offset:2px !im
       <div class="karvonen-kpi"><small>ZONE INDICATIVE</small><strong id="karvonenZone" class="karvonen-zone karvonen-z3">Z3 · Aérobie</strong></div>
       <div class="karvonen-kpi"><small>PLAGE DE TRAVAIL</small><strong id="karvonenRange">—</strong></div>
     </div>
-    <p class="small-note" id="karvonenInterpretation" style="margin-top:12px">Intensité indicative calculée avec la formule de Karvonen.</p>
+    <p class="small-note" id="karvonenInterpretation" style="margin-top:12px"></p>
   </div>
 
   <div class="panel">
@@ -3118,14 +3118,14 @@ button:focus-visible{outline:2px solid #48b8e5 !important;outline-offset:2px !im
         <tbody id="karvonenZonesBody"></tbody>
       </table>
     </div>
-    <p class="small-note" style="margin-top:12px">Les zones ci-dessous sont des repères pratiques basés sur le pourcentage de réserve cardiaque, pas des seuils physiologiques mesurés. Les frontières peuvent varier selon les méthodes de zonage et le profil de l'athlète.</p>
+    
   </div>
 
   <div class="panel">
     <h3 style="margin-top:0">4. COMPRENDRE LA FORMULE</h3>
     <div class="karvonen-formula">FC cible = FC repos + (% intensité × (FC max − FC repos))</div>
     <p>La formule de Karvonen utilise la <strong>fréquence cardiaque de réserve</strong> : FC maximale moins FC au repos. Elle tient donc compte de ta FC de repos, contrairement à un calcul simple en pourcentage de FC maximale.</p>
-    <p class="small-note">Exemple avec FC max 196 bpm, FC repos 46 bpm et intensité 70 % : 46 + (0,70 × 150) = 151 bpm.</p>
+    
   </div>
 
 </section>
@@ -3629,7 +3629,7 @@ function renderTimerWodRecap() {
         }).join("");
       }
     } else {
-      listEl.innerHTML = '<div class="small-note">Aucun mouvement renseigné.</div>';
+      listEl.innerHTML = '';
     }
   }
 
@@ -4234,7 +4234,7 @@ function getMovementDemoImageUrl(movement){
 function renderManualDemoPreview(){
  const container=document.getElementById('manualDemoPreview');if(!container)return;
  const lines=(document.getElementById('manualWodExercises')?.value||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
- if(!lines.length){container.innerHTML='<p class="small-note">Les démonstrations des mouvements reconnus apparaîtront ici.</p>';return;}
+ if(!lines.length){container.innerHTML='';return;}
  container.innerHTML=lines.map(line=>{
   const movement=findMovementForTimerLine(line);
   if(!movement)return `<div class="timer-demo-card"><strong>${escapeHTML(line)}</strong><div class="timer-demo-missing">Aucune démonstration trouvée dans la bibliothèque.</div></div>`;
@@ -4248,7 +4248,7 @@ function renderTimerDemoPreview() {
   if (!container) return;
   const lines = getExerciseLines();
   if (!lines.length) {
-    container.innerHTML = '<p class="small-note">Ajoute les exercices dans le WOD pour afficher leurs démonstrations.</p>';
+    container.innerHTML = '';
     return;
   }
   container.innerHTML = lines.map(line => {
@@ -5729,7 +5729,7 @@ resetTimer();
   const category=normalizeCategory($('planningCategory').value);
   const isRunning=category==='COURSE'||category==='WOD';
   $('planningDistanceWrap').classList.toggle('hidden',!isRunning);
-  $('planningDistanceHelp').textContent=category==='COURSE'?'À renseigner pour toutes les séances de course à pied (EF, seuil, VMA, AS 10 km, sortie longue, etc.).':'Pour une séance HYROX ou CrossFit, saisis uniquement les kilomètres réellement courus, sans compter les distances sur rameur, bike ou autres ergomètres.';
+  $('planningDistanceHelp').textContent='';
   const useRpe=['WOD','HYROX','FORCE'].includes(category);
   $('planningRpeWrap').classList.toggle('hidden',!useRpe||$('planningStatusSelect').value!=='DONE');
   renderChoiceButtons('planningCategoryButtons',categoryChoices,planningSelectedCategories.length?planningSelectedCategories:[$('planningCategory').value]);
@@ -5932,7 +5932,7 @@ resetTimer();
   let queue=[];items.forEach(ex=>{for(let n=0;n<Math.max(1,Number(ex.sets)||1);n++)queue.push({name:ex.name||'Exercice',reps:Number(ex.reps)||0,load:ex.load||'',rest:Math.max(0,Number(ex.rest)||0),set:n+1,total:Math.max(1,Number(ex.sets)||1)});});
   let index=0,phase='ready',setStarted=0,setElapsed=0,sessionStarted=0,sessionElapsed=0,interval=null,remaining=0,saving=false;
   let overlay=document.getElementById('strengthFlowOverlay');if(overlay)overlay.remove();
-  overlay=document.createElement('div');overlay.id='strengthFlowOverlay';overlay.className='strength-flow-overlay';overlay.innerHTML=`<div class="strength-flow-card"><div class="strength-flow-top"><span>CHRONOMÈTRE MUSCULATION</span><button type="button" id="strengthFlowClose" aria-label="Fermer">✕</button></div><h2 id="strengthFlowTitle"></h2><div class="strength-flow-progress" id="strengthFlowProgress"></div><div class="strength-flow-prescription" id="strengthFlowPrescription"></div><div class="strength-flow-clock" id="strengthFlowClock">00:00</div><div class="strength-flow-status" id="strengthFlowStatus">PRÊT À COMMENCER</div><div class="strength-flow-session-total">TEMPS TOTAL DE SÉANCE : <strong id="strengthFlowTotal">00:00</strong></div><button class="primary strength-flow-action" id="strengthFlowAction">DÉMARRER LA SÉRIE</button><p class="small-note">Le temps total démarre à la première série et inclut les temps de repos. À chaque fin de série, appuie sur « Série terminée » : le repos se lance puis la série suivante démarre automatiquement.</p></div>`;document.body.appendChild(overlay);
+  overlay=document.createElement('div');overlay.id='strengthFlowOverlay';overlay.className='strength-flow-overlay';overlay.innerHTML=`<div class="strength-flow-card"><div class="strength-flow-top"><span>CHRONOMÈTRE MUSCULATION</span><button type="button" id="strengthFlowClose" aria-label="Fermer">✕</button></div><h2 id="strengthFlowTitle"></h2><div class="strength-flow-progress" id="strengthFlowProgress"></div><div class="strength-flow-prescription" id="strengthFlowPrescription"></div><div class="strength-flow-clock" id="strengthFlowClock">00:00</div><div class="strength-flow-status" id="strengthFlowStatus">PRÊT À COMMENCER</div><div class="strength-flow-session-total">TEMPS TOTAL DE SÉANCE : <strong id="strengthFlowTotal">00:00</strong></div><button class="primary strength-flow-action" id="strengthFlowAction">DÉMARRER LA SÉRIE</button></div>`;document.body.appendChild(overlay);
   const $f=id=>overlay.querySelector('#'+id),fmt=s=>`${String(Math.floor(Math.max(0,s)/60)).padStart(2,'0')}:${String(Math.max(0,s)%60).padStart(2,'0')}`;
   function updateTotal(){if(sessionStarted)sessionElapsed=Math.floor((Date.now()-sessionStarted)/1000);$f('strengthFlowTotal').textContent=fmt(sessionElapsed);}
   function render(){const x=queue[index];$f('strengthFlowTitle').textContent=title;$f('strengthFlowProgress').textContent=phase==='done'?'TERMINÉ':`SÉRIE ${index+1} / ${queue.length}`;if(x)$f('strengthFlowPrescription').innerHTML=`<strong>${esc(x.name)}</strong><span>${x.reps||'—'} répétitions · ${x.load?esc(x.load)+' kg':'poids libre'} · Série ${x.set}/${x.total}</span>`;$f('strengthFlowClock').textContent=phase==='rest'?fmt(remaining):fmt(setElapsed);$f('strengthFlowStatus').textContent=phase==='ready'?'PRÊT À COMMENCER':phase==='work'?'SÉRIE EN COURS':phase==='rest'?'REPOS — PROCHAINE SÉRIE AUTOMATIQUE':phase==='saving'?'ENREGISTREMENT DE LA SÉANCE…':'SÉANCE TERMINÉE';$f('strengthFlowAction').textContent=phase==='ready'?'DÉMARRER LA SÉRIE':phase==='work'?'SÉRIE TERMINÉE':phase==='done'?'TERMINER':'REPOS EN COURS';$f('strengthFlowAction').disabled=phase==='rest'||phase==='done'||phase==='saving';updateTotal();}
