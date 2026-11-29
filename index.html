@@ -2240,6 +2240,69 @@ button:focus-visible{outline:2px solid #48b8e5 !important;outline-offset:2px !im
 
 <style>
 .planning-force-exercises{margin:12px 0;padding:12px;border:1px solid var(--border,#444);border-radius:12px}.planning-force-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.planning-force-row{display:grid;grid-template-columns:minmax(150px,2fr) repeat(5,minmax(75px,1fr)) auto;gap:8px;align-items:end;padding:10px 0;border-top:1px solid var(--border,#444)}.planning-force-visual{display:flex;align-items:center;gap:12px;margin:0 0 10px 0;padding:8px 10px;background:var(--panel2);border:1px solid var(--border);border-radius:9px;min-height:74px}.planning-force-visual img{width:88px;height:68px;object-fit:contain;background:#080e0a;border-radius:6px;flex:none}.planning-force-visual button{border:0;background:transparent;color:inherit;text-align:left;padding:0;cursor:pointer}.planning-force-visual strong{display:block;font-size:13px}.planning-force-visual small{display:block;color:var(--muted);margin-top:3px}.planning-force-visual-empty{color:var(--muted);font-size:12px;padding:8px 2px}.planning-force-row-wrap{border-top:1px solid var(--border,#444);padding:10px 0}.planning-force-row-wrap .planning-force-row{border:0;padding:0}.strength-flow-overlay{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.94);display:grid;place-items:center;padding:18px;color:white}.strength-flow-card{width:min(620px,100%);background:#17191d;border:1px solid #444;border-radius:18px;padding:24px;text-align:center}.strength-flow-top{display:flex;justify-content:space-between;color:#aaa;font-size:12px;letter-spacing:1px}.strength-flow-top button{background:transparent;color:white;border:0;font-size:24px}.strength-flow-card h2{font-size:clamp(22px,5vw,34px);margin:28px 0 8px}.strength-flow-progress,.strength-flow-status{color:#aaa;font-size:13px;letter-spacing:1px}.strength-flow-prescription{display:grid;gap:6px;margin:18px 0}.strength-flow-prescription strong{font-size:21px}.strength-flow-prescription span{color:#bbb}.strength-flow-clock{font-size:clamp(58px,15vw,90px);font-variant-numeric:tabular-nums;font-weight:800;margin:20px 0}.strength-flow-action{width:100%;margin:18px 0;padding:18px;font-size:17px}.strength-flow-action:disabled{opacity:.55}@media(max-width:650px){.planning-force-row{grid-template-columns:1fr 1fr}.planning-force-row .field:first-child{grid-column:1/-1}.planning-force-head{align-items:flex-start;flex-direction:column}}
+/* CHOIX D'INTERFACE — ordinateur classique / smartphone compact */
+.ui-mode-picker{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 18px}
+.ui-mode-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:84px;padding:10px 6px;border:1px solid var(--border);border-radius:10px;background:var(--panel2);color:var(--text);cursor:pointer}
+.ui-mode-choice>span{font-size:22px;line-height:1}
+.ui-mode-choice strong{font-size:10px;letter-spacing:.35px}
+.ui-mode-choice small{font-size:9px;color:var(--muted)}
+.ui-mode-choice.active{border-color:#35a9dc;background:rgba(53,169,220,.12);box-shadow:inset 0 0 0 1px rgba(53,169,220,.22)}
+.ui-mode-toggle{margin-right:108px;padding:7px 9px;border:1px solid var(--border);border-radius:7px;background:var(--panel2);color:var(--text);font-size:10px;font-weight:800;cursor:pointer}
+@media(max-width:550px){.ui-mode-toggle{margin-right:0;font-size:9px;padding:7px 8px}}
+body.ui-smartphone .planning-calendar-panel{padding:10px}
+body.ui-smartphone .planning-toolbar{gap:8px;margin-bottom:10px}
+body.ui-smartphone .planning-week-title>div{font-size:16px}
+body.ui-smartphone .planning-week-title>span{font-size:10px}
+body.ui-smartphone .planning-navigation{gap:4px}
+body.ui-smartphone .planning-navigation button{min-width:34px;min-height:34px;padding:6px 8px;font-size:14px}
+body.ui-smartphone .planning-kpis{gap:6px;margin-bottom:10px}
+body.ui-smartphone .planning-kpi{padding:8px 7px!important;border-radius:8px}
+body.ui-smartphone .planning-kpi span{font-size:8px}
+body.ui-smartphone .planning-kpi strong{font-size:18px;margin:4px 0 1px}
+body.ui-smartphone .planning-calendar-scroll{overflow:visible;padding:0;max-width:100%}
+body.ui-smartphone .planning-week{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;min-width:0;width:100%}
+body.ui-smartphone .planning-day-column{min-height:0;padding:8px;border-radius:9px}
+body.ui-smartphone .planning-column-head{padding:1px 1px 7px;margin-bottom:6px}
+body.ui-smartphone .planning-column-day{font-size:9px;letter-spacing:.5px}
+body.ui-smartphone .planning-column-date{font-size:16px;margin-top:1px}
+body.ui-smartphone .planning-column-add{width:26px;height:26px}
+body.ui-smartphone .planning-session{padding:8px!important;margin:5px 0!important;border-radius:7px}
+body.ui-smartphone .planning-card-top{gap:5px;margin-bottom:4px}
+body.ui-smartphone .planning-card-format,
+body.ui-smartphone .planning-card-badge{font-size:9px!important;line-height:1.2;padding:3px 6px}
+body.ui-smartphone .planning-session .planning-session-title{font-size:13px!important;line-height:1.25;margin:0 0 3px!important;letter-spacing:0}
+body.ui-smartphone .planning-card-specialty{font-size:9px;margin:0 0 4px}
+body.ui-smartphone .planning-card-format-summary{font-size:9px;padding:4px 6px;margin:0 0 4px}
+body.ui-smartphone .planning-session .planning-session-details{font-size:10px!important;line-height:1.35;margin-top:3px}
+body.ui-smartphone .planning-session .planning-session-actions{gap:5px;margin-top:6px}
+body.ui-smartphone .planning-session .planning-session-actions button{flex:0 0 29px;width:29px;height:29px;min-width:29px;border-radius:7px;font-size:13px}
+body.ui-smartphone .planning-legend{gap:8px;font-size:9px;margin-top:9px}
+body.ui-smartphone .planning-page-heading{align-items:center;gap:8px;margin:4px 0 10px}
+body.ui-smartphone .planning-page-heading h2{font-size:17px;margin:2px 0 4px}
+body.ui-smartphone .planning-main-add{padding:9px 11px;font-size:11px}
+body.ui-smartphone .panel{padding:11px!important}
+body.ui-smartphone .hub-welcome{padding:14px!important}
+body.ui-smartphone .hub-welcome h1{font-size:21px!important}
+body.ui-smartphone .hub-grid{gap:7px!important}
+body.ui-smartphone .hub-tile{min-height:96px!important;padding:10px!important}
+body.ui-smartphone .hub-tile-icon{width:32px!important;height:32px!important;flex-basis:32px!important;font-size:18px!important}
+body.ui-smartphone .hub-tile-copy strong{font-size:10px!important}
+body.ui-smartphone .hub-tile-copy small{font-size:9px!important}
+body.ui-smartphone .planning-form-grid{grid-template-columns:minmax(0,1fr)}
+body.ui-smartphone .planning-editor-heading{gap:7px;margin-bottom:10px}
+body.ui-smartphone .planning-force-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:380px){
+ body.ui-smartphone .hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body.ui-smartphone .hub-tile{min-height:90px!important}
+}
+@media(max-width:650px){
+ body.ui-smartphone .ui-mode-toggle{font-size:8px;padding:6px 7px}
+ body.ui-smartphone #appShell>header{padding-top:56px!important}
+ body.ui-smartphone main{padding:10px 9px calc(28px + env(safe-area-inset-bottom))!important}
+ body.ui-smartphone .planning-week-sidebar #planningWeekSelector{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+/* La vue ordinateur conserve la navigation et les cartes traditionnelles. */
+body.ui-computer .ui-mode-picker{display:grid}
 </style>
 </head>
 
@@ -2249,6 +2312,14 @@ button:focus-visible{outline:2px solid #48b8e5 !important;outline-offset:2px !im
   <div class="auth-card">
     <h1>LES WODs<span style="color:var(--green)">D'OREL</span></h1>
     <div class="muted">CONNEXION À TA BIBLIOTHÈQUE PRIVÉE</div>
+    <div class="ui-mode-picker" role="group" aria-label="Choisir l'interface">
+      <button type="button" class="ui-mode-choice" data-ui-mode="computer" aria-pressed="false">
+        <span aria-hidden="true">▣</span><strong>VUE ORDINATEUR</strong><small>Interface complète</small>
+      </button>
+      <button type="button" class="ui-mode-choice" data-ui-mode="smartphone" aria-pressed="false">
+        <span aria-hidden="true">▯</span><strong>VUE SMARTPHONE</strong><small>Interface compacte</small>
+      </button>
+    </div>
     <form id="loginForm">
       <div class="field">
         <label>ADRESSE E-MAIL</label>
@@ -2271,6 +2342,7 @@ button:focus-visible{outline:2px solid #48b8e5 !important;outline-offset:2px !im
   <div class="header-controls">
     <button class="install-btn hidden" id="installPwaBtn" type="button" title="Installer l'application">📲 INSTALLER</button>
     <button class="theme-btn" id="themeToggleBtn" type="button" title="Changer le thème">🌓 THÈME : SOMBRE</button>
+    <button class="ui-mode-toggle" id="uiModeToggle" type="button" title="Changer de présentation">▯ VUE SMARTPHONE</button>
     <button class="logout-button" id="logoutButton">DÉCONNEXION</button>
   </div>
 </header>
@@ -6326,6 +6398,36 @@ const authScreen = document.getElementById("authScreen");
 const appShell = document.getElementById("appShell");
 const authMessage = document.getElementById("authMessage");
 const loginButton = document.getElementById("loginButton");
+// Préférence d'interface : mémorisée localement sur cet appareil.
+function getPreferredUiMode() {
+  try {
+    const saved = localStorage.getItem("wodfactory_ui_mode");
+    if (saved === "computer" || saved === "smartphone") return saved;
+  } catch (_) {}
+  return window.matchMedia && window.matchMedia("(max-width: 760px)").matches ? "smartphone" : "computer";
+}
+function applyUiMode(mode, persist = true) {
+  const selected = mode === "smartphone" ? "smartphone" : "computer";
+  document.body.classList.toggle("ui-smartphone", selected === "smartphone");
+  document.body.classList.toggle("ui-computer", selected === "computer");
+  document.querySelectorAll("[data-ui-mode]").forEach(button => {
+    const active = button.dataset.uiMode === selected;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+  const toggle = document.getElementById("uiModeToggle");
+  if (toggle) toggle.textContent = selected === "smartphone" ? "▣ VUE ORDINATEUR" : "▯ VUE SMARTPHONE";
+  if (persist) {
+    try { localStorage.setItem("wodfactory_ui_mode", selected); } catch (_) {}
+  }
+}
+applyUiMode(getPreferredUiMode(), false);
+document.querySelectorAll("[data-ui-mode]").forEach(button => {
+  button.addEventListener("click", () => applyUiMode(button.dataset.uiMode));
+});
+document.getElementById("uiModeToggle")?.addEventListener("click", () => {
+  applyUiMode(document.body.classList.contains("ui-smartphone") ? "computer" : "smartphone");
+});
 // Les fonctions d’import PDF et de reconnaissance ont été retirées.
 
 function showLoggedOut(message = "") {
