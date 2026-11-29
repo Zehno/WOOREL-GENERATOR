@@ -3931,36 +3931,30 @@ let phase = "work";
 let cycle = 1;
 
 let audioContext = null;
-let audioResumePromise = null;
 
 // =======================================
-// SYSTEME AUDIO — initialisation et reprise fiables
+// SYSTEME AUDIO
 // =======================================
+
 function getAudioContext() {
-  if (!audioContext || audioContext.state === "closed") {
+  if (!audioContext) {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextClass) throw new Error("Audio non disponible sur ce navigateur.");
+
+    if (!AudioContextClass) {
+      throw new Error("Audio non disponible sur ce navigateur.");
+    }
+
     audioContext = new AudioContextClass();
-    audioMaster = null;
   }
+
+  if (audioContext.state === "suspended") {
+    audioContext.resume();
+  }
+
   return audioContext;
 }
 
-function ensureAudioRunning() {
-  let audio;
-  try { audio = getAudioContext(); }
-  catch (error) { console.warn("Signal sonore indisponible :", error); return Promise.resolve(false); }
-  if (audio.state === "running") return Promise.resolve(true);
-  if (!audioResumePromise) {
-    audioResumePromise = audio.resume()
-      .then(() => audio.state === "running")
-      .catch(error => { console.warn("Impossible de réactiver le son :", error); return false; })
-      .finally(() => { audioResumePromise = null; });
-  }
-  return audioResumePromise;
-}
-
-// Chaîne audio maître : compresseur + gain
+// Chaîne audio maître : compresseur + gain pour des sons forts et nets (même avec de la musique)
 let audioMaster = null;
 function getAudioMaster(audio) {
   if (!audioMaster || audioMaster.ctx !== audio) {
@@ -3975,66 +3969,47 @@ function getAudioMaster(audio) {
   return audioMaster.input;
 }
 
-function scheduleTone(audio, frequency, duration, opts = {}) {
-  if (!audio || audio.state !== "running") return;
-  const { type = "square", vol = 0.5, delay = 0 } = opts;
-  const t0 = audio.currentTime + delay;
-  const oscillator = audio.createOscillator();
-  const gain = audio.createGain();
-  oscillator.type = type;
-  oscillator.frequency.setValueAtTime(frequency, t0);
-  gain.gain.setValueAtTime(0.0001, t0);
-  gain.gain.exponentialRampToValueAtTime(vol, t0 + 0.01);
-  gain.gain.setValueAtTime(vol, t0 + Math.max(0.011, duration * 0.7));
-  gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
-  oscillator.connect(gain);
-  gain.connect(getAudioMaster(audio));
-  oscillator.start(t0);
-  oscillator.stop(t0 + duration + 0.02);
-}
-
+// playTone(fréquence, durée, {type, vol, delay}) — formes d'onde riches (square/sawtooth) = bien plus audibles qu'une sinusoïde
 function playTone(frequency = 880, duration = 0.35, opts = {}) {
-  let audio;
-  try { audio = getAudioContext(); }
-  catch (error) { console.warn("Signal sonore indisponible :", error); return; }
-  if (audio.state === "running") {
-    try { scheduleTone(audio, frequency, duration, opts); }
-    catch (error) { console.warn("Erreur de lecture audio :", error); }
-    return;
+  try {
+    const audio = getAudioContext();
+    if (audio.state !== "running") {
+      // Contexte encore suspendu (politique anti-autoplay) : on reprend, puis on joue
+      audio.resume().then(() => { if (audio.state === "running") playTone(frequency, duration, opts); }).catch(() => {});
+      return;
+    }
+    const { type = "square", vol = 0.5, delay = 0 } = opts;
+    const t0 = audio.currentTime + delay;
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
+    oscillator.type = type;
+    oscillator.frequency.setValueAtTime(frequency, t0);
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.exponentialRampToValueAtTime(vol, t0 + 0.01);
+    gain.gain.setValueAtTime(vol, t0 + Math.max(0.011, duration * 0.7));
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+    oscillator.connect(gain);
+    gain.connect(getAudioMaster(audio));
+    oscillator.start(t0);
+    oscillator.stop(t0 + duration + 0.02);
+  } catch (error) {
+    console.warn("Signal sonore indisponible :", error);
   }
-  // Si Safari/iOS a suspendu le contexte, on attend sa reprise avant de jouer.
-  ensureAudioRunning().then(ok => {
-    if (!ok) return;
-    try { scheduleTone(audio, frequency, duration, opts); }
-    catch (error) { console.warn("Erreur de lecture audio :", error); }
-  });
 }
 
-// Déblocage dans le geste utilisateur (indispensable sur Safari/iOS et certains mobiles).
+// Déblocage de l'audio dès la première interaction (clic, touche, toucher)
 function unlockAudio() {
   try {
     const audio = getAudioContext();
-    // Démarrer un buffer silencieux directement dans le geste utilisateur.
-    const buffer = audio.createBuffer(1, 1, audio.sampleRate || 22050);
-    const source = audio.createBufferSource();
-    const silentGain = audio.createGain();
-    silentGain.gain.value = 0;
-    source.buffer = buffer;
-    source.connect(silentGain);
-    silentGain.connect(audio.destination);
-    source.start(0);
-    ensureAudioRunning();
-  } catch (error) { console.warn("Déblocage audio impossible :", error); }
+    const buf = audio.createBuffer(1, 1, 22050);
+    const src = audio.createBufferSource();
+    src.buffer = buf; src.connect(audio.destination); src.start(0);
+    audio.resume();
+  } catch (e) {}
 }
 ["pointerdown", "click", "keydown", "touchstart"].forEach(ev =>
   document.addEventListener(ev, unlockAudio, { passive: true })
 );
-// Reprise lorsque l'utilisateur revient dans l'application. Certains navigateurs
-// exigent toutefois un nouveau toucher : le bouton de test permet alors de vérifier.
-document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) ensureAudioRunning();
-});
-window.addEventListener("pageshow", () => ensureAudioRunning());
 
 // ── VOCABULAIRE SONORE ──────────────────────────────────────────────
 // PRÉPARATION : cloche grave de mise en route (début des 10 s)
@@ -5613,25 +5588,22 @@ document.getElementById("themeToggleBtn")?.addEventListener("click", () => {
 // =======================================
 // 2. TEST AUDIO & MODALE QR CODE
 // =======================================
-document.getElementById("testAudioBtn")?.addEventListener("click", async () => {
-  const btn = document.getElementById("testAudioBtn");
-  const oldText = btn?.textContent || "TESTER LE SON";
-  unlockAudio();
-  const ready = await ensureAudioRunning();
-  if (!ready) {
-    if (btn) btn.textContent = "🔇 TOUCHE POUR AUTORISER LE SON";
-    setTimeout(() => { if (btn) btn.textContent = oldText; }, 3000);
-    return;
-  }
-  if (btn) btn.textContent = "🔊 SON ACTIVÉ !";
+document.getElementById("testAudioBtn")?.addEventListener("click", () => {
   // Démo : préparation → 3·2·1 → GO → mi-parcours → STOP → fin
   playStartBell();
-  [1, 2, 3].forEach(t => setTimeout(playCountBeep, t * 1000));
+  [[1,3],[2,4],[3,5]].forEach(([t,n])=>setTimeout(playCountBeep,t*1000));
   setTimeout(playGoSound, 4000);
   setTimeout(playMidpointTone, 5800);
   setTimeout(playStopSound, 7200);
   setTimeout(playEndSound, 8800);
-  setTimeout(() => { if (btn) btn.textContent = oldText; }, 2500);
+  const btn = document.getElementById("testAudioBtn");
+  if (btn) {
+    const oldText = btn.textContent;
+    let st = "?";
+    try { st = getAudioContext().state; } catch (e) { st = "indisponible"; }
+    btn.textContent = st === "running" ? "🔊 SON ACTIVÉ !" : `🔇 AUDIO : ${st}`;
+    setTimeout(() => { btn.textContent = oldText; }, 2500);
+  }
 });
 
 document.getElementById("closeQrModalBtn")?.addEventListener("click", () => {
