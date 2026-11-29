@@ -5729,7 +5729,7 @@ resetTimer();
   const category=normalizeCategory($('planningCategory').value);
   const isRunning=category==='COURSE'||category==='WOD';
   $('planningDistanceWrap').classList.toggle('hidden',!isRunning);
-  $('planningDistanceHelp').textContent='';
+  const distanceHelp=$('planningDistanceHelp'); if(distanceHelp) distanceHelp.textContent='';
   const useRpe=['WOD','HYROX','FORCE'].includes(category);
   $('planningRpeWrap').classList.toggle('hidden',!useRpe||$('planningStatusSelect').value!=='DONE');
   renderChoiceButtons('planningCategoryButtons',categoryChoices,planningSelectedCategories.length?planningSelectedCategories:[$('planningCategory').value]);
