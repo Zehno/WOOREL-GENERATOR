@@ -2477,7 +2477,7 @@ body.ui-computer .ui-mode-picker{display:grid}
             <div class="field" id="manualFortimeRestField"><label for="manualFortimeRest">REPOS APRÈS CHAQUE ROUND (SECONDES)</label><input id="manualFortimeRest" type="number" min="0" value="60"></div>
           </div>
           <div class="panel hidden" id="manualFortimeIntermediateFields" style="margin:12px 0">
-            <div class="field"><label for="manualFortimeTriggerInterval">DÉCLENCHEMENT TOUTES LES (MINUTES)</label><input id="manualFortimeTriggerInterval" type="number" min="1" step="1" value="5"></div>
+            <div class="field"><label for="manualFortimeTriggerInterval">DÉCLENCHEMENT TOUTES LES (SECONDES)</label><input id="manualFortimeTriggerInterval" type="number" min="1" step="1" value="300"></div>
             <div class="field"><label for="manualFortimeIntermediateMoves">MOUVEMENT(S) INTERMÉDIAIRE(S)</label><textarea id="manualFortimeIntermediateMoves" rows="3" placeholder="20 Burpees&#10;30 Wall Balls"></textarea></div>
           </div>
           
@@ -2781,7 +2781,7 @@ body.ui-computer .ui-mode-picker{display:grid}
           <div class="field"><label for="fortimeRest">REPOS APRÈS CHAQUE ROUND (SECONDES)</label><input id="fortimeRest" type="number" min="0" value="60"></div>
         </div>
         <div class="panel hidden" id="fortimeIntermediateFields" style="margin:12px 0">
-          <div class="field"><label for="fortimeTriggerInterval">DÉCLENCHEMENT TOUTES LES (MINUTES)</label><input id="fortimeTriggerInterval" type="number" min="1" step="1" value="5"></div>
+          <div class="field"><label for="fortimeTriggerInterval">DÉCLENCHEMENT TOUTES LES (SECONDES)</label><input id="fortimeTriggerInterval" type="number" min="1" step="1" value="300"></div>
           <div class="field"><label for="fortimeIntermediateMoves">MOUVEMENT(S) INTERMÉDIAIRE(S) — EN DEHORS DU CORPS DE SÉANCE</label><textarea id="fortimeIntermediateMoves" rows="3" placeholder="20 Burpees
 30 Wall Balls"></textarea></div>
         </div>
@@ -3031,7 +3031,7 @@ body.ui-computer .ui-mode-picker{display:grid}
           </div><select id="planningWodFortimeFormat" class="hidden" aria-hidden="true" tabindex="-1"><option value="simple">FOR TIME SIMPLE</option><option value="rft">ROUNDS CHRONOMÉTRÉ (RFT)</option><option value="rft-rest">RFT AVEC RÉCUPÉRATION</option><option value="intermediate">FOR TIME AVEC MOUVEMENT INTERMÉDIAIRE</option></select></div>
           <div class="planning-form-grid"><div class="field"><label for="planningWodFortimeCap">TIME CAP (MM:SS, 0:00 = SANS LIMITE)</label><input type="text" inputmode="numeric" id="planningWodFortimeCap" value="0:00" placeholder="MM:SS"></div></div>
           <div class="planning-form-grid hidden" id="planningWodFortimeRftFields"><div class="field"><label for="planningWodFortimeRounds">NOMBRE DE ROUNDS</label><input type="number" id="planningWodFortimeRounds" min="1" value="5"></div><div class="field hidden" id="planningWodFortimeRestField"><label for="planningWodFortimeRest">REPOS APRÈS CHAQUE ROUND (SECONDES)</label><input type="number" id="planningWodFortimeRest" min="0" value="60"></div></div>
-          <div class="panel hidden" id="planningWodFortimeIntermediateFields" style="margin:12px 0"><div class="field"><label for="planningWodFortimeTriggerInterval">DÉCLENCHEMENT TOUTES LES (MINUTES)</label><input type="number" id="planningWodFortimeTriggerInterval" min="1" step="1" value="5"></div><div class="field"><label for="planningWodFortimeIntermediateMoves">MOUVEMENT(S) INTERMÉDIAIRE(S)</label><textarea id="planningWodFortimeIntermediateMoves" rows="3" placeholder="20 Burpees&#10;30 Wall Balls"></textarea></div></div>
+          <div class="panel hidden" id="planningWodFortimeIntermediateFields" style="margin:12px 0"><div class="field"><label for="planningWodFortimeTriggerInterval">DÉCLENCHEMENT TOUTES LES (SECONDES)</label><input type="number" id="planningWodFortimeTriggerInterval" min="1" step="1" value="300"></div><div class="field"><label for="planningWodFortimeIntermediateMoves">MOUVEMENT(S) INTERMÉDIAIRE(S)</label><textarea id="planningWodFortimeIntermediateMoves" rows="3" placeholder="20 Burpees&#10;30 Wall Balls"></textarea></div></div>
           
         </div>
         
@@ -3623,7 +3623,7 @@ function beginEditWod(wod) {
     document.getElementById("manualFortimeFormat").value = cfg.format || "simple";
     document.getElementById("manualFortimeRounds").value = cfg.rounds ?? 5;
     document.getElementById("manualFortimeRest").value = cfg.rest_seconds ?? 60;
-    document.getElementById("manualFortimeTriggerInterval").value = cfg.trigger_interval_minutes ?? 5;
+    document.getElementById("manualFortimeTriggerInterval").value = cfg.trigger_interval_seconds ?? (Number(cfg.trigger_interval_minutes ?? 5) * 60);
     document.getElementById("manualFortimeIntermediateMoves").value = cfg.intermediate_moves || "";
   }
   document.getElementById("manualWodConsigne").value = wod.consigne || "";
@@ -3772,7 +3772,7 @@ function sendWodToTimer(wod) {
       if (cfg.time_cap_minutes != null) document.getElementById("fortimeLimit").value = cfg.time_cap_minutes;
       if (cfg.rounds != null) document.getElementById("fortimeRounds").value = cfg.rounds;
       if (cfg.rest_seconds != null) document.getElementById("fortimeRest").value = cfg.rest_seconds;
-      if (cfg.trigger_interval_minutes != null) document.getElementById("fortimeTriggerInterval").value = cfg.trigger_interval_minutes;
+      if (cfg.trigger_interval_seconds != null || cfg.trigger_interval_minutes != null) document.getElementById("fortimeTriggerInterval").value = cfg.trigger_interval_seconds ?? (Number(cfg.trigger_interval_minutes) * 60);
       if (cfg.intermediate_moves) document.getElementById("fortimeIntermediateMoves").value = cfg.intermediate_moves;
       updateFortimeFormatFields();
     }
@@ -4939,7 +4939,7 @@ function tick() {
 
     const fmt = document.getElementById("fortimeFormat")?.value || "simple";
     if (fmt === "intermediate") {
-      const every = Math.max(1, Number(document.getElementById("fortimeTriggerInterval").value) || 5) * 60;
+      const every = Math.max(1, Number(document.getElementById("fortimeTriggerInterval").value) || 300);
 
       // Décompte sonore 3 / 2 / 1 juste avant le déclenchement de la pénalité.
       // Le chronomètre continue de tourner pendant ce décompte.
@@ -5460,7 +5460,7 @@ document.getElementById("manualWodForm").addEventListener("submit", async event 
       timerConfig.rest_seconds = fortimeFormat === "rft-rest" ? Math.max(0, Number(document.getElementById("manualFortimeRest").value) || 0) : 0;
     }
     if (fortimeFormat === "intermediate") {
-      timerConfig.trigger_interval_minutes = Math.max(1, Number(document.getElementById("manualFortimeTriggerInterval").value) || 5);
+      timerConfig.trigger_interval_seconds = Math.max(1, Number(document.getElementById("manualFortimeTriggerInterval").value) || 300);
       timerConfig.intermediate_moves = document.getElementById("manualFortimeIntermediateMoves").value.trim();
     }
   }
@@ -5904,7 +5904,7 @@ resetTimer();
    $('planningWodFortimeFormat').value=cfg.format||'simple';
    $('planningWodFortimeCap').value=formatWodDurationInput(cfg.time_cap_seconds??Number(cfg.time_cap_minutes??wod.duration??0)*60);
    $('planningWodFortimeRounds').value=cfg.rounds??5;$('planningWodFortimeRest').value=cfg.rest_seconds??60;
-   $('planningWodFortimeTriggerInterval').value=cfg.trigger_interval_minutes??5;
+   $('planningWodFortimeTriggerInterval').value=cfg.trigger_interval_seconds??(Number(cfg.trigger_interval_minutes??5)*60);
    $('planningWodFortimeIntermediateMoves').value=cfg.intermediate_moves||'';
   }
   updatePlanningWodFormatFields();
@@ -5917,7 +5917,7 @@ resetTimer();
   const cap=get('TIME CAP');if(cap)$('planningWodFortimeCap').value=cap;
   const rounds=get('NOMBRE DE ROUNDS');if(rounds)$('planningWodFortimeRounds').value=rounds;
   const rest=get('REPOS APRÈS CHAQUE ROUND');if(rest)$('planningWodFortimeRest').value=parseInt(rest,10)||0;
-  const interval=get('DÉCLENCHEMENT TOUTES LES');if(interval)$('planningWodFortimeTriggerInterval').value=parseInt(interval,10)||5;
+  const interval=get('DÉCLENCHEMENT TOUTES LES');if(interval){const n=parseInt(interval,10);$('planningWodFortimeTriggerInterval').value=/minute/i.test(interval)?n*60:n;}
   const moves=raw.match(/MOUVEMENTS INTERMÉDIAIRES BEGIN\n([\s\S]*?)\nMOUVEMENTS INTERMÉDIAIRES END/i);
   if(moves)$('planningWodFortimeIntermediateMoves').value=moves[1].trim();
   updatePlanningWodFormatFields();
@@ -5933,7 +5933,7 @@ resetTimer();
    let text=`\n\nFORMAT : FOR TIME\nSOUS-FORMAT FOR TIME : ${fmt}\nTIME CAP : ${$('planningWodFortimeCap').value||'0:00'}`;
    if(fmt==='rft'||fmt==='rft-rest')text+=`\nNOMBRE DE ROUNDS : ${$('planningWodFortimeRounds').value||5}`;
    if(fmt==='rft-rest')text+=`\nREPOS APRÈS CHAQUE ROUND : ${$('planningWodFortimeRest').value||0}s`;
-   if(fmt==='intermediate')text+=`\nDÉCLENCHEMENT TOUTES LES : ${$('planningWodFortimeTriggerInterval').value||5} minutes\nMOUVEMENTS INTERMÉDIAIRES BEGIN\n${$('planningWodFortimeIntermediateMoves').value.trim()}\nMOUVEMENTS INTERMÉDIAIRES END`;
+   if(fmt==='intermediate')text+=`\nDÉCLENCHEMENT TOUTES LES : ${$('planningWodFortimeTriggerInterval').value||300} secondes\nMOUVEMENTS INTERMÉDIAIRES BEGIN\n${$('planningWodFortimeIntermediateMoves').value.trim()}\nMOUVEMENTS INTERMÉDIAIRES END`;
    return text;
   }
   return '';
@@ -6032,7 +6032,7 @@ resetTimer();
     if(sub==='rft'||sub==='rft-rest')timerConfig.rounds=Math.max(1,Number(get('NOMBRE DE ROUNDS'))||5);
     if(sub==='rft-rest')timerConfig.rest_seconds=Math.max(0,parseInt(get('REPOS APRÈS CHAQUE ROUND'),10)||0);
     if(sub==='intermediate'){
-     timerConfig.trigger_interval_minutes=Math.max(1,parseInt(get('DÉCLENCHEMENT TOUTES LES'),10)||5);
+     timerConfig.trigger_interval_seconds=Math.max(1,parseInt(get('DÉCLENCHEMENT TOUTES LES'),10)||300);
      const moves=details.match(/MOUVEMENTS INTERMÉDIAIRES BEGIN\n([\s\S]*?)\nMOUVEMENTS INTERMÉDIAIRES END/i);
      timerConfig.intermediate_moves=moves?.[1]?.trim()||'';
     }
@@ -6320,7 +6320,7 @@ resetTimer();
  function planningSpecialtyFromDetails(details){const match=String(details||'').match(/SPECIALITÉ SÉANCE\s*:\s*([^\n]+)/i);return match?match[1].trim():'';}
  function stripPlanningSpecialty(details){return String(details||'').replace(/\n?SPECIALITÉ SÉANCE\s*:\s*[^\n]*/i,'').trim();}
  function updateForceEditorVisibility(){const isForce=normalizeCategory($('planningCategory').value)==='FORCE',multi=$('planningMultiBlockToggle').checked;$('planningStandaloneForceEditor').classList.toggle('hidden',!isForce||multi);$('planningDetailsWrap').classList.toggle('hidden',multi||isForce);$('planningMultiBlockEditor').classList.toggle('hidden',!multi);}
- function openEditor(item=null){ editingId=item?.id||null; $('planningDeleteFromEditor').classList.toggle('hidden',!item?.id); $('planningEditorPanel').classList.remove('hidden'); $('planningEditorTitle').textContent=item?'MODIFIER LA SÉANCE':'AJOUTER UNE SÉANCE'; $('planningSessionId').value=item?.id||''; $('planningDate').value=item?.session_date||dateKey(selectedDate); $('planningCategory').value=normalizeCategory(item?.category||'COURSE'); planningSelectedCategories=(item?decodePlanningCategories(item.details||''):null)||[$('planningCategory').value]; if(!planningSelectedCategories.includes($('planningCategory').value))planningSelectedCategories.unshift($('planningCategory').value); planningCategoryTypes=item?decodePlanningCategoryTypes(item.details||''):{}; if(item?.session_type&&!planningCategoryTypes[normalizeCategory(item.category)])planningCategoryTypes[normalizeCategory(item.category)]=item.session_type; $('planningSpecialty').value=planningSpecialtyFromDetails(item?.details)||(specialtyChoices.some(([value])=>value===item?.session_type)?item.session_type:'Libre'); updateTypes(planningCategoryTypes[normalizeCategory($('planningCategory').value)]||(specialtyChoices.some(([value])=>value===item?.session_type)?'LIBRE':(item?.session_type||''))); if(!$('planningType').value) $('planningType').value=(typeOptions[$('planningCategory').value]||typeOptions.COURSE)[0]; $('planningTitle').value=item?.title||''; $('planningDuration').value=item?.duration_minutes??''; $('planningStatusSelect').value=item?.status||'PLANNED'; $('planningActualDuration').value=item?.actual_duration_minutes??''; $('planningActualDurationWrap').classList.toggle('hidden',$('planningStatusSelect').value!=='DONE'); $('planningDistanceKm').value=item?.distance_km??''; $('planningDistanceWrap').classList.toggle('hidden',normalizeCategory($('planningCategory').value)!=='COURSE'); [1,2,3,4,5].forEach(z=>$('planningHrZone'+z).value=Number(item?.['hr_zone_'+z+'_minutes']||0)); $('planningHrZonesWrap').classList.toggle('hidden',$('planningStatusSelect').value!=='DONE'); $('planningSessionRpe').value=item?.session_rpe??''; $('planningRpeWrap').classList.toggle('hidden',!(['WOD','HYROX','FORCE'].includes(normalizeCategory(item?.category||'COURSE')))||$('planningStatusSelect').value!=='DONE'); const savedPlanningBlocks=item?decodePlanningBlocks(item.details||''):null;const savedStandalone=item?decodeStandaloneForce(item.details||''):null;planningBlockDraft=savedPlanningBlocks||[];$('planningMultiBlockToggle').checked=!!savedPlanningBlocks;$('planningMultiBlockEditor').classList.toggle('hidden',!savedPlanningBlocks);$('planningDetails').value=stripPlanningCategories(stripStandaloneForce(stripPlanningSpecialty(stripPlanningBlocks(item?.details||''))));planningStandaloneForceDraft=savedStandalone||[];renderStandaloneForce(planningStandaloneForceDraft);if(savedPlanningBlocks)renderPlanningBlocks(savedPlanningBlocks);else renderPlanningBlocks([]);updateForceEditorVisibility();$('planningWodSourceWrap').classList.toggle('hidden',!!savedPlanningBlocks||normalizeCategory($('planningCategory').value)!=='WOD');$('planningSaveToLibrary').classList.toggle('hidden',!!savedPlanningBlocks||normalizeCategory($('planningCategory').value)!=='WOD'); if(item)loadPlanningWodConfigFromDetails(item.details||'');else{$('planningWodFortimeFormat').value='simple';$('planningWodFortimeCap').value='0:00';$('planningWodFortimeRounds').value=5;$('planningWodFortimeRest').value=60;$('planningWodFortimeTriggerInterval').value=5;$('planningWodFortimeIntermediateMoves').value='';updatePlanningWodFormatFields();} $('planningNotes').value=item?.notes||''; $('planningWodSource').value=item?.wod_id||''; $('planningFormStatus').textContent=''; $('planningSaveToLibrary').classList.toggle('hidden',normalizeCategory($('planningCategory').value)!=='WOD'); syncPlanningChoiceButtons();fillWodSelect();$('planningEditorPanel').scrollIntoView({behavior:'smooth',block:'start'}); }
+ function openEditor(item=null){ editingId=item?.id||null; $('planningDeleteFromEditor').classList.toggle('hidden',!item?.id); $('planningEditorPanel').classList.remove('hidden'); $('planningEditorTitle').textContent=item?'MODIFIER LA SÉANCE':'AJOUTER UNE SÉANCE'; $('planningSessionId').value=item?.id||''; $('planningDate').value=item?.session_date||dateKey(selectedDate); $('planningCategory').value=normalizeCategory(item?.category||'COURSE'); planningSelectedCategories=(item?decodePlanningCategories(item.details||''):null)||[$('planningCategory').value]; if(!planningSelectedCategories.includes($('planningCategory').value))planningSelectedCategories.unshift($('planningCategory').value); planningCategoryTypes=item?decodePlanningCategoryTypes(item.details||''):{}; if(item?.session_type&&!planningCategoryTypes[normalizeCategory(item.category)])planningCategoryTypes[normalizeCategory(item.category)]=item.session_type; $('planningSpecialty').value=planningSpecialtyFromDetails(item?.details)||(specialtyChoices.some(([value])=>value===item?.session_type)?item.session_type:'Libre'); updateTypes(planningCategoryTypes[normalizeCategory($('planningCategory').value)]||(specialtyChoices.some(([value])=>value===item?.session_type)?'LIBRE':(item?.session_type||''))); if(!$('planningType').value) $('planningType').value=(typeOptions[$('planningCategory').value]||typeOptions.COURSE)[0]; $('planningTitle').value=item?.title||''; $('planningDuration').value=item?.duration_minutes??''; $('planningStatusSelect').value=item?.status||'PLANNED'; $('planningActualDuration').value=item?.actual_duration_minutes??''; $('planningActualDurationWrap').classList.toggle('hidden',$('planningStatusSelect').value!=='DONE'); $('planningDistanceKm').value=item?.distance_km??''; $('planningDistanceWrap').classList.toggle('hidden',normalizeCategory($('planningCategory').value)!=='COURSE'); [1,2,3,4,5].forEach(z=>$('planningHrZone'+z).value=Number(item?.['hr_zone_'+z+'_minutes']||0)); $('planningHrZonesWrap').classList.toggle('hidden',$('planningStatusSelect').value!=='DONE'); $('planningSessionRpe').value=item?.session_rpe??''; $('planningRpeWrap').classList.toggle('hidden',!(['WOD','HYROX','FORCE'].includes(normalizeCategory(item?.category||'COURSE')))||$('planningStatusSelect').value!=='DONE'); const savedPlanningBlocks=item?decodePlanningBlocks(item.details||''):null;const savedStandalone=item?decodeStandaloneForce(item.details||''):null;planningBlockDraft=savedPlanningBlocks||[];$('planningMultiBlockToggle').checked=!!savedPlanningBlocks;$('planningMultiBlockEditor').classList.toggle('hidden',!savedPlanningBlocks);$('planningDetails').value=stripPlanningCategories(stripStandaloneForce(stripPlanningSpecialty(stripPlanningBlocks(item?.details||''))));planningStandaloneForceDraft=savedStandalone||[];renderStandaloneForce(planningStandaloneForceDraft);if(savedPlanningBlocks)renderPlanningBlocks(savedPlanningBlocks);else renderPlanningBlocks([]);updateForceEditorVisibility();$('planningWodSourceWrap').classList.toggle('hidden',!!savedPlanningBlocks||normalizeCategory($('planningCategory').value)!=='WOD');$('planningSaveToLibrary').classList.toggle('hidden',!!savedPlanningBlocks||normalizeCategory($('planningCategory').value)!=='WOD'); if(item)loadPlanningWodConfigFromDetails(item.details||'');else{$('planningWodFortimeFormat').value='simple';$('planningWodFortimeCap').value='0:00';$('planningWodFortimeRounds').value=5;$('planningWodFortimeRest').value=60;$('planningWodFortimeTriggerInterval').value=300;$('planningWodFortimeIntermediateMoves').value='';updatePlanningWodFormatFields();} $('planningNotes').value=item?.notes||''; $('planningWodSource').value=item?.wod_id||''; $('planningFormStatus').textContent=''; $('planningSaveToLibrary').classList.toggle('hidden',normalizeCategory($('planningCategory').value)!=='WOD'); syncPlanningChoiceButtons();fillWodSelect();$('planningEditorPanel').scrollIntoView({behavior:'smooth',block:'start'}); }
  function closeEditor(){ planningSelectedCategories=[];planningCategoryTypes={}; $('planningEditorPanel').classList.add('hidden'); $('planningSessionForm').reset();planningBlockDraft=[];planningStandaloneForceDraft=[];renderStandaloneForce([]);$('planningStandaloneForceEditor').classList.add('hidden');$('planningMultiBlockToggle').checked=false;$('planningMultiBlockEditor').classList.add('hidden');$('planningDetailsWrap').classList.remove('hidden');renderPlanningBlocks([]); $('planningSpecialty').value='Libre'; $('planningActualDurationWrap').classList.add('hidden'); $('planningDistanceWrap').classList.add('hidden'); $('planningDistanceKm').value=''; $('planningHrZonesWrap').classList.add('hidden'); $('planningRpeWrap').classList.add('hidden'); $('planningSessionRpe').value=''; syncPlanningChoiceButtons();editingId=null; }
  function fillWodSelect(){const select=$('planningWodSource');if(!select)return;const current=select.value;const list=(window.wods||[]).filter(w=>w.collection!=='ELODIE');select.innerHTML='<option value="">— CRÉATION MANUELLE —</option>'+list.map(w=>`<option value="${esc(w.id)}">${esc(w.name)} · ${esc(w.type)}</option>`).join('');if(current)select.value=current;}
  function renderHubToday(){const host=$('hubTodaySession');if(!host)return;const today=dateKey(new Date());const todays=(sessions||[]).filter(x=>x.session_date===today&&x.status!=='CANCELLED').sort((a,b)=>(a.created_at||'').localeCompare(b.created_at||''));if(!todays.length){host.innerHTML='<strong>SÉANCE DU JOUR</strong><span>Aucune séance prévue aujourd’hui.</span>';return;}host.innerHTML='<strong>SÉANCE'+(todays.length>1?'S':'')+' DU JOUR</strong>'+todays.map(x=>{const type=x.session_type||categoryName(x.category);const duration=x.duration_minutes?` · ${Number(x.duration_minutes)} min`:'';const status=x.status==='DONE'?' · Réalisée':' · À faire';const details=planningCardExerciseText(x.details);return `<span class="hub-session-item"><b>${esc(x.title||type)}</b> — ${esc(type)}${duration}${status}${details?`<span class="hub-session-meta">${esc(details.split(/\r?\n/).slice(0,2).join(' · '))}</span>`:''}</span>`;}).join('');}
