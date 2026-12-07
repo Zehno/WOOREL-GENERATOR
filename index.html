@@ -2239,6 +2239,28 @@ button:focus-visible{outline:2px solid #48b8e5 !important;outline-offset:2px !im
 .planning-block-card textarea{width:100%;min-height:90px}
 .planning-composite-toggle{padding:12px;border:1px solid var(--border,#303943);border-radius:10px}
 .planning-composite-toggle label{font-weight:700}
+
+/* ODOMETRE TAPIS — interface ordinateur et smartphone */
+.treadmill-hero{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin:16px 0}
+.treadmill-total-card{padding:24px;border:1px solid var(--border);border-radius:16px;background:linear-gradient(145deg,var(--panel),var(--card-bg));}
+.treadmill-total-label,.treadmill-kpi small{display:block;color:var(--muted);font-size:10px;font-weight:900;letter-spacing:1px}
+.treadmill-total-value{display:block;margin:10px 0 4px;font-size:clamp(34px,5vw,54px);font-weight:1000;line-height:1;letter-spacing:-1.5px;font-variant-numeric:tabular-nums}
+.treadmill-total-card p{margin:0;color:var(--muted);font-size:11px}
+.treadmill-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.treadmill-kpi{padding:17px;border:1px solid var(--border);border-radius:13px;background:var(--card-bg);min-width:0}
+.treadmill-kpi strong{display:block;margin-top:8px;font-size:clamp(20px,3vw,27px);font-weight:950;font-variant-numeric:tabular-nums}
+.treadmill-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.treadmill-form-grid .field{min-width:0}
+.treadmill-form-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.treadmill-history-list{display:grid;gap:8px}
+.treadmill-log-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--card-bg)}
+.treadmill-log-main strong{display:block;font-size:13px}.treadmill-log-main small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.treadmill-log-distance{font-size:16px;font-weight:950;white-space:nowrap;font-variant-numeric:tabular-nums}
+.treadmill-log-actions{display:flex;gap:5px}.treadmill-log-actions button{padding:7px 9px;font-size:10px}
+.treadmill-empty{padding:22px;text-align:center;border:1px dashed var(--border);border-radius:12px;color:var(--muted);font-size:12px}
+.treadmill-status{min-height:18px;margin-top:9px;color:var(--muted);font-size:11px}
+@media(max-width:760px){.treadmill-hero{grid-template-columns:1fr;gap:9px}.treadmill-total-card{padding:19px}.treadmill-kpi{padding:13px}.treadmill-form-grid{grid-template-columns:1fr 1fr;gap:9px}.treadmill-log-row{grid-template-columns:minmax(0,1fr) auto;gap:7px}.treadmill-log-actions{grid-column:1/-1;justify-content:flex-end}.treadmill-log-distance{font-size:14px}}
+@media(max-width:420px){.treadmill-form-grid{grid-template-columns:1fr}.treadmill-kpis{gap:7px}}
 </style>
 
 
@@ -2362,6 +2384,7 @@ body.ui-computer .ui-mode-picker{display:grid}
   <button class="tab" data-page="timer"><span class="tab-icon">◷</span><span class="tab-text">CHRONOMÈTRE</span></button>
   <button class="tab" data-page="historyPage"><span class="tab-icon">↺</span><span class="tab-text">HISTORIQUE</span></button>
   <button class="tab" data-page="karvonenPage"><span class="tab-icon">♥</span><span class="tab-text">FC KARVONEN</span></button>
+  <button class="tab" data-page="treadmillPage"><span class="tab-icon">◉</span><span class="tab-text">ODOMÈTRE TAPIS</span></button>
   <div class="sidebar-footer">PRÉPARATION · PERFORMANCE</div>
 </nav>
 
@@ -2401,6 +2424,7 @@ body.ui-computer .ui-mode-picker{display:grid}
       <span class="hub-tile-icon">♥</span><span class="hub-tile-copy"><strong>FRÉQUENCE CARDIAQUE</strong><small>Calculer tes zones d'entraînement avec la formule de Karvonen</small></span>
     </button>
   </div>
+  <button type="button" class="hub-tile" data-hub-page="treadmillPage"><span class="hub-tile-icon">◉</span><span class="hub-tile-copy"><strong>ODOMÈTRE TAPIS</strong><small>Kilométrage cumulé, séances et entretien de ton Atletica Flash.</small></span></button>
   <div class="hub-bottom-note">Toutes tes fonctionnalités existantes restent accessibles. Cet accueil est une nouvelle porte d’entrée : il ne remplace ni le planning, ni la bibliothèque, ni le chronomètre, ni l’historique.</div>
 </section>
 
@@ -3143,6 +3167,40 @@ body.ui-computer .ui-mode-picker{display:grid}
 </section>
 
 
+
+<!-- ODOMETRE TAPIS DE COURSE -->
+<section id="treadmillPage" class="page">
+  <div class="planning-page-heading"><div><div class="planning-eyebrow">SUIVI DU MATÉRIEL</div><h2>ODOMÈTRE — TAPIS DE COURSE</h2><p class="muted">Suivi indépendant des séances de course à pied du planning · Atletica Flash</p></div></div>
+  <div class="treadmill-hero">
+    <div class="treadmill-total-card"><span class="treadmill-total-label">KILOMÉTRAGE TOTAL DU TAPIS</span><strong class="treadmill-total-value" id="treadmillTotal">— km</strong><p id="treadmillBaselineLabel">Compteur depuis la mise en service</p></div>
+    <div class="treadmill-kpis">
+      <div class="treadmill-kpi"><small>CETTE SEMAINE</small><strong id="treadmillWeek">0,0 km</strong></div>
+      <div class="treadmill-kpi"><small>CE MOIS-CI</small><strong id="treadmillMonth">0,0 km</strong></div>
+      <div class="treadmill-kpi"><small>CETTE ANNÉE</small><strong id="treadmillYear">0,0 km</strong></div>
+      <div class="treadmill-kpi"><small>SÉANCES ENREGISTRÉES</small><strong id="treadmillCount">0</strong></div>
+    </div>
+  </div>
+  <div class="panel">
+    <h3 style="margin-top:0">AJOUTER UNE SÉANCE</h3>
+    <form id="treadmillLogForm">
+      <div class="treadmill-form-grid">
+        <div class="field"><label for="treadmillDistance">DISTANCE (KM)</label><input id="treadmillDistance" type="number" min="0.01" max="300" step="0.01" placeholder="Ex. 8,5" required inputmode="decimal"></div>
+        <div class="field"><label for="treadmillDate">DATE</label><input id="treadmillDate" type="date" required></div>
+        <div class="field"><label for="treadmillDuration">DURÉE (MINUTES, FACULTATIF)</label><input id="treadmillDuration" type="number" min="1" max="600" step="1" placeholder="Ex. 45" inputmode="numeric"></div>
+        <div class="field"><label for="treadmillNotes">NOTE (FACULTATIF)</label><input id="treadmillNotes" type="text" maxlength="180" placeholder="EF, seuil, fractionné…"></div>
+      </div>
+      <div class="treadmill-form-actions"><button class="primary" type="submit" id="treadmillSaveBtn">＋ ENREGISTRER LA SÉANCE</button><button type="button" class="secondary hidden" id="treadmillCancelEdit">ANNULER</button></div>
+      <div class="treadmill-status" id="treadmillStatus" role="status"></div>
+    </form>
+  </div>
+  <div class="panel">
+    <h3 style="margin-top:0">COMPTEUR INITIAL</h3>
+    <p class="muted" style="font-size:11px">Indique le kilométrage déjà affiché sur ton tapis au moment où tu commences à utiliser cet odomètre. Laisse 0 si le tapis est neuf.</p>
+    <div class="treadmill-form-actions"><div class="field" style="max-width:220px;flex:1"><label for="treadmillBaseline">KILOMÉTRAGE DE DÉPART (KM)</label><input id="treadmillBaseline" type="number" min="0" max="1000000" step="0.1" value="0" inputmode="decimal"></div><button type="button" class="secondary" id="treadmillSaveBaseline">ENREGISTRER LE COMPTEUR</button></div>
+  </div>
+  <div class="panel"><div class="planning-section-heading"><h3>HISTORIQUE DES SÉANCES</h3><span class="muted" id="treadmillHistoryCount">0 séance</span></div><div class="treadmill-history-list" id="treadmillHistory"><div class="treadmill-empty">Chargement de l'historique…</div></div></div>
+  <div class="panel"><h3 style="margin-top:0">ENTRETIEN DU TAPIS</h3><p class="muted" style="font-size:11px">Le kilométrage total sert de repère pour suivre l'entretien. Respecte en priorité la notice Atletica pour la fréquence et le type de lubrifiant.</p><div class="treadmill-kpis"><div class="treadmill-kpi"><small>DERNIÈRE LUBRIFICATION</small><strong id="treadmillLastService" style="font-size:16px">Non renseignée</strong></div><div class="treadmill-kpi"><small>KM DEPUIS LUBRIFICATION</small><strong id="treadmillSinceService">— km</strong></div></div><div class="treadmill-form-actions"><button type="button" class="secondary" id="treadmillMarkService">✓ NOTER UNE LUBRIFICATION AUJOURD'HUI</button></div></div>
+</section>
 
 <!-- CALCULATEUR FC KARVONEN -->
 <section id="karvonenPage" class="page">
@@ -6397,6 +6455,36 @@ Le WOD enregistré dans la bibliothèque ne sera pas supprimé.`))return;del.dis
 })();
 </script>
 
+<script>
+// Interface de l'odomètre : saisie, historique, agrégats et entretien.
+(()=>{
+ const $=id=>document.getElementById(id); if(!$('treadmillPage')) return;
+ let logs=[],baseline=0,service=null,editingId=null;
+ const fmt=n=>Number(n||0).toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:2});
+ const dateISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+ const dateLabel=v=>v?new Date(v+'T12:00:00').toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric'}):'Date inconnue';
+ const monday=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-(x.getDay()+6)%7);return x;};
+ function render(){
+  const total=baseline+logs.reduce((a,x)=>a+Number(x.distance_km||0),0),now=new Date(),wk=monday(now),weekStart=wk.getFullYear()+'-'+String(wk.getMonth()+1).padStart(2,'0')+'-'+String(wk.getDate()).padStart(2,'0'),month=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0'),year=String(now.getFullYear());
+  const sum=fn=>logs.filter(fn).reduce((a,x)=>a+Number(x.distance_km||0),0);
+  $('treadmillTotal').textContent=fmt(total)+' km';$('treadmillWeek').textContent=fmt(sum(x=>x.session_date>=weekStart))+' km';$('treadmillMonth').textContent=fmt(sum(x=>String(x.session_date).startsWith(month)))+' km';$('treadmillYear').textContent=fmt(sum(x=>String(x.session_date).startsWith(year)))+' km';$('treadmillCount').textContent=String(logs.length);$('treadmillBaseline').value=baseline;$('treadmillBaselineLabel').textContent='Compteur initial : '+fmt(baseline)+' km';
+  $('treadmillHistoryCount').textContent=logs.length+' séance'+(logs.length>1?'s':'');
+  $('treadmillHistory').innerHTML=logs.length?logs.map(x=>`<div class="treadmill-log-row"><div class="treadmill-log-main"><strong>${dateLabel(x.session_date)}${x.notes?' · '+esc(x.notes):''}</strong><small>${x.duration_minutes?esc(x.duration_minutes)+' min · ':''}${x.duration_minutes&&Number(x.distance_km)>0?(Number(x.distance_km)/(Number(x.duration_minutes)/60)).toFixed(1).replace('.',',')+' km/h moyen':''}</small></div><div class="treadmill-log-distance">${fmt(x.distance_km)} km</div><div class="treadmill-log-actions"><button type="button" class="secondary" data-treadmill-edit="${x.id}">MODIFIER</button><button type="button" class="danger" data-treadmill-delete="${x.id}">×</button></div></div>`).join(''):'<div class="treadmill-empty">Aucune séance enregistrée pour le moment.</div>';
+  $('treadmillLastService').textContent=service?dateLabel(service.session_date):'Non renseignée';$('treadmillSinceService').textContent=service?fmt(logs.filter(x=>x.session_date>=service.session_date).reduce((a,x)=>a+Number(x.distance_km||0),0))+' km':'— km';
+ }
+ function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ function status(msg,error=false){$('treadmillStatus').textContent=msg;$('treadmillStatus').style.color=error?'#ef7777':'var(--muted)';}
+ window.refreshTreadmillOdometer=async function(){try{const d=await window.loadTreadmillData();logs=d.logs||[];baseline=Number(d.baseline||0);service=d.service;render();}catch(e){status('Chargement impossible : '+e.message,true);$('treadmillHistory').innerHTML='<div class="treadmill-empty">Impossible de charger les données. Vérifie que la table treadmill_logs a bien été créée dans Supabase.</div>';}};
+ $('treadmillDate').value=dateISO();
+ $('treadmillLogForm').addEventListener('submit',async e=>{e.preventDefault();const distance=Number($('treadmillDistance').value),duration=$('treadmillDuration').value?Number($('treadmillDuration').value):null,date=$('treadmillDate').value;if(!(distance>0)||distance>300||!date){status('Renseigne une distance valide et une date.',true);return;}const payload={entry_type:'session',distance_km:distance,session_date:date,duration_minutes:duration,notes:$('treadmillNotes').value.trim()||null};$('treadmillSaveBtn').disabled=true;try{await window.saveTreadmillLog(payload,editingId);$('treadmillLogForm').reset();$('treadmillDate').value=dateISO();editingId=null;$('treadmillSaveBtn').textContent='＋ ENREGISTRER LA SÉANCE';$('treadmillCancelEdit').classList.add('hidden');status('Séance enregistrée.');await window.refreshTreadmillOdometer();}catch(err){status('Enregistrement impossible : '+err.message,true);}finally{$('treadmillSaveBtn').disabled=false;}});
+ $('treadmillHistory').addEventListener('click',async e=>{const edit=e.target.closest('[data-treadmill-edit]'),del=e.target.closest('[data-treadmill-delete]');if(edit){const x=logs.find(a=>a.id===edit.dataset.treadmillEdit);if(!x)return;editingId=x.id;$('treadmillDistance').value=x.distance_km;$('treadmillDate').value=x.session_date;$('treadmillDuration').value=x.duration_minutes||'';$('treadmillNotes').value=x.notes||'';$('treadmillSaveBtn').textContent='ENREGISTRER LES MODIFICATIONS';$('treadmillCancelEdit').classList.remove('hidden');$('treadmillDistance').focus();return;}if(del){const x=logs.find(a=>a.id===del.dataset.treadmillDelete);if(!x||!confirm('Supprimer cette séance de '+fmt(x.distance_km)+' km ?'))return;try{await window.deleteTreadmillLog(x.id);await window.refreshTreadmillOdometer();status('Séance supprimée.');}catch(err){status('Suppression impossible : '+err.message,true);}}});
+ $('treadmillCancelEdit').addEventListener('click',()=>{$('treadmillLogForm').reset();$('treadmillDate').value=dateISO();editingId=null;$('treadmillSaveBtn').textContent='＋ ENREGISTRER LA SÉANCE';$('treadmillCancelEdit').classList.add('hidden');status('Modification annulée.');});
+ $('treadmillSaveBaseline').addEventListener('click',async()=>{const v=Number($('treadmillBaseline').value);if(!Number.isFinite(v)||v<0){status('Kilométrage initial invalide.',true);return;}try{await window.saveTreadmillSetting('baseline',{distance_km:v,notes:'Compteur initial'});await window.refreshTreadmillOdometer();status('Compteur initial enregistré.');}catch(e){status('Impossible d’enregistrer le compteur : '+e.message,true);}});
+ $('treadmillMarkService').addEventListener('click',async()=>{try{await window.saveTreadmillSetting('service',{distance_km:0,session_date:dateISO(),notes:'Lubrification'});await window.refreshTreadmillOdometer();status('Lubrification enregistrée.');}catch(e){status('Impossible d’enregistrer l’entretien : '+e.message,true);}});
+ document.addEventListener('click',e=>{if(e.target.closest('[data-page="treadmillPage"],[data-hub-page="treadmillPage"]'))window.refreshTreadmillOdometer?.();});
+})();
+</script>
+
 <script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
@@ -6405,6 +6493,36 @@ const SUPABASE_URL = "https://tfaarrfjmaaxauzrratx.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_xOrQfokHftTW1czGvoCtDg_kupMXCEQ";
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+// Odomètre Atletica Flash — données privées par utilisateur (RLS Supabase).
+window.loadTreadmillData = async function() {
+  const {data:logs,error}=await supabase.from('treadmill_logs').select('*').order('session_date',{ascending:false}).order('created_at',{ascending:false});
+  if(error) throw error;
+  const {data:settings,error:settingsError}=await supabase.from('treadmill_logs').select('*').eq('entry_type','baseline').maybeSingle();
+  if(settingsError) throw settingsError;
+  const {data:service,error:serviceError}=await supabase.from('treadmill_logs').select('*').eq('entry_type','service').maybeSingle();
+  if(serviceError) throw serviceError;
+  return {logs:(logs||[]).filter(x=>x.entry_type==='session'),baseline:settings?.distance_km||0,service:service||null};
+};
+window.saveTreadmillLog = async function(payload,id=null) {
+  const {data:{user},error:userError}=await supabase.auth.getUser();
+  if(userError||!user) throw new Error('Connexion expirée. Reconnecte-toi.');
+  let q=id ? supabase.from('treadmill_logs').update(payload).eq('id',id).eq('user_id',user.id) : supabase.from('treadmill_logs').insert({...payload,user_id:user.id});
+  const {data,error}=await q.select('*').single(); if(error) throw error; return data;
+};
+window.deleteTreadmillLog = async function(id) {
+  const {data:{user},error:userError}=await supabase.auth.getUser(); if(userError||!user) throw new Error('Connexion expirée.');
+  const {error}=await supabase.from('treadmill_logs').delete().eq('id',id).eq('user_id',user.id); if(error) throw error;
+};
+window.saveTreadmillSetting = async function(entryType,payload) {
+  const {data:{user},error:userError}=await supabase.auth.getUser(); if(userError||!user) throw new Error('Connexion expirée.');
+  const {data:existing,error:readError}=await supabase.from('treadmill_logs').select('id').eq('user_id',user.id).eq('entry_type',entryType).maybeSingle();
+  if(readError) throw readError;
+  const values={...payload,user_id:user.id,entry_type:entryType,session_date:payload.session_date||(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})()};
+  const query=existing ? supabase.from('treadmill_logs').update(values).eq('id',existing.id).eq('user_id',user.id) : supabase.from('treadmill_logs').insert(values);
+  const {data,error}=await query.select('*').single(); if(error) throw error; return data;
+};
+
 
 // Planning SPORT : table dédiée, isolée par utilisateur via RLS.
 window.recordCompletedWod = async function(result) {
@@ -6973,6 +7091,7 @@ async function showLoggedIn() {
   try {
     await loadWodsFromSupabase();
     if (window.refreshSportPlanning) await window.refreshSportPlanning();
+    if (window.refreshTreadmillOdometer) await window.refreshTreadmillOdometer();
     await clearDuplicateGirlHeroConsignes();
     await importCrossfitHeroWods();
     await importCrossfitGirlsWods();
