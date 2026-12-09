@@ -6037,7 +6037,7 @@ resetTimer();
      planningSelectedCategories=planningSelectedCategories.filter(x=>x!==value);
      if($('planningCategory').value===value)$('planningCategory').value=planningSelectedCategories[planningSelectedCategories.length-1];
     }else{planningSelectedCategories.push(value);$('planningCategory').value=value;}
-    const primary=normalizeCategory($('planningCategory').value);updateTypes(planningCategoryTypes[primary]||'');$('planningSaveToLibrary').classList.toggle('hidden',primary!=='WOD');
+    const primary=normalizeCategory($('planningCategory').value);updateTypes(planningCategoryTypes[primary]||'');updateForceEditorVisibility();$('planningSaveToLibrary').classList.toggle('hidden',primary!=='WOD');
    }else if(button.parentElement.id==='planningSpecialtyButtons'){
     $('planningSpecialty').value=value;
    }else if(button.parentElement.id==='planningTypeButtons'){
