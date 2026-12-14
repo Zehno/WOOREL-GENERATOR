@@ -3706,6 +3706,7 @@ function resetManualWodEditor() {
   syncManualWodChoiceButtons();
   syncManualWodChoiceButtons();
   document.getElementById("manualMultiBlock").checked = false;
+  document.getElementById("manualWodExercises").required = true;
   document.getElementById("singleWodFields").classList.remove("hidden");
   document.getElementById("multiBlockEditor").classList.add("hidden");
   renderMultiBlocks([]);
@@ -5487,6 +5488,9 @@ document.getElementById("manualMultiBlock").addEventListener("change", e => {
   const multi=e.target.checked;
   document.getElementById("singleWodFields").classList.toggle("hidden",multi);
   document.getElementById("multiBlockEditor").classList.toggle("hidden",!multi);
+  // Un champ required masqué bloque la soumission HTML native du formulaire.
+  // En mode multi-blocs, la validation des exercices est faite par le submit handler.
+  document.getElementById("manualWodExercises").required = !multi;
   if(multi && !multiBlockDraft.length) renderMultiBlocks([{type:"AMRAP",duration:20,exercises:"",rest_after:5},{type:"EMOM",duration:12,work:40,exercises:"",rest_after:0}]);
 });
 document.getElementById("addMultiBlock").addEventListener("click",()=>{
