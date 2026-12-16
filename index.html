@@ -2375,6 +2375,36 @@ body.ui-computer .ui-mode-picker{display:grid}
     line-height:1.3;
   }
 }
+/* CORRECTION — le bloc des mouvements ne doit jamais passer sous les commandes */
+#fsTimerOverlay .fs-center {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+#fsTimerOverlay .fs-exercises-box {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: min(28vh, 300px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+#fsTimerOverlay .fs-controls {
+  position: relative;
+  z-index: 5;
+  flex: 0 0 auto;
+  width: min(100%, 850px);
+  margin: 12px auto 0;
+  justify-content: center;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media screen and (max-width: 700px) {
+  #fsTimerOverlay .fs-exercises-box { max-height: 22vh; }
+  #fsTimerOverlay .fs-controls { margin-top: 8px; }
+}
 </style>
 </head>
 
@@ -2522,7 +2552,7 @@ body.ui-computer .ui-mode-picker{display:grid}
         <div id="manualAmrapFields" class="field"><label for="manualAmrapDuration">DURÉE TOTALE (MM:SS)</label><input id="manualAmrapDuration" type="text" inputmode="numeric" value="20:00" placeholder="MM:SS (ex. 20:30)"></div>
         <div id="manualEmomFields" class="hidden"><div class="grid">
           <div class="field"><label for="manualEmomDuration">DURÉE TOTALE (MM:SS)</label><input id="manualEmomDuration" type="text" inputmode="numeric" value="12:00" placeholder="MM:SS (ex. 12:30)"></div>
-          <div class="field"><label for="manualEmomWork">TEMPS DE TRAVAIL PAR INTERVALLE (SECONDES)</label><input id="manualEmomWork" type="number" min="1" max="1200" value="40"></div><div class="field"><label for="manualEmomInterval">INTERVALLE EMOM (MINUTES)</label><input id="manualEmomInterval" type="number" min="1" max="30" step="1" value="1"></div>
+          <div class="field"><label for="manualEmomWork">TEMPS DE TRAVAIL PAR INTERVALLE (SECONDES)</label><input id="manualEmomWork" type="number" min="1" max="1200" value="40"></div><div class="field"><label for="manualEmomInterval">INTERVALLE EMOM (MINUTES) — EX. E4MOM</label><input id="manualEmomInterval" type="number" min="1" max="30" step="1" value="1"></div>
         </div><p class="small-note" id="manualEmomRestPreview">Repos automatique : 20 secondes par minute.</p></div>
         <div id="manualTabataFields" class="hidden"><div class="grid">
           <div class="field"><label for="manualTabataWork">TRAVAIL (SECONDES)</label><input id="manualTabataWork" type="number" min="1" value="20"></div>
@@ -7640,38 +7670,6 @@ function renderLibrary(){const q=norm($('movementSearch')?.value),cat=$('movemen
 })();
 </script>
 
-
-
-/* CORRECTION — le bloc des mouvements ne doit jamais passer sous les commandes */
-#fsTimerOverlay .fs-center {
-  flex: 1 1 auto;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  overflow: hidden;
-}
-#fsTimerOverlay .fs-exercises-box {
-  flex: 0 1 auto;
-  min-height: 0;
-  max-height: min(28vh, 300px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-}
-#fsTimerOverlay .fs-controls {
-  position: relative;
-  z-index: 5;
-  flex: 0 0 auto;
-  width: min(100%, 850px);
-  margin: 12px auto 0;
-  justify-content: center;
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-@media screen and (max-width: 700px) {
-  #fsTimerOverlay .fs-exercises-box { max-height: 22vh; }
-  #fsTimerOverlay .fs-controls { margin-top: 8px; }
-}
 
 
 </body>
