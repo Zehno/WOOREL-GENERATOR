@@ -2331,6 +2331,50 @@ body.ui-smartphone .planning-force-row{grid-template-columns:minmax(0,1fr) minma
 }
 /* La vue ordinateur conserve la navigation et les cartes traditionnelles. */
 body.ui-computer .ui-mode-picker{display:grid}
+
+
+/* WOD FACTORY — LISTE COMPLETE DES MOUVEMENTS DANS LE CHRONO */
+#fsTimerOverlay .fs-center { min-height:0; }
+#fsTimerOverlay .fs-exercises-box {
+  display:block;
+  width:min(100%, 1000px);
+  max-height: min(36vh, 390px);
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-y;
+  white-space:pre-line;
+  text-align:left;
+  padding:12px 16px;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(255,255,255,.55) rgba(255,255,255,.10);
+}
+#fsTimerOverlay .fs-exercises-box::-webkit-scrollbar { width:8px; }
+#fsTimerOverlay .fs-exercises-box::-webkit-scrollbar-track { background:rgba(255,255,255,.10); border-radius:8px; }
+#fsTimerOverlay .fs-exercises-box::-webkit-scrollbar-thumb { background:rgba(255,255,255,.55); border-radius:8px; }
+@media (max-width:700px) and (orientation:portrait) {
+  #fsTimerOverlay .fs-clock { font-size:clamp(64px, 18vw, 145px); margin:4px 0 7px; }
+  #fsTimerOverlay .fs-time-meta { margin-top:7px; }
+  #fsTimerOverlay .fs-progress { margin-top:7px; }
+  #fsTimerOverlay .fs-next-info { margin-top:7px; min-height:30px; padding:6px 10px; }
+  #fsTimerOverlay .fs-exercises-box {
+    max-height:34vh;
+    margin-top:8px;
+    padding:10px 12px;
+    font-size:clamp(14px, 3.8vw, 18px);
+    line-height:1.4;
+  }
+}
+@media screen and (orientation:landscape) and (max-height:600px) {
+  #fsTimerOverlay .fs-exercises-box {
+    max-height:34vh;
+    flex:0 1 34vh;
+    min-height:48px;
+    font-size:clamp(12px, 2.4vh, 16px);
+    line-height:1.3;
+  }
+}
 </style>
 </head>
 
@@ -4986,6 +5030,15 @@ function tick() {
       if (current.type === "EMOM" && local > 0 && (local % 60 === current.work || local % 60 === 0)) {
         playTransitionSound(local % 60 === 0 ? "work" : "rest");
       }
+      if (current.type === "FORTIME" && current.fortime_format === "intermediate") {
+        const every=Math.max(1,Number(current.trigger_interval_seconds)||300);
+        const prevLocal=local-1;
+        if (local>0 && local%every===0) {
+          playGoSound();
+          const notice=document.getElementById("fortimeEventNotice");
+          if(notice){notice.textContent=`MOUVEMENT INTERMÉDIAIRE : ${current.intermediate_moves||'À EFFECTUER'}`;notice.classList.remove('hidden');window.clearTimeout(notice._hideTimer);notice._hideTimer=window.setTimeout(()=>notice.classList.add('hidden'),7000);}
+        } else if (every-local>=1 && every-local<=3) playCountBeep();
+      }
     }
     remaining = total - elapsed;
     updateClock();
@@ -5431,6 +5484,18 @@ function renderMultiBlocks(existing = multiBlockDraft) {
         <div class="field ${block.type==="TABATA"?"":"hidden"}" data-tabata-rest-wrap="${index}"><label>REPOS (SEC)</label><input type="number" min="0" data-block-field="rest" data-index="${index}" value="${block.rest ?? 10}"></div>
         <div class="field ${block.type==="TABATA"?"":"hidden"}" data-tabata-cycles-wrap="${index}"><label>CYCLES</label><input type="number" min="1" data-block-field="cycles" data-index="${index}" value="${block.cycles ?? 8}"></div>
       </div>
+      <div class="${block.type==="FORTIME"?"":"hidden"}" data-block-fortime-wrap="${index}">
+        <div class="field"><label>SOUS-FORMAT FOR TIME</label><select data-block-field="fortime_format" data-index="${index}">
+          <option value="simple" ${(block.fortime_format||"simple")==="simple"?"selected":""}>FOR TIME</option>
+          <option value="rft" ${block.fortime_format==="rft"?"selected":""}>ROUND FOR TIME</option>
+          <option value="rft-rest" ${block.fortime_format==="rft-rest"?"selected":""}>ROUND FOR TIME AVEC RÉCUPÉRATION</option>
+          <option value="intermediate" ${block.fortime_format==="intermediate"?"selected":""}>FOR TIME AVEC MOUVEMENT INTERMÉDIAIRE</option>
+        </select></div>
+        <div class="grid"><div class="field"><label>ROUNDS (RFT)</label><input type="number" min="1" data-block-field="rounds" data-index="${index}" value="${block.rounds??5}"></div>
+        <div class="field"><label>REPOS ENTRE ROUNDS (SEC)</label><input type="number" min="0" data-block-field="rest_seconds" data-index="${index}" value="${block.rest_seconds??60}"></div></div>
+        <div class="grid"><div class="field"><label>DÉCLENCHEMENT INTERMÉDIAIRE (SEC)</label><input type="number" min="1" data-block-field="trigger_interval_seconds" data-index="${index}" value="${block.trigger_interval_seconds??300}"></div>
+        <div class="field"><label>MOUVEMENT(S) INTERMÉDIAIRE(S)</label><input data-block-field="intermediate_moves" data-index="${index}" value="${(block.intermediate_moves||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}" placeholder="10 burpees"></div></div>
+      </div>
       <div class="field"><label>EXERCICES (UN PAR LIGNE)</label><textarea rows="4" data-block-field="exercises" data-index="${index}" placeholder="15 Wall Balls&#10;12 Burpees">${(block.exercises||"").replace(/</g,"&lt;")}</textarea></div>
       <div class="field"><label>REPOS APRÈS CE BLOC (MINUTES)</label><input type="number" min="0" step="0.5" data-block-field="rest_after" data-index="${index}" value="${block.rest_after ?? 0}" ${index===multiBlockDraft.length-1?"disabled":""}></div>`;
     host.appendChild(card);
@@ -5442,7 +5507,7 @@ function renderMultiBlocks(existing = multiBlockDraft) {
   host.querySelectorAll("[data-block-field]").forEach(el => {
     el.addEventListener("input", () => {
       const i=Number(el.dataset.index), key=el.dataset.blockField;
-      multiBlockDraft[i][key] = key==="type" || key==="exercises" || key==="duration" ? el.value : Number(el.value);
+      multiBlockDraft[i][key] = ["type","exercises","duration","fortime_format","intermediate_moves"].includes(key) ? el.value : Number(el.value);
       if(key==="duration") multiBlockDraft[i].duration_seconds=parseWodDurationSeconds(el.value,60);
       if (key==="type") renderMultiBlocks(multiBlockDraft);
       updateMultiBlockTotal();
@@ -5470,6 +5535,8 @@ function collectMultiBlocks(readDOM=true) {
     const type=get("type")||"AMRAP";
     blocks.push({type,duration:get("duration"),duration_seconds:parseWodDurationSeconds(get("duration"),60),work:Number(get("work"))||(type==="TABATA"?20:40),
       rest:Number(get("rest"))||10,cycles:Number(get("cycles"))||8,exercises:get("exercises")||"",
+      fortime_format:get("fortime_format")||"simple",rounds:Math.max(1,Number(get("rounds"))||5),rest_seconds:Math.max(0,Number(get("rest_seconds"))||0),
+      trigger_interval_seconds:Math.max(1,Number(get("trigger_interval_seconds"))||300),intermediate_moves:get("intermediate_moves")||"",
       rest_after:Number(get("rest_after"))||0});
   });
   return blocks;
@@ -6082,7 +6149,10 @@ resetTimer();
   return result;
  }
  function planningTimerPayload(item){
-  const composite=decodePlanningBlocks(item.details||'');if(composite?.length){const wod=composite.find(b=>b.kind==='WOD'&&String(b.exercises||'').trim());if(wod){const lines=String(wod.exercises).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);return {name:item.title||wod.title||'Séance composée',type:'STOPWATCH',duration:Number(item.duration_minutes)||null,consigne:item.notes||'',timerConfig:{format:'STOPWATCH'},movements:lines.map(name=>({name,reps:null,unit:'',load:''}))};}}
+  const composite=decodePlanningBlocks(item.details||'');if(composite?.length){
+   const blocks=composite.filter(b=>b.kind!=='FORCE').map(b=>{const fmt=String(b.format||'LIBRE').toUpperCase();const type=fmt==='FOR TIME'?'FORTIME':['AMRAP','EMOM','TABATA'].includes(fmt)?fmt:'STOPWATCH';const seconds=Math.max(1,Number(b.duration)||1)*60;return {type,duration_seconds:seconds,duration:seconds/60,work:fmt==='TABATA'?(Number(b.work_seconds)||20):(Number(b.work_seconds)||40),rest:fmt==='TABATA'?(Number(b.rest_seconds)??10):0,cycles:Number(b.cycles)||8,fortime_format:b.fortime_format||'simple',rounds:Number(b.rounds)||5,rest_seconds:Number(b.rest_seconds)||0,trigger_interval_seconds:Number(b.trigger_interval_seconds)||300,intermediate_moves:b.intermediate_moves||'',exercises:String(b.exercises||''),rest_after:Number(b.rest_after)||0};});
+   if(blocks.length){return {name:item.title||'Séance composée',type:'MIX',duration:Number(item.duration_minutes)||null,consigne:item.notes||'',timerConfig:{format:'MIX',blocks},movements:[]};}
+  }
   const category=normalizeCategory(item.category);
   const details=String(item.details||'');
   const movements=planningMovementLines(details).map(m=>({name:m.name,reps:m.reps||null,unit:'',load:m.load||''}));
@@ -6366,10 +6436,13 @@ resetTimer();
     <div class="field"><label>INTITULÉ DU BLOC</label><input data-plan-block-field="title" data-i="${i}" value="${esc(b.title||'')}" placeholder="Ex. : BACK SQUAT"></div>
     <div class="field"><label>DURÉE (MINUTES)</label><input type="number" min="0" max="600" data-plan-block-field="duration" data-i="${i}" value="${b.duration??''}" placeholder="Ex. : 20"></div>
     <div class="field ${b.kind==='WOD'?'':'hidden'}" data-plan-block-format-wrap="${i}"><label>FORMAT WOD</label><select data-plan-block-field="format" data-i="${i}"><option value="LIBRE" ${b.format==='LIBRE'?'selected':''}>LIBRE</option><option value="AMRAP" ${b.format==='AMRAP'?'selected':''}>AMRAP</option><option value="EMOM" ${b.format==='EMOM'?'selected':''}>EMOM</option><option value="TABATA" ${b.format==='TABATA'?'selected':''}>TABATA</option><option value="FOR TIME" ${b.format==='FOR TIME'?'selected':''}>FOR TIME</option></select></div>
+    ${b.kind==='WOD'&&b.format==='EMOM'?`<div class="field"><label>TRAVAIL PAR MINUTE (SECONDES)</label><input type="number" min="1" max="59" data-plan-block-field="work_seconds" data-i="${i}" value="${b.work_seconds??40}"></div>`:''}
+    ${b.kind==='WOD'&&b.format==='TABATA'?`<div class="grid"><div class="field"><label>TRAVAIL (SEC)</label><input type="number" min="1" data-plan-block-field="work_seconds" data-i="${i}" value="${b.work_seconds??20}"></div><div class="field"><label>REPOS (SEC)</label><input type="number" min="0" data-plan-block-field="rest_seconds" data-i="${i}" value="${b.rest_seconds??10}"></div><div class="field"><label>CYCLES</label><input type="number" min="1" data-plan-block-field="cycles" data-i="${i}" value="${b.cycles??8}"></div></div>`:''}
+    ${b.kind==='WOD'&&b.format==='FOR TIME'?`<div class="field"><label>SOUS-FORMAT FOR TIME</label><select data-plan-block-field="fortime_format" data-i="${i}"><option value="simple" ${(b.fortime_format||'simple')==='simple'?'selected':''}>FOR TIME</option><option value="rft" ${b.fortime_format==='rft'?'selected':''}>ROUND FOR TIME</option><option value="rft-rest" ${b.fortime_format==='rft-rest'?'selected':''}>ROUND FOR TIME AVEC RÉCUPÉRATION</option><option value="intermediate" ${b.fortime_format==='intermediate'?'selected':''}>FOR TIME AVEC MOUVEMENT INTERMÉDIAIRE</option></select></div><div class="grid"><div class="field"><label>ROUNDS</label><input type="number" min="1" data-plan-block-field="rounds" data-i="${i}" value="${b.rounds??5}"></div><div class="field"><label>REPOS ENTRE ROUNDS (SEC)</label><input type="number" min="0" data-plan-block-field="rest_seconds" data-i="${i}" value="${b.rest_seconds??60}"></div><div class="field"><label>INTERVALLE MOUVEMENT INTERMÉDIAIRE (SEC)</label><input type="number" min="1" data-plan-block-field="trigger_interval_seconds" data-i="${i}" value="${b.trigger_interval_seconds??300}"></div></div><div class="field"><label>MOUVEMENT(S) INTERMÉDIAIRE(S)</label><input data-plan-block-field="intermediate_moves" data-i="${i}" value="${esc(b.intermediate_moves||'')}" placeholder="10 burpees"></div>`:''}
    </div>
    ${b.kind==='FORCE'?`<div class="planning-force-exercises"><div class="planning-force-head"><strong>EXERCICES DE MUSCULATION</strong><button type="button" class="secondary" data-force-add="${i}">+ AJOUTER UN EXERCICE</button></div><p class="muted" style="font-size:12px;margin:0 0 8px">Choisis le même groupe pour enchaîner les mouvements : Superset A, B ou C. Le repos démarre après le dernier mouvement du tour.</p><div data-force-list="${i}">${(Array.isArray(b.items)?b.items:(String(b.exercises||'').split(/\n+/).filter(Boolean).map(line=>{const m=line.match(/^(?:(\d+)\s*[x×]\s*)?(?:(\d+)\s*(?:rép(?:étitions?)?|reps?)\s*)?(.*?)\s*(?:[·—-]\s*(\d+(?:[.,]\d+)?)\s*kg)?$/i);return {name:m?.[3]||line,sets:Number(m?.[1])||3,reps:Number(m?.[2])||8,load:m?.[4]||'',rest:90};}))).map((it,j)=>`<div class="planning-force-row-wrap" data-planning-force-row><div class="planning-force-row"><div class="field"><label>EXERCICE</label><input data-force-field="name" data-planning-force-name data-bi="${i}" data-ei="${j}" value="${esc(it.name||'')}" placeholder="Back Squat"></div><div class="field"><label>GROUPE</label><select data-force-field="group" data-bi="${i}" data-ei="${j}">${planningForceGroupOptions(it.group||'SOLO')}</select></div><div class="field"><label>SÉRIES</label><input type="number" min="1" data-force-field="sets" data-bi="${i}" data-ei="${j}" value="${it.sets??3}"></div><div class="field"><label>RÉPÉTITIONS</label><input type="number" min="1" data-force-field="reps" data-bi="${i}" data-ei="${j}" value="${it.reps??8}"></div><div class="field"><label>CHARGE (KG)</label><input type="number" min="0" step="0.5" data-force-field="load" data-bi="${i}" data-ei="${j}" value="${esc(it.load??'')}" placeholder="kg"></div><div class="field"><label>REPOS APRÈS LE TOUR (SEC)</label><input type="number" min="0" step="5" data-force-field="rest" data-bi="${i}" data-ei="${j}" value="${it.rest??90}"></div><button type="button" class="secondary danger-btn" data-force-remove="${i}" data-ei="${j}">×</button></div><div data-planning-force-preview>${planningForceVisualMarkup(it.name)}</div></div>`).join('')}</div></div>`:`<div class="field"><label>EXERCICES / CONTENU (UN PAR LIGNE)</label><textarea data-plan-block-field="exercises" data-i="${i}" placeholder="Ex. : 15 Wall Balls&#10;12 Burpees">${String(b.exercises||'').replace(/</g,'&lt;')}</textarea></div>`}
    <div class="field"><label>REPOS APRÈS CE BLOC (MINUTES)</label><input type="number" min="0" step="0.5" data-plan-block-field="rest_after" data-i="${i}" value="${b.rest_after??0}" ${i===planningBlockDraft.length-1?'disabled':''}></div>`;host.appendChild(card);});
-  host.querySelectorAll('[data-plan-block-field]').forEach(el=>{const update=()=>{const i=Number(el.dataset.i),key=el.getAttribute('data-plan-block-field');if(!planningBlockDraft[i])return;planningBlockDraft[i][key]=['duration','rest_after'].includes(key)?(el.value===''?null:Number(el.value)):el.value;if(key==='kind')renderPlanningBlocks(planningBlockDraft);updatePlanningBlocksTotal();};el.addEventListener('input',update);el.addEventListener('change',update);});
+  host.querySelectorAll('[data-plan-block-field]').forEach(el=>{const update=()=>{const i=Number(el.dataset.i),key=el.getAttribute('data-plan-block-field');if(!planningBlockDraft[i])return;planningBlockDraft[i][key]=['duration','rest_after'].includes(key)?(el.value===''?null:Number(el.value)):['rounds','rest_seconds','trigger_interval_seconds','work_seconds','cycles'].includes(key)?Number(el.value):el.value;if(key==='kind'||key==='format')renderPlanningBlocks(planningBlockDraft);updatePlanningBlocksTotal();};el.addEventListener('input',update);el.addEventListener('change',update);});
   host.querySelectorAll('[data-force-add]').forEach(btn=>btn.addEventListener('click',()=>{const i=Number(btn.dataset.forceAdd);planningBlockDraft[i].items=planningBlockDraft[i].items||[];planningBlockDraft[i].items.push({name:'',group:'SOLO',sets:3,reps:8,load:'',rest:90});renderPlanningBlocks(planningBlockDraft);}));
   host.querySelectorAll('[data-force-remove]').forEach(btn=>btn.addEventListener('click',()=>{const i=Number(btn.dataset.forceRemove),j=Number(btn.dataset.ei);planningBlockDraft[i].items.splice(j,1);renderPlanningBlocks(planningBlockDraft);}));
   host.querySelectorAll('[data-force-field]').forEach(el=>{const update=()=>{const i=Number(el.dataset.bi),j=Number(el.dataset.ei),key=el.dataset.forceField;const item=planningBlockDraft[i].items?.[j];if(!item)return;item[key]=key==='name'||key==='load'||key==='group'?el.value:(Number(el.value)||0);};el.addEventListener('input',update);el.addEventListener('change',update);});bindPlanningForceVisuals(host);
