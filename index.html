@@ -2273,14 +2273,16 @@ button:focus-visible{outline:2px solid #48b8e5 !important;outline-offset:2px !im
 .cap-family-head h3{margin:0;font-size:15px;letter-spacing:.5px}
 .cap-family-head p{margin:4px 0 0;color:var(--muted);font-size:11px;line-height:1.4}
 .cap-table-wrap{width:100%;overflow-x:auto}
-.cap-table{width:100%;border-collapse:collapse;min-width:760px;font-size:12px}
+.cap-table{width:100%;border-collapse:collapse;min-width:1000px;font-size:12px}
 .cap-table th,.cap-table td{padding:12px 13px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.07);line-height:1.45}
 .cap-table th{color:var(--muted);font-size:10px;letter-spacing:.7px;text-transform:uppercase;background:rgba(255,255,255,.025)}
 .cap-table tr:last-child td{border-bottom:0}
-.cap-table td:first-child{font-weight:900;color:var(--text);width:22%}
-.cap-table td:nth-child(2){color:#dce7dc;width:17%;font-weight:800}.cap-table td:nth-child(3){color:var(--muted);width:29%}
-.cap-table td:nth-child(3){color:#dce7dc;width:29%}
+.cap-table td:first-child{font-weight:900;color:var(--text);width:19%}
+.cap-table td:nth-child(2){color:#dce7dc;width:14%;font-weight:800}
+.cap-table td:nth-child(3){color:#dce7dc;width:23%}
 .cap-table td:nth-child(4){color:var(--muted);width:20%}
+.cap-table td:nth-child(5){width:24%;background:rgba(140,255,0,.035)}
+.cap-rest{display:inline-block;color:#c5e8a4;font-size:11px;line-height:1.45;font-weight:700}
 .cap-chip{display:inline-block;padding:4px 7px;border-radius:5px;font-size:9px;font-weight:950;letter-spacing:.5px;text-transform:uppercase}
 .cap-green{background:rgba(140,255,0,.12);color:#a5ff22;border:1px solid rgba(140,255,0,.25)}
 .cap-blue{background:rgba(56,189,248,.12);color:#7dd3fc;border:1px solid rgba(56,189,248,.25)}
@@ -2551,111 +2553,111 @@ body.ui-computer .ui-mode-picker{display:grid}
 <!-- BIBLIOTHÈQUE DES SÉANCES DE COURSE À PIED -->
 <section id="capSessionsPage" class="page">
   <div class="planning-page-heading"><div><div class="planning-eyebrow">RUNNING LIBRARY · PRÉPARATION PHYSIQUE</div><h2>SÉANCES COURSE À PIED</h2><p class="muted">Répertoire complet des formats de course à pied, avec leur intensité en pourcentage de VMA.</p></div></div>
-  <div class="cap-library-intro"><div class="cap-info-card"><strong>COMMENT UTILISER CETTE BIBLIOTHÈQUE ?</strong><p>Chaque ligne de séance est conservée individuellement. Les pourcentages de VMA sont des repères indicatifs à adapter selon le niveau, la durée des répétitions, la récupération et l’objectif de la séance.</p></div><div class="cap-info-card"><strong>REPÈRE VMA</strong><p>Les intensités exprimées en pourcentage de VMA sont des fourchettes de programmation. Pour les côtes, les sprints et les allures spécifiques, le pourcentage ne constitue pas toujours une équivalence directe de vitesse.</p></div></div>
-<div class="cap-family" data-tone="green"><div class="cap-family-head"><span class="cap-family-mark"></span><div><h3>01 · LES SÉANCES D’ENDURANCE</h3><p>Développement aérobie</p></div></div><div class="cap-table-wrap"><table class="cap-table"><thead><tr><th>Type de séance</th><th>% VMA</th><th>Objectif</th><th>Exemple</th></tr></thead><tbody>
-<tr><td>Endurance fondamentale (EF)</td><td><span class="cap-chip cap-green">60–70 %</span></td><td>Développer la base aérobie</td><td>45 min à 1 h</td></tr>
-<tr><td>Endurance active (EA)</td><td><span class="cap-chip cap-green">70–80 %</span></td><td>Améliorer la capacité à courir plus vite en aérobie</td><td>3 × 10 min</td></tr>
-<tr><td>Endurance modérée</td><td><span class="cap-chip cap-green">70–75 %</span></td><td>Travailler à intensité intermédiaire</td><td>30 min continues</td></tr>
-<tr><td>Sortie longue (SL)</td><td><span class="cap-chip cap-green">60–70 %</span></td><td>Développer l’endurance et la résistance à la fatigue</td><td>1 h 15 à 1 h 45</td></tr>
-<tr><td>Sortie longue progressive</td><td><span class="cap-chip cap-green">60–80 %</span></td><td>Apprendre à accélérer avec la fatigue</td><td>45 min EF + 20 min EA</td></tr>
-<tr><td>Sortie longue avec blocs</td><td><span class="cap-chip cap-green">60–80 %</span></td><td>Maintenir une allure soutenue en fin de sortie</td><td>1 h 20 dont 3 × 10 min EA</td></tr>
-<tr><td>Footing de récupération</td><td><span class="cap-chip cap-green">55–65 %</span></td><td>Favoriser la récupération active</td><td>30 à 40 min très faciles</td></tr>
-<tr><td>Footing d’assimilation</td><td><span class="cap-chip cap-green">60–70 %</span></td><td>Assimiler les charges d’entraînement</td><td>40 min EF</td></tr>
+  <div class="cap-library-intro"><div class="cap-info-card"><strong>COMMENT UTILISER CETTE BIBLIOTHÈQUE ?</strong><p>Chaque ligne de séance est conservée individuellement. Les pourcentages de VMA sont des repères indicatifs à adapter selon le niveau, la durée des répétitions, la récupération et l’objectif de la séance. La colonne « Récupération » précise le repos conseillé entre les répétitions ou les blocs.</p></div><div class="cap-info-card"><strong>REPÈRE VMA</strong><p>Les intensités exprimées en pourcentage de VMA sont des fourchettes de programmation. Pour les côtes, les sprints et les allures spécifiques, le pourcentage ne constitue pas toujours une équivalence directe de vitesse.</p></div></div>
+<div class="cap-family" data-tone="green"><div class="cap-family-head"><span class="cap-family-mark"></span><div><h3>01 · LES SÉANCES D’ENDURANCE</h3><p>Développement aérobie</p></div></div><div class="cap-table-wrap"><table class="cap-table"><thead><tr><th>Type de séance</th><th>% VMA</th><th>Objectif</th><th>Exemple</th><th>Récupération</th></tr></thead><tbody>
+<tr><td>Endurance fondamentale (EF)</td><td><span class="cap-chip cap-green">60–70 %</span></td><td>Développer la base aérobie</td><td>45 min à 1 h</td><td><span class="cap-rest">Aucune : effort continu.</span></td></tr>
+<tr><td>Endurance active (EA)</td><td><span class="cap-chip cap-green">70–80 %</span></td><td>Améliorer la capacité à courir plus vite en aérobie</td><td>3 × 10 min</td><td><span class="cap-rest">2 min de trot entre les blocs de 10 min.</span></td></tr>
+<tr><td>Endurance modérée</td><td><span class="cap-chip cap-green">70–75 %</span></td><td>Travailler à intensité intermédiaire</td><td>30 min continues</td><td><span class="cap-rest">Aucune : effort continu.</span></td></tr>
+<tr><td>Sortie longue (SL)</td><td><span class="cap-chip cap-green">60–70 %</span></td><td>Développer l’endurance et la résistance à la fatigue</td><td>1 h 15 à 1 h 45</td><td><span class="cap-rest">Aucune : sortie continue.</span></td></tr>
+<tr><td>Sortie longue progressive</td><td><span class="cap-chip cap-green">60–80 %</span></td><td>Apprendre à accélérer avec la fatigue</td><td>45 min EF + 20 min EA</td><td><span class="cap-rest">Aucune : transition progressive EF → EA.</span></td></tr>
+<tr><td>Sortie longue avec blocs</td><td><span class="cap-chip cap-green">60–80 %</span></td><td>Maintenir une allure soutenue en fin de sortie</td><td>1 h 20 dont 3 × 10 min EA</td><td><span class="cap-rest">2 min de trot entre les blocs EA.</span></td></tr>
+<tr><td>Footing de récupération</td><td><span class="cap-chip cap-green">55–65 %</span></td><td>Favoriser la récupération active</td><td>30 à 40 min très faciles</td><td><span class="cap-rest">Aucune : footing continu, très facile.</span></td></tr>
+<tr><td>Footing d’assimilation</td><td><span class="cap-chip cap-green">60–70 %</span></td><td>Assimiler les charges d’entraînement</td><td>40 min EF</td><td><span class="cap-rest">Aucune : footing continu.</span></td></tr>
 </tbody></table></div></div>
-<div class="cap-family" data-tone="red"><div class="cap-family-head"><span class="cap-family-mark"></span><div><h3>02 · LES SÉANCES DE FRACTIONNÉ COURT</h3><p>Vitesse / VO₂max / Puissance aérobie</p></div></div><div class="cap-table-wrap"><table class="cap-table"><thead><tr><th>Type de séance</th><th>% VMA</th><th>Objectif</th><th>Exemple</th></tr></thead><tbody>
-<tr><td>30/30</td><td><span class="cap-chip cap-red">100–105 %</span></td><td>Développer le VO₂max</td><td>2 × 8 × 30″/30″</td></tr>
-<tr><td>20/20</td><td><span class="cap-chip cap-red">100–105 %</span></td><td>Solliciter la puissance aérobie</td><td>2 × 10 × 20″/20″</td></tr>
-<tr><td>15/15</td><td><span class="cap-chip cap-red">100–110 %</span></td><td>Travailler la vitesse aérobie</td><td>2 × 10 × 15″/15″</td></tr>
-<tr><td>10/10</td><td><span class="cap-chip cap-red">105–110 %</span></td><td>Solliciter rapidement le système aérobie</td><td>2 × 10 × 10″/10″</td></tr>
-<tr><td>200 m</td><td><span class="cap-chip cap-red">100–110 %</span></td><td>Vitesse et puissance aérobie</td><td>10 × 200 m</td></tr>
-<tr><td>300 m</td><td><span class="cap-chip cap-red">100–105 %</span></td><td>VO₂max et vitesse</td><td>8 × 300 m</td></tr>
-<tr><td>400 m</td><td><span class="cap-chip cap-red">95–100 %</span></td><td>VO₂max</td><td>10 × 400 m</td></tr>
-<tr><td>500 m</td><td><span class="cap-chip cap-red">95–100 %</span></td><td>Puissance aérobie</td><td>8 × 500 m</td></tr>
-<tr><td>600 m</td><td><span class="cap-chip cap-red">95–100 %</span></td><td>VO₂max et endurance de vitesse</td><td>6 × 600 m</td></tr>
-<tr><td>800 m</td><td><span class="cap-chip cap-red">90–100 %</span></td><td>VO₂max et capacité aérobie</td><td>5 × 800 m</td></tr>
+<div class="cap-family" data-tone="red"><div class="cap-family-head"><span class="cap-family-mark"></span><div><h3>02 · LES SÉANCES DE FRACTIONNÉ COURT</h3><p>Vitesse / VO₂max / Puissance aérobie</p></div></div><div class="cap-table-wrap"><table class="cap-table"><thead><tr><th>Type de séance</th><th>% VMA</th><th>Objectif</th><th>Exemple</th><th>Récupération</th></tr></thead><tbody>
+<tr><td>30/30</td><td><span class="cap-chip cap-red">100–105 %</span></td><td>Développer le VO₂max</td><td>2 × 8 × 30″/30″</td><td><span class="cap-rest">30 s de trot entre répétitions ; 3 min de trot entre les 2 séries.</span></td></tr>
+<tr><td>20/20</td><td><span class="cap-chip cap-red">100–105 %</span></td><td>Solliciter la puissance aérobie</td><td>2 × 10 × 20″/20″</td><td><span class="cap-rest">20 s de trot entre répétitions ; 3 min de trot entre les 2 séries.</span></td></tr>
+<tr><td>15/15</td><td><span class="cap-chip cap-red">100–110 %</span></td><td>Travailler la vitesse aérobie</td><td>2 × 10 × 15″/15″</td><td><span class="cap-rest">15 s de trot entre répétitions ; 3 min de trot entre les 2 séries.</span></td></tr>
+<tr><td>10/10</td><td><span class="cap-chip cap-red">105–110 %</span></td><td>Solliciter rapidement le système aérobie</td><td>2 × 10 × 10″/10″</td><td><span class="cap-rest">10 s de trot entre répétitions ; 3 min de trot entre les 2 séries.</span></td></tr>
+<tr><td>200 m</td><td><span class="cap-chip cap-red">100–110 %</span></td><td>Vitesse et puissance aérobie</td><td>10 × 200 m</td><td><span class="cap-rest">1 min à 1 min 15 de trot.</span></td></tr>
+<tr><td>300 m</td><td><span class="cap-chip cap-red">100–105 %</span></td><td>VO₂max et vitesse</td><td>8 × 300 m</td><td><span class="cap-rest">1 min 15 à 1 min 30 de trot.</span></td></tr>
+<tr><td>400 m</td><td><span class="cap-chip cap-red">95–100 %</span></td><td>VO₂max</td><td>10 × 400 m</td><td><span class="cap-rest">1 min 15 à 1 min 30 de trot.</span></td></tr>
+<tr><td>500 m</td><td><span class="cap-chip cap-red">95–100 %</span></td><td>Puissance aérobie</td><td>8 × 500 m</td><td><span class="cap-rest">1 min 30 à 2 min de trot.</span></td></tr>
+<tr><td>600 m</td><td><span class="cap-chip cap-red">95–100 %</span></td><td>VO₂max et endurance de vitesse</td><td>6 × 600 m</td><td><span class="cap-rest">1 min 30 à 2 min de trot.</span></td></tr>
+<tr><td>800 m</td><td><span class="cap-chip cap-red">90–100 %</span></td><td>VO₂max et capacité aérobie</td><td>5 × 800 m</td><td><span class="cap-rest">2 min à 2 min 30 de trot.</span></td></tr>
 </tbody></table></div></div>
-<div class="cap-family" data-tone="orange"><div class="cap-family-head"><span class="cap-family-mark"></span><div><h3>03 · LES SÉANCES DE FRACTIONNÉ LONG</h3><p>VO₂max / Seuil / Puissance aérobie</p></div></div><div class="cap-table-wrap"><table class="cap-table"><thead><tr><th>Type de séance</th><th>% VMA</th><th>Objectif</th><th>Exemple</th></tr></thead><tbody>
-<tr><td>1000 m</td><td><span class="cap-chip cap-orange">90–95 %</span></td><td>VO₂max</td><td>5 × 1000 m</td></tr>
-<tr><td>1200 m</td><td><span class="cap-chip cap-orange">90–95 %</span></td><td>VO₂max</td><td>4 × 1200 m</td></tr>
-<tr><td>1500 m</td><td><span class="cap-chip cap-orange">88–93 %</span></td><td>VO₂max / endurance de vitesse</td><td>4 × 1500 m</td></tr>
-<tr><td>1600 m</td><td><span class="cap-chip cap-orange">88–92 %</span></td><td>Capacité aérobie</td><td>3 × 1600 m</td></tr>
-<tr><td>2000 m</td><td><span class="cap-chip cap-orange">85–90 %</span></td><td>Seuil / capacité aérobie</td><td>3 × 2000 m</td></tr>
-<tr><td>3000 m</td><td><span class="cap-chip cap-orange">85–90 %</span></td><td>Seuil / endurance spécifique</td><td>2 × 3000 m</td></tr>
-<tr><td>4000 m</td><td><span class="cap-chip cap-orange">80–88 %</span></td><td>Seuil</td><td>2 × 4000 m</td></tr>
-<tr><td>5000 m</td><td><span class="cap-chip cap-orange">80–85 %</span></td><td>Endurance spécifique</td><td>1 à 2 × 5000 m</td></tr>
+<div class="cap-family" data-tone="orange"><div class="cap-family-head"><span class="cap-family-mark"></span><div><h3>03 · LES SÉANCES DE FRACTIONNÉ LONG</h3><p>VO₂max / Seuil / Puissance aérobie</p></div></div><div class="cap-table-wrap"><table class="cap-table"><thead><tr><th>Type de séance</th><th>% VMA</th><th>Objectif</th><th>Exemple</th><th>Récupération</th></tr></thead><tbody>
+<tr><td>1000 m</td><td><span class="cap-chip cap-orange">90–95 %</span></td><td>VO₂max</td><td>5 × 1000 m</td><td><span class="cap-rest">2 min à 2 min 30 de trot.</span></td></tr>
+<tr><td>1200 m</td><td><span class="cap-chip cap-orange">90–95 %</span></td><td>VO₂max</td><td>4 × 1200 m</td><td><span class="cap-rest">2 min à 2 min 30 de trot.</span></td></tr>
+<tr><td>1500 m</td><td><span class="cap-chip cap-orange">88–93 %</span></td><td>VO₂max / endurance de vitesse</td><td>4 × 1500 m</td><td><span class="cap-rest">2 min 30 à 3 min de trot.</span></td></tr>
+<tr><td>1600 m</td><td><span class="cap-chip cap-orange">88–92 %</span></td><td>Capacité aérobie</td><td>3 × 1600 m</td><td><span class="cap-rest">2 min 30 à 3 min de trot.</span></td></tr>
+<tr><td>2000 m</td><td><span class="cap-chip cap-orange">85–90 %</span></td><td>Seuil / capacité aérobie</td><td>3 × 2000 m</td><td><span class="cap-rest">2 min de trot.</span></td></tr>
+<tr><td>3000 m</td><td><span class="cap-chip cap-orange">85–90 %</span></td><td>Seuil / endurance spécifique</td><td>2 × 3000 m</td><td><span class="cap-rest">2 min à 3 min de trot.</span></td></tr>
+<tr><td>4000 m</td><td><span class="cap-chip cap-orange">80–88 %</span></td><td>Seuil</td><td>2 × 4000 m</td><td><span class="cap-rest">3 min de trot.</span></td></tr>
+<tr><td>5000 m</td><td><span class="cap-chip cap-orange">80–85 %</span></td><td>Endurance spécifique</td><td>1 à 2 × 5000 m</td><td><span class="cap-rest">3 min à 4 min de trot.</span></td></tr>
 </tbody></table></div></div>
-<div class="cap-family" data-tone="orange"><div class="cap-family-head"><span class="cap-family-mark"></span><div><h3>04 · LES SÉANCES DE SEUIL</h3><p>Amélioration du seuil lactique</p></div></div><div class="cap-table-wrap"><table class="cap-table"><thead><tr><th>Type de séance</th><th>% VMA</th><th>Objectif</th><th>Exemple</th></tr></thead><tbody>
-<tr><td>Seuil continu</td><td><span class="cap-chip cap-orange">85–90 %</span></td><td>Améliorer le seuil</td><td>20 min continues</td></tr>
-<tr><td>Seuil fractionné court</td><td><span class="cap-chip cap-orange">85–90 %</span></td><td>Accumuler du temps au seuil</td><td>4 × 5 min</td></tr>
-<tr><td>Seuil fractionné long</td><td><span class="cap-chip cap-orange">85–90 %</span></td><td>Développer la résistance au seuil</td><td>3 × 10 min</td></tr>
-<tr><td>Seuil progressif</td><td><span class="cap-chip cap-orange">80–90 %</span></td><td>Augmenter progressivement l’intensité</td><td>3 × 8 min progressives</td></tr>
-<tr><td>Seuil haut</td><td><span class="cap-chip cap-orange">90–95 %</span></td><td>Travailler proche du seuil supérieur</td><td>3 × 6 min</td></tr>
-<tr><td>Seuil bas</td><td><span class="cap-chip cap-orange">80–85 %</span></td><td>Améliorer l’endurance soutenue</td><td>2 × 15 min</td></tr>
-<tr><td>Tempo run</td><td><span class="cap-chip cap-orange">80–90 %</span></td><td>Maintenir une allure soutenue</td><td>25 à 30 min</td></tr>
-<tr><td>Cruise intervals</td><td><span class="cap-chip cap-orange">85–90 %</span></td><td>Répéter des blocs au seuil</td><td>5 × 6 min</td></tr>
+<div class="cap-family" data-tone="orange"><div class="cap-family-head"><span class="cap-family-mark"></span><div><h3>04 · LES SÉANCES DE SEUIL</h3><p>Amélioration du seuil lactique</p></div></div><div class="cap-table-wrap"><table class="cap-table"><thead><tr><th>Type de séance</th><th>% VMA</th><th>Objectif</th><th>Exemple</th><th>Récupération</th></tr></thead><tbody>
+<tr><td>Seuil continu</td><td><span class="cap-chip cap-orange">85–90 %</span></td><td>Améliorer le seuil</td><td>20 min continues</td><td><span class="cap-rest">Aucune : effort continu.</span></td></tr>
+<tr><td>Seuil fractionné court</td><td><span class="cap-chip cap-orange">85–90 %</span></td><td>Accumuler du temps au seuil</td><td>4 × 5 min</td><td><span class="cap-rest">1 min à 1 min 30 de trot.</span></td></tr>
+<tr><td>Seuil fractionné long</td><td><span class="cap-chip cap-orange">85–90 %</span></td><td>Développer la résistance au seuil</td><td>3 × 10 min</td><td><span class="cap-rest">2 min de trot.</span></td></tr>
+<tr><td>Seuil progressif</td><td><span class="cap-chip cap-orange">80–90 %</span></td><td>Augmenter progressivement l’intensité</td><td>3 × 8 min progressives</td><td><span class="cap-rest">2 min de trot.</span></td></tr>
+<tr><td>Seuil haut</td><td><span class="cap-chip cap-orange">90–95 %</span></td><td>Travailler proche du seuil supérieur</td><td>3 × 6 min</td><td><span class="cap-rest">2 min de trot.</span></td></tr>
+<tr><td>Seuil bas</td><td><span class="cap-chip cap-orange">80–85 %</span></td><td>Améliorer l’endurance soutenue</td><td>2 × 15 min</td><td><span class="cap-rest">2 min à 3 min de trot.</span></td></tr>
+<tr><td>Tempo run</td><td><span class="cap-chip cap-orange">80–90 %</span></td><td>Maintenir une allure soutenue</td><td>25 à 30 min</td><td><span class="cap-rest">Aucune : effort continu.</span></td></tr>
+<tr><td>Cruise intervals</td><td><span class="cap-chip cap-orange">85–90 %</span></td><td>Répéter des blocs au seuil</td><td>5 × 6 min</td><td><span class="cap-rest">1 min à 1 min 30 de trot.</span></td></tr>
 </tbody></table></div></div>
-<div class="cap-family" data-tone="blue"><div class="cap-family-head"><span class="cap-family-mark"></span><div><h3>05 · LES SÉANCES DE VITESSE ET DE TECHNIQUE</h3><p>Économie de course / Coordination / Vitesse</p></div></div><div class="cap-table-wrap"><table class="cap-table"><thead><tr><th>Type de séance</th><th>% VMA</th><th>Objectif</th><th>Exemple</th></tr></thead><tbody>
-<tr><td>Lignes droites</td><td><span class="cap-chip cap-blue">85–100 %</span></td><td>Améliorer la foulée</td><td>6 × 100 m</td></tr>
-<tr><td>Accélérations progressives</td><td><span class="cap-chip cap-blue">80–100 %</span></td><td>Développer la vitesse</td><td>8 × 80 m</td></tr>
-<tr><td>Sprint court</td><td><span class="cap-chip cap-blue">Non applicable</span></td><td>Développer la vitesse maximale</td><td>6 × 30 m</td></tr>
-<tr><td>Sprint en côte</td><td><span class="cap-chip cap-blue">Non applicable</span></td><td>Développer la puissance</td><td>8 × 10 s</td></tr>
-<tr><td>Gammes athlétiques</td><td><span class="cap-chip cap-blue">Non applicable</span></td><td>Améliorer la coordination</td><td>3 × 30 m par exercice</td></tr>
-<tr><td>Travail de foulée</td><td><span class="cap-chip cap-blue">85–100 %</span></td><td>Améliorer l’économie de course</td><td>6 × 100 m</td></tr>
-<tr><td>Vitesse gestuelle</td><td><span class="cap-chip cap-blue">90–100 %</span></td><td>Améliorer la fréquence de mouvement</td><td>8 × 15 s</td></tr>
-<tr><td>Relâchement</td><td><span class="cap-chip cap-blue">75–90 %</span></td><td>Améliorer la fluidité</td><td>6 × 80 m</td></tr>
+<div class="cap-family" data-tone="blue"><div class="cap-family-head"><span class="cap-family-mark"></span><div><h3>05 · LES SÉANCES DE VITESSE ET DE TECHNIQUE</h3><p>Économie de course / Coordination / Vitesse</p></div></div><div class="cap-table-wrap"><table class="cap-table"><thead><tr><th>Type de séance</th><th>% VMA</th><th>Objectif</th><th>Exemple</th><th>Récupération</th></tr></thead><tbody>
+<tr><td>Lignes droites</td><td><span class="cap-chip cap-blue">85–100 %</span></td><td>Améliorer la foulée</td><td>6 × 100 m</td><td><span class="cap-rest">45 à 60 s de marche ou de trot.</span></td></tr>
+<tr><td>Accélérations progressives</td><td><span class="cap-chip cap-blue">80–100 %</span></td><td>Développer la vitesse</td><td>8 × 80 m</td><td><span class="cap-rest">1 min à 1 min 30 ; récupération en marchant ou trot très lent.</span></td></tr>
+<tr><td>Sprint court</td><td><span class="cap-chip cap-blue">Non applicable</span></td><td>Développer la vitesse maximale</td><td>6 × 30 m</td><td><span class="cap-rest">2 à 3 min de récupération complète (marche).</span></td></tr>
+<tr><td>Sprint en côte</td><td><span class="cap-chip cap-blue">Non applicable</span></td><td>Développer la puissance</td><td>8 × 10 s</td><td><span class="cap-rest">Retour en marchant ; ajouter 1 min si nécessaire.</span></td></tr>
+<tr><td>Gammes athlétiques</td><td><span class="cap-chip cap-blue">Non applicable</span></td><td>Améliorer la coordination</td><td>3 × 30 m par exercice</td><td><span class="cap-rest">Retour en marchant : environ 30 à 45 s.</span></td></tr>
+<tr><td>Travail de foulée</td><td><span class="cap-chip cap-blue">85–100 %</span></td><td>Améliorer l’économie de course</td><td>6 × 100 m</td><td><span class="cap-rest">45 à 60 s de marche ou de trot.</span></td></tr>
+<tr><td>Vitesse gestuelle</td><td><span class="cap-chip cap-blue">90–100 %</span></td><td>Améliorer la fréquence de mouvement</td><td>8 × 15 s</td><td><span class="cap-rest">45 à 60 s de marche ou de trot.</span></td></tr>
+<tr><td>Relâchement</td><td><span class="cap-chip cap-blue">75–90 %</span></td><td>Améliorer la fluidité</td><td>6 × 80 m</td><td><span class="cap-rest">45 à 60 s de marche ou de trot.</span></td></tr>
 </tbody></table></div></div>
-<div class="cap-family" data-tone="purple"><div class="cap-family-head"><span class="cap-family-mark"></span><div><h3>06 · LES SÉANCES EN CÔTE</h3><p>Force / Puissance / VO₂max</p></div></div><div class="cap-table-wrap"><table class="cap-table"><thead><tr><th>Type de séance</th><th>% VMA</th><th>Objectif</th><th>Exemple</th></tr></thead><tbody>
-<tr><td>Côte courte</td><td><span class="cap-chip cap-purple">100–110 % d’intensité équivalente</span></td><td>Force et puissance</td><td>10 × 10 s</td></tr>
-<tr><td>Côte moyenne</td><td><span class="cap-chip cap-purple">95–105 % d’intensité équivalente</span></td><td>Puissance aérobie</td><td>8 × 30 s</td></tr>
-<tr><td>Côte longue</td><td><span class="cap-chip cap-purple">90–100 % d’intensité équivalente</span></td><td>VO₂max</td><td>6 × 1 min</td></tr>
-<tr><td>Côte très longue</td><td><span class="cap-chip cap-purple">85–95 % d’intensité équivalente</span></td><td>Endurance musculaire</td><td>5 × 3 min</td></tr>
-<tr><td>Côte en continu</td><td><span class="cap-chip cap-purple">70–85 % d’intensité équivalente</span></td><td>Endurance spécifique</td><td>15 min en montée</td></tr>
-<tr><td>Côte progressive</td><td><span class="cap-chip cap-purple">80–100 % d’intensité équivalente</span></td><td>Gestion de l’effort</td><td>6 × 45 s progressives</td></tr>
-<tr><td>Côtes en descente</td><td><span class="cap-chip cap-purple">Non applicable</span></td><td>Technique et adaptation musculaire</td><td>6 × 1 min</td></tr>
+<div class="cap-family" data-tone="purple"><div class="cap-family-head"><span class="cap-family-mark"></span><div><h3>06 · LES SÉANCES EN CÔTE</h3><p>Force / Puissance / VO₂max</p></div></div><div class="cap-table-wrap"><table class="cap-table"><thead><tr><th>Type de séance</th><th>% VMA</th><th>Objectif</th><th>Exemple</th><th>Récupération</th></tr></thead><tbody>
+<tr><td>Côte courte</td><td><span class="cap-chip cap-purple">100–110 % d’intensité équivalente</span></td><td>Force et puissance</td><td>10 × 10 s</td><td><span class="cap-rest">1 min 30 à 2 min : redescendre en marchant.</span></td></tr>
+<tr><td>Côte moyenne</td><td><span class="cap-chip cap-purple">95–105 % d’intensité équivalente</span></td><td>Puissance aérobie</td><td>8 × 30 s</td><td><span class="cap-rest">1 min 30 à 2 min : redescendre en marchant ou trottiner.</span></td></tr>
+<tr><td>Côte longue</td><td><span class="cap-chip cap-purple">90–100 % d’intensité équivalente</span></td><td>VO₂max</td><td>6 × 1 min</td><td><span class="cap-rest">Environ 2 min : redescendre en marchant/trottinant.</span></td></tr>
+<tr><td>Côte très longue</td><td><span class="cap-chip cap-purple">85–95 % d’intensité équivalente</span></td><td>Endurance musculaire</td><td>5 × 3 min</td><td><span class="cap-rest">2 min 30 à 3 min de récupération en descente ou à plat.</span></td></tr>
+<tr><td>Côte en continu</td><td><span class="cap-chip cap-purple">70–85 % d’intensité équivalente</span></td><td>Endurance spécifique</td><td>15 min en montée</td><td><span class="cap-rest">Aucune : montée continue.</span></td></tr>
+<tr><td>Côte progressive</td><td><span class="cap-chip cap-purple">80–100 % d’intensité équivalente</span></td><td>Gestion de l’effort</td><td>6 × 45 s progressives</td><td><span class="cap-rest">1 min 30 à 2 min de récupération en marchant/trottinant.</span></td></tr>
+<tr><td>Côtes en descente</td><td><span class="cap-chip cap-purple">Non applicable</span></td><td>Technique et adaptation musculaire</td><td>6 × 1 min</td><td><span class="cap-rest">2 à 3 min de récupération facile avant la répétition suivante.</span></td></tr>
 </tbody></table></div></div>
-<div class="cap-family" data-tone="pink"><div class="cap-family-head"><span class="cap-family-mark"></span><div><h3>07 · LES SÉANCES SPÉCIFIQUES À LA COMPÉTITION</h3><p>Préparation spécifique</p></div></div><div class="cap-table-wrap"><table class="cap-table"><thead><tr><th>Type de séance</th><th>% VMA</th><th>Objectif</th><th>Exemple</th></tr></thead><tbody>
-<tr><td>Allure 5 km</td><td><span class="cap-chip cap-pink">95–100 %</span></td><td>Préparer un 5 km</td><td>5 × 1000 m</td></tr>
-<tr><td>Allure 10 km</td><td><span class="cap-chip cap-pink">85–95 %</span></td><td>Préparer un 10 km</td><td>3 × 2000 m</td></tr>
-<tr><td>Allure semi-marathon</td><td><span class="cap-chip cap-pink">80–90 %</span></td><td>Préparer un semi</td><td>3 × 3000 m</td></tr>
-<tr><td>Allure marathon</td><td><span class="cap-chip cap-pink">75–85 %</span></td><td>Préparer un marathon</td><td>2 × 5000 m</td></tr>
-<tr><td>Allure compétition progressive</td><td><span class="cap-chip cap-pink">75–100 %</span></td><td>Apprendre à gérer son allure</td><td>5 km progressifs</td></tr>
-<tr><td>Simulation compétition</td><td><span class="cap-chip cap-pink">Selon allure cible</span></td><td>Reproduire les contraintes de course</td><td>2 × 3000 m allure cible</td></tr>
-<tr><td>Negative split</td><td><span class="cap-chip cap-pink">Selon allure cible</span></td><td>Courir la deuxième partie plus vite</td><td>2e moitié plus rapide</td></tr>
-<tr><td>Spécifique fatigue</td><td><span class="cap-chip cap-pink">Selon allure cible</span></td><td>Maintenir l’allure avec fatigue</td><td>30 min EF + 3 km allure 10 km</td></tr>
+<div class="cap-family" data-tone="pink"><div class="cap-family-head"><span class="cap-family-mark"></span><div><h3>07 · LES SÉANCES SPÉCIFIQUES À LA COMPÉTITION</h3><p>Préparation spécifique</p></div></div><div class="cap-table-wrap"><table class="cap-table"><thead><tr><th>Type de séance</th><th>% VMA</th><th>Objectif</th><th>Exemple</th><th>Récupération</th></tr></thead><tbody>
+<tr><td>Allure 5 km</td><td><span class="cap-chip cap-pink">95–100 %</span></td><td>Préparer un 5 km</td><td>5 × 1000 m</td><td><span class="cap-rest">2 min à 3 min de trot.</span></td></tr>
+<tr><td>Allure 10 km</td><td><span class="cap-chip cap-pink">85–95 %</span></td><td>Préparer un 10 km</td><td>3 × 2000 m</td><td><span class="cap-rest">2 min à 3 min de trot.</span></td></tr>
+<tr><td>Allure semi-marathon</td><td><span class="cap-chip cap-pink">80–90 %</span></td><td>Préparer un semi</td><td>3 × 3000 m</td><td><span class="cap-rest">2 min à 3 min de trot.</span></td></tr>
+<tr><td>Allure marathon</td><td><span class="cap-chip cap-pink">75–85 %</span></td><td>Préparer un marathon</td><td>2 × 5000 m</td><td><span class="cap-rest">3 min à 5 min de trot.</span></td></tr>
+<tr><td>Allure compétition progressive</td><td><span class="cap-chip cap-pink">75–100 %</span></td><td>Apprendre à gérer son allure</td><td>5 km progressifs</td><td><span class="cap-rest">Aucune : effort continu avec accélération progressive.</span></td></tr>
+<tr><td>Simulation compétition</td><td><span class="cap-chip cap-pink">Selon allure cible</span></td><td>Reproduire les contraintes de course</td><td>2 × 3000 m allure cible</td><td><span class="cap-rest">3 min de trot entre les 2 blocs.</span></td></tr>
+<tr><td>Negative split</td><td><span class="cap-chip cap-pink">Selon allure cible</span></td><td>Courir la deuxième partie plus vite</td><td>2e moitié plus rapide</td><td><span class="cap-rest">Aucune : effort continu.</span></td></tr>
+<tr><td>Spécifique fatigue</td><td><span class="cap-chip cap-pink">Selon allure cible</span></td><td>Maintenir l’allure avec fatigue</td><td>30 min EF + 3 km allure 10 km</td><td><span class="cap-rest">Transition de 1 à 3 min selon l’objectif ; enchaînement direct possible.</span></td></tr>
 </tbody></table></div></div>
-<div class="cap-family" data-tone="cyan"><div class="cap-family-head"><span class="cap-family-mark"></span><div><h3>08 · LES SÉANCES MIXTES ET ALTERNATIVES</h3><p>Fartlek / Variations d’allures / Adaptation</p></div></div><div class="cap-table-wrap"><table class="cap-table"><thead><tr><th>Type de séance</th><th>% VMA</th><th>Objectif</th><th>Exemple</th></tr></thead><tbody>
-<tr><td>Fartlek</td><td><span class="cap-chip cap-cyan">70–100 %</span></td><td>Varier les intensités librement</td><td>10 × 1 min rapide / 1 min lente</td></tr>
-<tr><td>Fartlek pyramidal</td><td><span class="cap-chip cap-cyan">70–100 %</span></td><td>Varier les durées d’effort</td><td>1-2-3-4-3-2-1 min</td></tr>
-<tr><td>Progressif</td><td><span class="cap-chip cap-cyan">60–90 %</span></td><td>Accélérer progressivement</td><td>45 min du lent au rapide</td></tr>
-<tr><td>Alternance d’allures</td><td><span class="cap-chip cap-cyan">65–90 %</span></td><td>Travailler les changements de rythme</td><td>5 × (3 min EF + 2 min seuil)</td></tr>
-<tr><td>Course en nature</td><td><span class="cap-chip cap-cyan">60–80 %</span></td><td>Adaptation aux terrains</td><td>1 h vallonnée</td></tr>
-<tr><td>Trail</td><td><span class="cap-chip cap-cyan">60–80 %</span></td><td>Endurance et adaptation musculaire</td><td>1 h 30 en terrain varié</td></tr>
-<tr><td>Run & intervals</td><td><span class="cap-chip cap-cyan">Selon effort</span></td><td>Enchaîner course et efforts</td><td>4 × (1 km + exercice)</td></tr>
-<tr><td>Brick training</td><td><span class="cap-chip cap-cyan">Selon allure cible</span></td><td>Habituer le corps aux transitions</td><td>Vélo + course à pied</td></tr>
+<div class="cap-family" data-tone="cyan"><div class="cap-family-head"><span class="cap-family-mark"></span><div><h3>08 · LES SÉANCES MIXTES ET ALTERNATIVES</h3><p>Fartlek / Variations d’allures / Adaptation</p></div></div><div class="cap-table-wrap"><table class="cap-table"><thead><tr><th>Type de séance</th><th>% VMA</th><th>Objectif</th><th>Exemple</th><th>Récupération</th></tr></thead><tbody>
+<tr><td>Fartlek</td><td><span class="cap-chip cap-cyan">70–100 %</span></td><td>Varier les intensités librement</td><td>10 × 1 min rapide / 1 min lente</td><td><span class="cap-rest">1 min lente intégrée entre les efforts rapides.</span></td></tr>
+<tr><td>Fartlek pyramidal</td><td><span class="cap-chip cap-cyan">70–100 %</span></td><td>Varier les durées d’effort</td><td>1-2-3-4-3-2-1 min</td><td><span class="cap-rest">1 à 2 min de trot lent selon la durée de l’effort.</span></td></tr>
+<tr><td>Progressif</td><td><span class="cap-chip cap-cyan">60–90 %</span></td><td>Accélérer progressivement</td><td>45 min du lent au rapide</td><td><span class="cap-rest">Aucune : effort continu.</span></td></tr>
+<tr><td>Alternance d’allures</td><td><span class="cap-chip cap-cyan">65–90 %</span></td><td>Travailler les changements de rythme</td><td>5 × (3 min EF + 2 min seuil)</td><td><span class="cap-rest">Récupération intégrée : 3 min en EF entre les blocs au seuil.</span></td></tr>
+<tr><td>Course en nature</td><td><span class="cap-chip cap-cyan">60–80 %</span></td><td>Adaptation aux terrains</td><td>1 h vallonnée</td><td><span class="cap-rest">Aucune : course continue.</span></td></tr>
+<tr><td>Trail</td><td><span class="cap-chip cap-cyan">60–80 %</span></td><td>Endurance et adaptation musculaire</td><td>1 h 30 en terrain varié</td><td><span class="cap-rest">Aucune : course continue, adapter l’allure au terrain.</span></td></tr>
+<tr><td>Run & intervals</td><td><span class="cap-chip cap-cyan">Selon effort</span></td><td>Enchaîner course et efforts</td><td>4 × (1 km + exercice)</td><td><span class="cap-rest">2 à 3 min de marche/trot entre les blocs si nécessaire.</span></td></tr>
+<tr><td>Brick training</td><td><span class="cap-chip cap-cyan">Selon allure cible</span></td><td>Habituer le corps aux transitions</td><td>Vélo + course à pied</td><td><span class="cap-rest">Transition courte de 0 à 2 min selon l’objectif ; immédiate pour travailler l’enchaînement.</span></td></tr>
 </tbody></table></div></div>
-<div class="cap-family" data-tone="yellow"><div class="cap-family-head"><span class="cap-family-mark"></span><div><h3>09 · CLASSIFICATION PHYSIOLOGIQUE DES SÉANCES</h3><p>Qualités physiques et adaptations recherchées</p></div></div><div class="cap-table-wrap"><table class="cap-table"><thead><tr><th>Type de séance</th><th>% VMA</th><th>Objectif</th><th>Exemple</th></tr></thead><tbody>
-<tr><td>Endurance fondamentale</td><td><span class="cap-chip cap-yellow">60–70 %</span></td><td>Développer l’endurance fondamentale</td><td>EF, récupération, sortie longue</td></tr>
-<tr><td>Capacité aérobie</td><td><span class="cap-chip cap-yellow">60–80 %</span></td><td>Développer la capacité aérobie</td><td>Sorties longues, endurance active</td></tr>
-<tr><td>Puissance aérobie</td><td><span class="cap-chip cap-yellow">95–105 %</span></td><td>Développer la puissance aérobie</td><td>30/30, 400 m, 600 m, 1000 m</td></tr>
-<tr><td>VO₂max</td><td><span class="cap-chip cap-yellow">90–110 %</span></td><td>Améliorer la consommation maximale d’oxygène</td><td>Fractionné court et long</td></tr>
-<tr><td>Seuil lactique</td><td><span class="cap-chip cap-yellow">80–95 %</span></td><td>Améliorer la capacité à soutenir un effort</td><td>Tempo, cruise intervals, seuil fractionné</td></tr>
-<tr><td>Vitesse maximale</td><td><span class="cap-chip cap-yellow">Non applicable</span></td><td>Développer la vitesse maximale</td><td>Sprint, accélérations</td></tr>
-<tr><td>Économie de course</td><td><span class="cap-chip cap-yellow">75–100 %</span></td><td>Améliorer l’efficacité de la foulée</td><td>Gammes, lignes droites, éducatifs</td></tr>
-<tr><td>Force spécifique</td><td><span class="cap-chip cap-yellow">Selon pente et durée</span></td><td>Développer la force spécifique</td><td>Côtes courtes, côtes longues</td></tr>
-<tr><td>Résistance musculaire</td><td><span class="cap-chip cap-yellow">60–95 %</span></td><td>Améliorer la résistance musculaire</td><td>Sorties longues, côtes, spécifique fatigue</td></tr>
-<tr><td>Allure de compétition</td><td><span class="cap-chip cap-yellow">Selon distance</span></td><td>Travailler l’allure cible</td><td>Intervalles à allure cible</td></tr>
+<div class="cap-family" data-tone="yellow"><div class="cap-family-head"><span class="cap-family-mark"></span><div><h3>09 · CLASSIFICATION PHYSIOLOGIQUE DES SÉANCES</h3><p>Qualités physiques et adaptations recherchées</p></div></div><div class="cap-table-wrap"><table class="cap-table"><thead><tr><th>Type de séance</th><th>% VMA</th><th>Objectif</th><th>Exemple</th><th>Récupération</th></tr></thead><tbody>
+<tr><td>Endurance fondamentale</td><td><span class="cap-chip cap-yellow">60–70 %</span></td><td>Développer l’endurance fondamentale</td><td>EF, récupération, sortie longue</td><td><span class="cap-rest">Aucune : effort continu.</span></td></tr>
+<tr><td>Capacité aérobie</td><td><span class="cap-chip cap-yellow">60–80 %</span></td><td>Développer la capacité aérobie</td><td>Sorties longues, endurance active</td><td><span class="cap-rest">Aucune en continu ; 1 à 3 min de trot si le travail est fractionné.</span></td></tr>
+<tr><td>Puissance aérobie</td><td><span class="cap-chip cap-yellow">95–105 %</span></td><td>Développer la puissance aérobie</td><td>30/30, 400 m, 600 m, 1000 m</td><td><span class="cap-rest">Selon le format : de 30 s à 2 min 30 de trot.</span></td></tr>
+<tr><td>VO₂max</td><td><span class="cap-chip cap-yellow">90–110 %</span></td><td>Améliorer la consommation maximale d’oxygène</td><td>Fractionné court et long</td><td><span class="cap-rest">Selon le format : de 15 s à 2 min 30 de trot.</span></td></tr>
+<tr><td>Seuil lactique</td><td><span class="cap-chip cap-yellow">80–95 %</span></td><td>Améliorer la capacité à soutenir un effort</td><td>Tempo, cruise intervals, seuil fractionné</td><td><span class="cap-rest">1 à 3 min de trot entre les blocs.</span></td></tr>
+<tr><td>Vitesse maximale</td><td><span class="cap-chip cap-yellow">Non applicable</span></td><td>Développer la vitesse maximale</td><td>Sprint, accélérations</td><td><span class="cap-rest">2 à 4 min de récupération complète.</span></td></tr>
+<tr><td>Économie de course</td><td><span class="cap-chip cap-yellow">75–100 %</span></td><td>Améliorer l’efficacité de la foulée</td><td>Gammes, lignes droites, éducatifs</td><td><span class="cap-rest">45 à 90 s de marche/trot entre les répétitions.</span></td></tr>
+<tr><td>Force spécifique</td><td><span class="cap-chip cap-yellow">Selon pente et durée</span></td><td>Développer la force spécifique</td><td>Côtes courtes, côtes longues</td><td><span class="cap-rest">1 min 30 à 3 min, généralement le temps de redescendre.</span></td></tr>
+<tr><td>Résistance musculaire</td><td><span class="cap-chip cap-yellow">60–95 %</span></td><td>Améliorer la résistance musculaire</td><td>Sorties longues, côtes, spécifique fatigue</td><td><span class="cap-rest">Selon le format : aucune en continu ou 1 à 3 min entre les répétitions.</span></td></tr>
+<tr><td>Allure de compétition</td><td><span class="cap-chip cap-yellow">Selon distance</span></td><td>Travailler l’allure cible</td><td>Intervalles à allure cible</td><td><span class="cap-rest">2 à 5 min selon la distance et l’allure cible.</span></td></tr>
 </tbody></table></div></div>
-<div class="cap-family" data-tone="green"><div class="cap-family-head"><span class="cap-family-mark"></span><div><h3>10 · LES SÉANCES POUR LA PRÉPARATION HYROX</h3><p>Objectif HYROX Pro Double – fin avril 2027</p></div></div><div class="cap-table-wrap"><table class="cap-table"><thead><tr><th>Type de séance</th><th>% VMA</th><th>Objectif</th><th>Exemple</th></tr></thead><tbody>
-<tr><td>EF 45–60 min</td><td><span class="cap-chip cap-green">60–70 %</span></td><td>Base aérobie</td><td>45 à 60 min faciles</td></tr>
-<tr><td>Sortie longue 1 h 15</td><td><span class="cap-chip cap-green">60–70 %</span></td><td>Durabilité</td><td>1 h 15</td></tr>
-<tr><td>30/30</td><td><span class="cap-chip cap-green">100–105 %</span></td><td>VO₂max</td><td>2 × 8 × 30″/30″</td></tr>
-<tr><td>400 à 600 m</td><td><span class="cap-chip cap-green">95–100 %</span></td><td>Puissance aérobie</td><td>Répétitions de 400 à 600 m</td></tr>
-<tr><td>800 à 1000 m</td><td><span class="cap-chip cap-green">90–95 %</span></td><td>Capacité à courir vite</td><td>Répétitions de 800 à 1000 m</td></tr>
-<tr><td>Seuil 3 × 10 min</td><td><span class="cap-chip cap-green">85–90 %</span></td><td>Résistance à l’effort</td><td>3 × 10 min</td></tr>
-<tr><td>Tempo 20–30 min</td><td><span class="cap-chip cap-green">80–90 %</span></td><td>Endurance soutenue</td><td>20 à 30 min</td></tr>
-<tr><td>Fartlek</td><td><span class="cap-chip cap-green">70–100 %</span></td><td>Changements de rythme</td><td>Alternance d’allures</td></tr>
-<tr><td>Progressif</td><td><span class="cap-chip cap-green">60–90 %</span></td><td>Gestion de l’allure</td><td>Sortie progressive</td></tr>
-<tr><td>Course sous fatigue</td><td><span class="cap-chip cap-green">Selon allure cible</span></td><td>Spécificité HYROX</td><td>Course après effort fonctionnel</td></tr>
+<div class="cap-family" data-tone="green"><div class="cap-family-head"><span class="cap-family-mark"></span><div><h3>10 · LES SÉANCES POUR LA PRÉPARATION HYROX</h3><p>Objectif HYROX Pro Double – fin avril 2027</p></div></div><div class="cap-table-wrap"><table class="cap-table"><thead><tr><th>Type de séance</th><th>% VMA</th><th>Objectif</th><th>Exemple</th><th>Récupération</th></tr></thead><tbody>
+<tr><td>EF 45–60 min</td><td><span class="cap-chip cap-green">60–70 %</span></td><td>Base aérobie</td><td>45 à 60 min faciles</td><td><span class="cap-rest">Aucune : footing continu.</span></td></tr>
+<tr><td>Sortie longue 1 h 15</td><td><span class="cap-chip cap-green">60–70 %</span></td><td>Durabilité</td><td>1 h 15</td><td><span class="cap-rest">Aucune : sortie continue.</span></td></tr>
+<tr><td>30/30</td><td><span class="cap-chip cap-green">100–105 %</span></td><td>VO₂max</td><td>2 × 8 × 30″/30″</td><td><span class="cap-rest">30 s de trot entre répétitions ; 3 min entre les 2 séries.</span></td></tr>
+<tr><td>400 à 600 m</td><td><span class="cap-chip cap-green">95–100 %</span></td><td>Puissance aérobie</td><td>Répétitions de 400 à 600 m</td><td><span class="cap-rest">1 min 30 à 2 min de trot.</span></td></tr>
+<tr><td>800 à 1000 m</td><td><span class="cap-chip cap-green">90–95 %</span></td><td>Capacité à courir vite</td><td>Répétitions de 800 à 1000 m</td><td><span class="cap-rest">2 min à 2 min 30 de trot.</span></td></tr>
+<tr><td>Seuil 3 × 10 min</td><td><span class="cap-chip cap-green">85–90 %</span></td><td>Résistance à l’effort</td><td>3 × 10 min</td><td><span class="cap-rest">2 min de trot entre les blocs de 10 min.</span></td></tr>
+<tr><td>Tempo 20–30 min</td><td><span class="cap-chip cap-green">80–90 %</span></td><td>Endurance soutenue</td><td>20 à 30 min</td><td><span class="cap-rest">Aucune : effort continu.</span></td></tr>
+<tr><td>Fartlek</td><td><span class="cap-chip cap-green">70–100 %</span></td><td>Changements de rythme</td><td>Alternance d’allures</td><td><span class="cap-rest">1 min lente intégrée entre les efforts rapides.</span></td></tr>
+<tr><td>Progressif</td><td><span class="cap-chip cap-green">60–90 %</span></td><td>Gestion de l’allure</td><td>Sortie progressive</td><td><span class="cap-rest">Aucune : effort continu.</span></td></tr>
+<tr><td>Course sous fatigue</td><td><span class="cap-chip cap-green">Selon allure cible</span></td><td>Spécificité HYROX</td><td>Course après effort fonctionnel</td><td><span class="cap-rest">Enchaînement direct ou 1 à 3 min de transition selon le travail fonctionnel.</span></td></tr>
 </tbody></table></div></div>
 <div class="panel"><h2>REPÈRES POUR CONSTRUIRE UNE SÉANCE</h2><div class="cap-method-grid"><div class="cap-method"><strong>Échauffement</strong><span>15 à 20 min faciles, mobilité dynamique et quelques accélérations progressives avant les séances intenses.</span></div><div class="cap-method"><strong>Corps de séance</strong><span>Choisir une qualité principale. Éviter d’empiler plusieurs séances très exigeantes dans le même entraînement.</span></div><div class="cap-method"><strong>Récupération</strong><span>Adapter la récupération à l’objectif : courte et active au seuil, plus longue pour la vitesse et les efforts très intenses.</span></div><div class="cap-method"><strong>Retour au calme</strong><span>5 à 10 min de footing facile, puis mobilité douce si nécessaire.</span></div></div><div class="cap-note">Les % VMA sont des repères, pas des valeurs universelles. L’allure au seuil et les allures de compétition doivent être ajustées à partir des chronos et des capacités réelles de soutien.</div></div>
 </section>
