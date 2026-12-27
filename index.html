@@ -3707,15 +3707,10 @@ input,select,textarea{border-radius:10px;background:var(--input-bg);border-color
 <section id="garminPage" class="page">
   <div class="garmin-panel">
     <h2>MON SUIVI GARMIN</h2>
-    <div class="garmin-actions"><select id="garminDays"><option value="28">28 jours</option><option value="90">90 jours</option></select><button type="button" id="garminRefresh">ACTUALISER</button><span class="garmin-status" id="garminStatus">En attente</span></div>
-  </div>
-  <div class="garmin-panel"><h3 id="garminChartTitle">COURBE</h3><div id="garminChart" class="garmin-note">Touche une mesure dans le tableau.</div></div>
-  <div class="garmin-panel garmin-table-wrap">
-    <h3>MES MESURES</h3>
-    <table class="garmin-table"><thead><tr><th>Mesure</th><th>Dernière</th><th>Date</th><th>Moy. 7 j</th><th>Moy. période</th></tr></thead><tbody id="garminMetrics"></tbody></table>
+    <div class="garmin-actions"><button type="button" id="garminRefresh">ACTUALISER</button><span class="garmin-status" id="garminStatus">En attente</span></div>
   </div>
   <div class="garmin-panel garmin-table-wrap">
-    <h3>MES ACTIVITÉS</h3>
+    <h3>10 DERNIÈRES ACTIVITÉS</h3>
     <table class="garmin-table"><thead><tr><th>Date</th><th>Activité</th><th>Distance</th><th>Durée</th><th>FC moy.</th><th>Calories</th></tr></thead><tbody id="garminRows"></tbody></table>
   </div>
 </section>
@@ -7620,17 +7615,14 @@ async function loadGarmin() {
   status.className = "garmin-status wait";
   status.textContent = "Chargement…";
   rows.replaceChildren();
-  const jours = Number(document.getElementById("garminDays").value);
-  const { data: res, error } = await supabase.functions.invoke("garmin", { body: { jours } });
-  if (error || !res?.sources) {
-    let detail = res?.error || error?.message || "réponse inattendue";
+  const { data, error } = await supabase.functions.invoke("garmin");
+  if (error || !Array.isArray(data)) {
+    let detail = data?.error || error?.message || "réponse inattendue";
     try { detail = (await error.context.json()).error || detail; } catch {}
     status.className = "garmin-status error";
     status.textContent = "Erreur : " + detail;
     return;
   }
-  renderGarminMetrics(res.sources);
-  const data = Array.isArray(res.sources.activites?.data) ? res.sources.activites.data : [];
   for (const a of data) {
     const min = a.duration ? Math.round(a.duration / 60) : null;
     const cells = [
@@ -7643,56 +7635,9 @@ async function loadGarmin() {
     const tr = rows.insertRow();
     for (const v of cells) tr.insertCell().textContent = v ?? "—";
   }
-  const ko = Object.entries(res.sources).filter(([, v]) => v.erreur).map(([n, v]) => n + " (" + v.erreur + ")");
-  status.className = "garmin-status " + (ko.length ? "wait" : "ok");
-  status.textContent = data.length + " activité(s)" + (ko.length ? " · indisponible : " + ko.join(", ") : "");
+  status.className = "garmin-status ok";
+  status.textContent = data.length + " activité(s)";
 }
-
-// Toutes les valeurs chiffrées, classées par date
-function renderGarminMetrics(sources) {
-  const series = {};
-  const today = new Date().toISOString().slice(0, 10);
-  const walk = (v, name, date) => {
-    if (Array.isArray(v)) return v.forEach(x => x && typeof x === "object" && !Array.isArray(x) && walk(x, name, date));
-    if (v && typeof v === "object") {
-      const d = v.calendarDate || v.date || v.summaryDate;
-      if (typeof d === "string") date = d.slice(0, 10);
-      for (const [k, x] of Object.entries(v)) {
-        if (!/(id|pk|timestamp|gmt|local|version)$/i.test(k)) walk(x, name + " · " + k, date);
-      }
-    } else if (typeof v === "number") (series[name] ||= {})[date] = v;
-  };
-  for (const [nom, src] of Object.entries(sources)) if (nom !== "activites") walk(src.data, nom, today);
-
-  const fmt = n => n.toLocaleString("fr-FR", { maximumFractionDigits: 1 });
-  const mean = a => fmt(a.reduce((s, p) => s + p[1], 0) / a.length);
-  const since = new Date(Date.now() - 6 * 86400000).toISOString().slice(0, 10);
-  const body = document.getElementById("garminMetrics");
-  body.replaceChildren();
-  document.getElementById("garminChart").textContent = "Touche une mesure dans le tableau.";
-  for (const name of Object.keys(series).sort()) {
-    const pts = Object.entries(series[name]).sort();
-    const last = pts.at(-1), week = pts.filter(p => p[0] >= since);
-    const tr = body.insertRow();
-    for (const v of [name, fmt(last[1]), last[0], week.length ? mean(week) : "—", mean(pts)]) tr.insertCell().textContent = v;
-    tr.style.cursor = "pointer";
-    tr.onclick = () => drawGarminChart(name, pts);
-  }
-}
-
-function drawGarminChart(name, pts) {
-  document.getElementById("garminChartTitle").textContent = name;
-  const values = pts.map(p => p[1]), min = Math.min(...values), max = Math.max(...values);
-  const t = pts.map(p => Date.parse(p[0])), span = (t.at(-1) - t[0]) || 1;
-  const xy = pts.map((p, i) => [10 + 580 * (t[i] - t[0]) / span, 140 - 120 * (p[1] - min) / ((max - min) || 1)]);
-  const box = document.getElementById("garminChart");
-  box.innerHTML = `<svg viewBox="0 0 600 150" style="width:100%;color:var(--green)">
-    <polyline fill="none" stroke="currentColor" stroke-width="2" points="${xy.join(" ")}"/>
-    ${xy.map(c => `<circle cx="${c[0]}" cy="${c[1]}" r="3" fill="currentColor"/>`).join("")}</svg>
-    <div>${pts[0][0]} → ${pts.at(-1)[0]} · min ${min} · max ${max}</div>`;
-  box.scrollIntoView({ block: "nearest" });
-}
-document.getElementById("garminDays").addEventListener("change", loadGarmin);
 document.getElementById("garminRefresh").addEventListener("click", loadGarmin);
 document.querySelector('.tab[data-page="garminPage"]').addEventListener("click", loadGarmin);
 
