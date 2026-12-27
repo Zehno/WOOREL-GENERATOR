@@ -45,6 +45,11 @@ nav{max-width:96vw;overflow-x:auto;white-space:nowrap}
 /* Planning en plein écran, le menu reste par-dessus */
 #planFrame,#tapisFrame,#chronoFrame{position:fixed;top:0;left:0;width:100%!important;height:100dvh!important;padding-top:env(safe-area-inset-top);z-index:1}
 nav{z-index:2}
+#suivi>section{display:none}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:8px 0 16px}
+.tile{background:#121622a6;border:1px solid #ffffff1f;border-radius:18px;padding:12px;backdrop-filter:blur(18px)}
+.tile small{display:block;font-size:12px;color:#ffffff9c}.tile b{display:block;font-size:22px;font-weight:500;margin-top:4px}
+.act{margin-bottom:10px}.act summary{cursor:pointer;font-weight:600}.act .tiles{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -102,7 +107,7 @@ nav{z-index:2}
 <div class="view" id="planning" hidden><iframe id="planFrame" title="Planning" style="display:block;width:100%;height:calc(100dvh - 110px);border:0;background:transparent;color-scheme:normal"></iframe></div>
 <div class="view" id="chrono" hidden><div hidden><h1>Chronomètre</h1><section class="card">
   <div class="big" id="time">00:00.0</div><div class="row"><button id="start">Démarrer</button><button id="reset">Remettre à zéro</button></div></section></div><iframe id="chronoFrame" title="Chronomètre" allow="fullscreen; autoplay" allowfullscreen style="border:0;background:transparent;color-scheme:normal"></iframe></div>
-<div class="view" id="suivi" hidden><h1>Mon suivi</h1><section class="card" style="overflow-x:auto">
+<div class="view" id="suivi" hidden><h1>Mon suivi</h1><div id="garmin"><p class="muted">Données Garmin en attente…</p></div><section class="card" style="overflow-x:auto">
   <table><thead><tr><th>Date</th><th>Activité</th><th>Distance</th><th>Durée</th><th>FC moy.</th></tr></thead><tbody id="rows"></tbody></table></section></div>
 <div class="view" id="biblio" hidden><h1>Bibliothèque</h1><section class="card"><p class="muted">À construire. Tes WOD sont conservés dans Supabase.</p></section></div>
 <div class="view" id="aide" hidden><h1>Aide au sport</h1>
@@ -222,12 +227,118 @@ for (const [i, name] of ["Séance faite", "10 000 pas", "10 min de mobilité", "
   $("checks").append(label);
 }
 
+// Cases bien-être : une case n'apparaît que si Garmin envoie la valeur
+function renderBienEtre({ bienEtre: b, erreurs }) {
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  // cherche une valeur par son nom, quelle que soit sa place dans la réponse
+  const find = (o, k) => {
+    if (!o || typeof o !== "object") return null;
+    if (o[k] != null && typeof o[k] !== "object") return o[k];
+    for (const v of Object.values(o)) { const r = find(v, k); if (r != null) return r; }
+    return null;
+  };
+  // jour le plus récent qui contient la valeur
+  const last = (o, test) => {
+    const list = Array.isArray(o) ? o : Object.values(o || {}).find(Array.isArray) || [];
+    return [...list].sort((x, y) => String(y.calendarDate).localeCompare(String(x.calendarDate))).find(x => test(x) != null);
+  };
+  const latest = (o, get) => { const d = last(o, get); return d ? get(d) : null; };
+  const day = k => latest(b.resume, d => find(d, k));
+  const hm = s => Math.floor(s / 3600) + " h " + String(Math.round(s % 3600 / 60)).padStart(2, "0");
+  const n = v => Math.round(v).toLocaleString("fr-FR");
+  const sleep = k => find(b.sommeil, k);
+  const weight = latest(b.poids?.dailyWeightSummaries, d => find(d, "weight")) ?? find(b.poids, "weight");
+  const list = [
+    ["Pas", latest(b.pas, d => find(d, "totalSteps")), n],
+    ["Objectif de pas", latest(b.pas, d => find(d, "stepGoal")), n],
+    ["Body Battery", latest(b.resume, d => d.bodyBattery?.latestValue), n],
+    ["Stress moyen", latest(b.stress, d => find(d, "overallStressLevel")), n],
+    ["FC au repos", latest(b.resume, d => d.heartRate?.restingValue), v => n(v) + " bpm"],
+    ["Score de sommeil", b.sommeil?.dailySleepDTO?.sleepScores?.overall?.value ?? b.sommeil?.sleepScores?.overall?.value, n],
+    ["Durée du sommeil", sleep("sleepTimeSeconds"), hm],
+    ["Sommeil profond", sleep("deepSleepSeconds"), hm],
+    ["Sommeil léger", sleep("lightSleepSeconds"), hm],
+    ["Sommeil paradoxal", sleep("remSleepSeconds"), hm],
+    ["VFC nocturne", latest(b.vfc, d => d.lastNightAvg), v => n(v) + " ms"],
+    ["VFC sur 7 jours", latest(b.vfc, d => d.weeklyAvg), v => n(v) + " ms"],
+    ["Calories du jour", day("totalKilocalories"), v => n(v) + " kcal"],
+    ["Âge physique", find(b.ageForme, "fitnessAge"), n],
+    ["Poids", weight, v => (v / 1000).toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " kg"]
+  ].filter(x => x[1] != null && x[1] >= 0);
+  const grid = el("div", "tiles");
+  for (const [label, value, format] of list) {
+    const t = el("div", "tile");
+    t.append(el("small", "", label), el("b", "", format(value)));
+    grid.append(t);
+  }
+  const raw = el("details", "card act");
+  const pre = el("pre", "", JSON.stringify({ erreurs, bienEtre: b }, null, 1));
+  pre.style.cssText = "white-space:pre-wrap;font-size:11px;max-height:300px;overflow:auto";
+  raw.append(el("summary", "", "Réponse brute de Garmin (pour ajuster les cases)"), pre);
+  document.getElementById("garmin").prepend(el("h2", "", "Bien-être (dernières valeurs)"), grid, raw);
+}
+
+// Mon suivi : cases façon Garmin Connect (seules les données reçues sont affichées)
+function renderSuivi(data) {
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const num = (v, d = 0) => v.toLocaleString("fr-FR", { maximumFractionDigits: d });
+  const time = s => { const m = Math.round(s / 60); return m < 60 ? m + " min" : Math.floor(m / 60) + " h " + String(m % 60).padStart(2, "0"); };
+  const pace = v => { const s = Math.round(1000 / v); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") + " /km"; };
+  const type = a => a.activityType?.typeKey || "";
+  const fields = [
+    ["Distance", a => a.distance && num(a.distance / 1000, 2) + " km"],
+    ["Durée", a => a.duration && time(a.duration)],
+    ["Allure moyenne", a => a.averageSpeed && /run|walk|hik/.test(type(a)) && pace(a.averageSpeed)],
+    ["Vitesse moyenne", a => a.averageSpeed && !/run|walk|hik|swim/.test(type(a)) && num(a.averageSpeed * 3.6, 1) + " km/h"],
+    ["FC moyenne", a => a.averageHR && num(a.averageHR) + " bpm"],
+    ["FC max", a => a.maxHR && num(a.maxHR) + " bpm"],
+    ["Calories", a => a.calories && num(a.calories) + " kcal"],
+    ["Dénivelé positif", a => a.elevationGain && num(a.elevationGain) + " m"],
+    ["Cadence", a => a.averageRunningCadenceInStepsPerMinute && num(a.averageRunningCadenceInStepsPerMinute) + " ppm"],
+    ["Foulée", a => a.avgStrideLength && num(a.avgStrideLength / 100, 2) + " m"],
+    ["Puissance moyenne", a => a.avgPower && num(a.avgPower) + " W"],
+    ["Effet aérobie", a => a.aerobicTrainingEffect && num(a.aerobicTrainingEffect, 1)],
+    ["Effet anaérobie", a => a.anaerobicTrainingEffect && num(a.anaerobicTrainingEffect, 1)],
+    ["Charge d'entraînement", a => a.activityTrainingLoad && num(a.activityTrainingLoad)],
+    ["VO2 max", a => a.vO2MaxValue && num(a.vO2MaxValue)],
+    ["Pas", a => a.steps && num(a.steps)]
+  ];
+  const tiles = list => {
+    const grid = el("div", "tiles");
+    for (const [label, value] of list) {
+      const t = el("div", "tile");
+      t.append(el("small", "", label), el("b", "", value));
+      grid.append(t);
+    }
+    return grid;
+  };
+  const values = a => fields.map(([l, f]) => [l, f(a)]).filter(x => x[1]);
+  const date = a => a.startTimeLocal ? new Date(a.startTimeLocal.replace(" ", "T")).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" }) : "";
+  const sum = k => data.reduce((t, a) => t + (a[k] || 0), 0);
+  const list = el("div");
+  for (const a of data) {
+    const d = el("details", "card act");
+    d.append(el("summary", "", [a.activityName, date(a)].filter(Boolean).join(" · ")), tiles(values(a)));
+    d.open = list.childElementCount === 0;
+    list.append(d);
+  }
+  document.getElementById("garmin").replaceChildren(
+    el("h2", "", "Total des " + data.length + " dernières activités"),
+    tiles([["Activités", data.length], ["Distance", num(sum("distance") / 1000, 1) + " km"], ["Durée", time(sum("duration"))], ["Calories", num(sum("calories")) + " kcal"]]),
+    el("h2", "", "Activités"), list);
+}
+
 async function loadGarmin() {
-  const { data, error } = await supabase.functions.invoke("garmin");
+  let { data, error } = await supabase.functions.invoke("garmin", { body: { bienEtre: true } });
+  const sante = data?.bienEtre ? data : null;
+  if (sante) data = sante.activities;
   if (error || !Array.isArray(data) || !data.length) {
     $("detail").textContent = error ? "Garmin indisponible." : "Aucune activité.";
+    $("garmin").textContent = $("detail").textContent;
     return;
   }
+  renderSuivi(data);
+  if (sante) renderBienEtre(sante);
   $("rows").replaceChildren();
   for (const x of data) {
     const tr = $("rows").insertRow();
