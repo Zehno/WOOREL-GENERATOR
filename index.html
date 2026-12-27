@@ -50,6 +50,16 @@ nav{z-index:2}
 .tile{background:#121622a6;border:1px solid #ffffff1f;border-radius:18px;padding:12px;backdrop-filter:blur(18px)}
 .tile small{display:block;font-size:12px;color:#ffffff9c}.tile b{display:block;font-size:22px;font-weight:500;margin-top:4px}
 .act{margin-bottom:10px}.act summary{cursor:pointer;font-weight:600}.act .tiles{margin-bottom:0}
+/* Adaptation à la taille de l'écran */
+main,#app{width:100%;max-width:1400px!important;margin-left:auto!important;margin-right:auto!important}
+.view{min-width:0}
+@media(max-width:700px){
+  body{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}
+  nav{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;width:calc(100% - 16px);max-width:none!important;overflow:visible!important;white-space:normal!important;border-radius:22px;padding:6px;bottom:calc(8px + env(safe-area-inset-bottom))}
+  nav button{font-size:10px;line-height:1.2;padding:8px 1px;min-width:0;border-radius:14px!important}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:1600px){body{font-size:17px}}
 </style>
 </head>
 <body>
@@ -189,6 +199,23 @@ function showTapis() {
   f.srcdoc = OLD.slice(0, end) + SKIN + "<style>\nhtml,html body,html body #appShell{--green:#fff!important;--accent:#fff!important;--border:#ffffff1f!important;background:transparent!important}\n#appShell>header,#appShell nav.tabs,#hubBackButton,.page{display:none!important}\nhtml body{font-family:-apple-system,Inter,Segoe UI,sans-serif!important;padding:12px 12px calc(100px + env(safe-area-inset-bottom))!important}\nhtml body #appShell,html body #appShell>main,html body #appShell #treadmillPage{margin:0!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}html body #appShell,html body #appShell>main{display:block;padding:0!important}html body #appShell #treadmillPage{display:block!important}\nhtml body #appShell #treadmillPage *{letter-spacing:normal!important;text-transform:none!important}\nhtml body #appShell #treadmillPage .planning-eyebrow{display:none!important}\nhtml body #appShell #treadmillPage h2{font-size:clamp(22px,4vw,32px)!important;font-weight:600!important}\nhtml body #appShell #treadmillPage :is(.panel,.treadmill-total-card,.treadmill-kpi){background:#121622a6!important;border:1px solid #ffffff1f!important;border-radius:20px!important;box-shadow:none!important;color:#fff!important}\nhtml body #appShell #treadmillPage :is(.treadmill-total-value,.treadmill-total-label,.treadmill-kpi strong){color:#fff!important}\nhtml body #appShell #treadmillPage button{border-radius:30px!important;border:1px solid #ffffff26!important;background:#ffffff14!important;color:#fff!important;box-shadow:none!important}\nhtml body #appShell #treadmillPage .primary{background:#fff!important;color:#111!important}\nhtml body #appShell #treadmillPage .hidden{display:none!important}\nhtml body #appShell #treadmillPage input{background:#ffffff1a!important;border:1px solid #ffffff40!important;border-radius:12px!important;color:#fff!important}\n<\/style>" + OLD.slice(end);
 }
 document.querySelector('[data-view="tapis"]').addEventListener("click", showTapis);
+// Adapte les pages reprises de l'ancien site à l'appareil et à la taille d'écran
+const PAGE_ADAPT = "<style>\nhtml,html body{width:100%!important;margin:0!important;overflow-x:hidden}\nhtml body #appShell,html body #appShell>main{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:0!important;background:transparent!important}\nhtml body #appShell :is(#planningPage,#treadmillPage,#timer){width:100%!important;max-width:1400px!important;margin:0 auto!important;min-width:0!important;box-sizing:border-box}\n@media(max-width:700px){html body{padding:10px 8px calc(150px + env(safe-area-inset-bottom))!important}#fsTimerOverlay{padding-bottom:calc(140px + env(safe-area-inset-bottom))!important}html body #appShell #planningPage .planning-month-grid{gap:2px!important}html body #appShell #planningPage .planning-year-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}\n<\/style>";
+const petitEcran = window.matchMedia("(max-width: 760px)");
+for (const id of ["planFrame", "tapisFrame", "chronoFrame"]) {
+  document.getElementById(id).addEventListener("load", e => {
+    const d = e.target.contentDocument;
+    if (!d?.body) return;
+    d.body.insertAdjacentHTML("beforeend", PAGE_ADAPT);
+    const mode = () => {
+      d.body.classList.toggle("ui-smartphone", petitEcran.matches);
+      d.body.classList.toggle("ui-computer", !petitEcran.matches);
+    };
+    mode();
+    setTimeout(mode, 800);
+    petitEcran.addEventListener("change", mode);
+  });
+}
 // Ton du nouveau site sur le Planning
 const PLANNING_TON = "<style>\nhtml body,html body #appShell{--green:#fff!important;--accent:#fff!important;--card-bg:#121622a6!important;--panel:#121622b8!important;--panel2:#ffffff14!important;--input-bg:#ffffff1a!important;--border:#ffffff1f!important;background:transparent!important}\nhtml body #appShell #planningPage .panel:not(.planning-calendar-panel),html body #appShell #planningPage .planning-session[class],html body #appShell #planningPage .planning-day-column{background:#121622a6!important;border-color:#ffffff1f!important;border-radius:18px!important;box-shadow:none!important}\nhtml body #appShell #planningPage .planning-session[class]{background:#ffffff12!important;border-radius:14px!important;border-left-width:4px!important}\n#planningEditorPanel{background:#1b2233f5!important;border:1px solid #ffffff26!important;border-radius:20px!important}\nhtml body #appShell #planningPage .primary{background:#fff!important;color:#111!important}\nhtml body #appShell #planningPage :is(input,select,textarea){background:#ffffff1a!important;border:1px solid #ffffff40!important;border-radius:12px!important;color:#fff!important}\nhtml body #appShell #planningPage option{color:#000}\nhtml body #appShell #planningPage .planning-session.cat-COURSE{border-left-color:#ef4444!important}html body #appShell #planningPage .planning-session.cat-CYCLISME{border-left-color:#22c55e!important}html body #appShell #planningPage .planning-session.cat-FORCE{border-left-color:#ff9f1c!important}html body #appShell #planningPage .planning-session.cat-MUSCULATION{border-left-color:#ff9f1c!important}html body #appShell #planningPage .planning-session.cat-RECUPERATION{border-left-color:#38bdf8!important}html body #appShell #planningPage .planning-session.cat-NATATION{border-left-color:#06b6d4!important}html body #appShell #planningPage .planning-session.cat-CORE{border-left-color:#e879f9!important}html body #appShell #planningPage .planning-session.cat-TESTS{border-left-color:#f97316!important}html body #appShell #planningPage .planning-session.cat-WOD{border-left-color:#a78bfa!important}html body #appShell #planningPage .planning-week-sidebar{background:none!important;border:0!important;box-shadow:none!important}html body{padding:12px 12px calc(100px + env(safe-area-inset-bottom))!important}#planningEditorPanel{margin-bottom:90px!important}@media(min-width:900px){html body #appShell #planningPage #planningWeekDays{min-height:calc(100dvh - 500px)!important;align-items:stretch!important;grid-auto-rows:1fr}html body #appShell #planningPage #planningWeekDays>*{align-self:stretch!important;height:auto!important}}<\/style>";
 document.getElementById("planFrame").addEventListener("load", e => {
