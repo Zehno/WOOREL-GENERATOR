@@ -2710,6 +2710,7 @@ input,select,textarea{border-radius:10px;background:var(--input-bg);border-color
   <button class="tab" data-page="historyPage"><span class="tab-icon">↺</span><span class="tab-text">HISTORIQUE</span></button>
   <button class="tab" data-page="karvonenPage"><span class="tab-icon">♥</span><span class="tab-text">FC KARVONEN</span></button>
   <button class="tab" data-page="treadmillPage"><span class="tab-icon">◉</span><span class="tab-text">ODOMÈTRE TAPIS</span></button>
+  <button class="tab" data-page="garminPage"><span class="tab-icon">⌚</span><span class="tab-text">MON SUIVI</span></button>
   <div class="sidebar-footer">PRÉPARATION · PERFORMANCE</div>
 </nav>
 
@@ -3703,6 +3704,17 @@ input,select,textarea{border-radius:10px;background:var(--input-bg);border-color
 </section>
 
 <!-- HISTORIQUE -->
+<section id="garminPage" class="page">
+  <div class="garmin-panel">
+    <h2>MON SUIVI GARMIN</h2>
+    <div class="garmin-actions"><button type="button" id="garminRefresh">ACTUALISER</button><span class="garmin-status" id="garminStatus">En attente</span></div>
+  </div>
+  <div class="garmin-panel garmin-table-wrap">
+    <h3>10 DERNIÈRES ACTIVITÉS</h3>
+    <table class="garmin-table"><thead><tr><th>Date</th><th>Activité</th><th>Distance</th><th>Durée</th><th>FC moy.</th><th>Calories</th></tr></thead><tbody id="garminRows"></tbody></table>
+  </div>
+</section>
+
 <section id="historyPage" class="page">
   <h2>HISTORIQUE DES SÉANCES</h2>
   <div class="panel">
@@ -7595,6 +7607,39 @@ document.getElementById("logoutButton").addEventListener("click", async () => {
   }
   showLoggedOut();
 });
+
+// Garmin : lecture via la fonction Supabase « garmin »
+async function loadGarmin() {
+  const status = document.getElementById("garminStatus");
+  const rows = document.getElementById("garminRows");
+  status.className = "garmin-status wait";
+  status.textContent = "Chargement…";
+  rows.replaceChildren();
+  const { data, error } = await supabase.functions.invoke("garmin");
+  if (error || !Array.isArray(data)) {
+    let detail = data?.error || error?.message || "réponse inattendue";
+    try { detail = (await error.context.json()).error || detail; } catch {}
+    status.className = "garmin-status error";
+    status.textContent = "Erreur : " + detail;
+    return;
+  }
+  for (const a of data) {
+    const min = a.duration ? Math.round(a.duration / 60) : null;
+    const cells = [
+      a.startTimeLocal?.slice(0, 10), a.activityName,
+      a.distance ? (a.distance / 1000).toFixed(2) + " km" : null,
+      min === null ? null : min + " min",
+      a.averageHR ? Math.round(a.averageHR) + " bpm" : null,
+      a.calories ? Math.round(a.calories) + " kcal" : null
+    ];
+    const tr = rows.insertRow();
+    for (const v of cells) tr.insertCell().textContent = v ?? "—";
+  }
+  status.className = "garmin-status ok";
+  status.textContent = data.length + " activité(s)";
+}
+document.getElementById("garminRefresh").addEventListener("click", loadGarmin);
+document.querySelector('.tab[data-page="garminPage"]').addEventListener("click", loadGarmin);
 
 const { data: { session } } = await supabase.auth.getSession();
 if (session) {
