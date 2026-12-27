@@ -60,6 +60,13 @@ main,#app{width:100%;max-width:1400px!important;margin-left:auto!important;margi
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(min-width:1600px){body{font-size:17px}}
+#hub{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-bottom:14px}
+#hub .full{grid-column:1/-1}.kpi{grid-column:auto!important;border-top:3px solid;text-align:center}
+.gauge{width:140px;height:140px;border-radius:50%;margin:4px auto 10px;display:grid;place-items:center}
+.gauge>div{width:116px;height:116px;border-radius:50%;background:#1b2233;display:grid;place-content:center}
+.gauge b{font-size:34px;font-weight:500}.gauge small{font-size:11px;color:#ffffff9c}
+.chart{display:flex;align-items:flex-end;gap:6px;margin:10px 0}.chart>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.chart i{width:100%;max-width:22px;border-radius:4px;min-height:3px}.chart small{font-size:10px;color:#ffffff9c}
 </style>
 </head>
 <body>
@@ -75,8 +82,9 @@ main,#app{width:100%;max-width:1400px!important;margin-left:auto!important;margi
 <div class="view" id="home">
   <p class="muted" id="today"></p>
   <h1>Bonjour Orel. <span id="headline">Prêt à bouger ?</span></h1>
+  <div id="hub" class="grid"></div>
   <div class="grid">
-    <section class="card">
+    <section class="card" hidden>
       <h2>Forme du jour</h2>
       <div class="row">
         <div class="ring">—</div>
@@ -89,17 +97,17 @@ main,#app{width:100%;max-width:1400px!important;margin-left:auto!important;margi
       </div>
       <p class="muted">À brancher à la prochaine étape.</p>
     </section>
-    <section class="card">
+    <section class="card" hidden>
       <h2>Dernière séance</h2>
       <div><span class="big" id="distance">—</span> km</div>
       <p class="muted" id="detail">Chargement…</p>
     </section>
-    <section class="card">
+    <section class="card" hidden>
       <h2>10 dernières activités</h2>
       <div class="bars" id="bars"></div>
       <p class="muted">Distance par activité, de la plus ancienne à la plus récente.</p>
     </section>
-    <section class="card third" style="grid-column:span 1 / span 3">
+    <section class="card third" style="grid-column:1/-1">
       <h2>Objectif HYROX Pro Double</h2>
       <div><span class="big" id="days">—</span> jours</div>
       <p class="muted">Date de la course :</p>
@@ -254,6 +262,91 @@ for (const [i, name] of ["Séance faite", "10 000 pas", "10 min de mobilité", "
   $("checks").append(label);
 }
 
+// Accueil : hub façon Garmin, uniquement avec des valeurs reçues (rien n'est inventé)
+function renderHub(sante, recentes) {
+  const b = sante?.bienEtre || {};
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const n = v => Math.round(v).toLocaleString("fr-FR");
+  const iso = ago => new Date(Date.now() - ago * 86400000).toLocaleDateString("fr-CA");
+  // tous les objets datés d'une réponse, et recherche d'un champ par son nom
+  const dated = (o, out = []) => {
+    if (o && typeof o === "object") {
+      if (o.calendarDate) out.push(o); else Object.values(o).forEach(v => dated(v, out));
+    }
+    return out;
+  };
+  const find = (o, k) => {
+    if (!o || typeof o !== "object") return null;
+    if (typeof o[k] === "number") return o[k];
+    for (const v of Object.values(o)) { const r = find(v, k); if (r != null) return r; }
+    return null;
+  };
+  const series = (o, get) => dated(o).map(d => [d.calendarDate, get(d)]).filter(x => x[1] != null).sort((x, y) => x[0].localeCompare(y[0]));
+  const acts = Array.isArray(b.activites28j) ? b.activites28j : recentes || [];
+  // somme par jour sur les 7 derniers jours
+  const week = get => Array.from({ length: 7 }, (_, i) => {
+    const d = iso(6 - i);
+    return [d, acts.filter(a => a.startTimeLocal?.startsWith(d)).reduce((t, a) => t + (get(a) || 0), 0)];
+  });
+  const total = list => list.reduce((t, x) => t + x[1], 0);
+
+  const ring = (value, max, color, unit) => {
+    const r = el("div", "gauge");
+    r.style.background = `conic-gradient(${color} ${value == null ? 0 : Math.min(value / max, 1) * 360}deg, #ffffff1f 0)`;
+    const c = el("div");
+    c.append(el("b", "", value == null ? "—" : n(value)), el("small", "", unit));
+    r.append(c);
+    return r;
+  };
+  const bars = (list, color) => {
+    const box = el("div", "chart"), max = Math.max(...list.map(x => x[1]), 1);
+    for (const [d, v] of list) {
+      const col = el("div"), bar = el("i");
+      bar.style.cssText = `height:${Math.round(60 * v / max)}px;background:${color}`;
+      col.title = d + " : " + n(v);
+      col.append(bar, el("small", "", new Date(d + "T12:00").toLocaleDateString("fr-FR", { weekday: "narrow" })));
+      box.append(col);
+    }
+    return box;
+  };
+  const card = (title, color, ...content) => {
+    const c = el("section", "card kpi");
+    c.style.borderTopColor = color;
+    c.append(el("h2", "", title), ...content.filter(Boolean));
+    return c;
+  };
+  const note = t => el("p", "muted", t);
+  const absent = (title, color) => {
+    const a = el("a", "muted", "Voir dans Garmin Connect ↗");
+    a.href = "https://connect.garmin.com/"; a.target = "_blank"; a.rel = "noopener";
+    return card(title, color, ring(null, 1, color, ""), note("Non fourni par ta clé Garmin."), a);
+  };
+
+  const nights = series(b.nuits, d => d.sleepScores?.overall?.value);
+  const sleep = b.sommeil?.dailySleepDTO?.sleepScores?.overall?.value ?? nights.at(-1)?.[1] ?? null;
+  const vo2 = series(b.vo2max, d => find(d, "vo2MaxPreciseValue") ?? find(d, "vo2MaxValue"));
+  const vo2Value = vo2.at(-1)?.[1] ?? acts.find(a => a.vO2MaxValue)?.vO2MaxValue ?? null;
+  const load = week(a => a.activityTrainingLoad);
+  const from28 = iso(27);
+  const load28 = acts.filter(a => (a.startTimeLocal || "") >= from28).reduce((t, a) => t + (a.activityTrainingLoad || 0), 0) / 4;
+  const intensity = week(a => (a.moderateIntensityMinutes || 0) + 2 * (a.vigorousIntensityMinutes || 0));
+  const hasLoad = acts.some(a => a.activityTrainingLoad != null);
+  const hasIntensity = acts.some(a => a.moderateIntensityMinutes != null || a.vigorousIntensityMinutes != null);
+
+  const hub = document.getElementById("hub");
+  hub.replaceChildren(
+    card("Score de sommeil", "#8fa8ff", ring(sleep, 100, "#8fa8ff", "sur 100"), nights.length ? bars(nights, "#8fa8ff") : null),
+    card("VO2 max", "#5fe0c0", ring(vo2Value, 75, "#5fe0c0", "ml/kg/min"), vo2.length > 1 ? bars(vo2.slice(-7), "#5fe0c0") : null),
+    card("Charge d'entraînement", "#ffb066", ring(hasLoad ? total(load) : null, Math.max(load28 * 1.5, total(load), 1), "#ffb066", "7 jours"),
+      hasLoad ? bars(load, "#ffb066") : null, hasLoad ? note("Somme de tes activités. Moyenne hebdo sur 28 jours : " + n(load28)) : null),
+    card("Intensité d'entraînement", "#ff8fa3", ring(hasIntensity ? total(intensity) : null, 150, "#ff8fa3", "min / 150"),
+      hasIntensity ? bars(intensity, "#ff8fa3") : null, note("Minutes de tes activités sur 7 jours, les intenses comptent double.")),
+    absent("Préparation à l'entraînement", "#c59bff"),
+    absent("Statut d'entraînement", "#ffe27a"),
+    absent("Score d'endurance", "#7ad3ff"));
+  if (!sante) hub.prepend(el("p", "muted full", "Sommeil, VO2 max : mets à jour la fonction Supabase « garmin »."));
+}
+
 // Cases bien-être : une case n'apparaît que si Garmin envoie la valeur
 function renderBienEtre({ bienEtre: b, erreurs }) {
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -359,11 +452,13 @@ async function loadGarmin() {
   let { data, error } = await supabase.functions.invoke("garmin", { body: { bienEtre: true } });
   const sante = data?.bienEtre ? data : null;
   if (sante) data = sante.activities;
+  renderHub(sante, data);
   if (error || !Array.isArray(data) || !data.length) {
     $("detail").textContent = error ? "Garmin indisponible." : "Aucune activité.";
     $("garmin").textContent = $("detail").textContent;
     return;
   }
+  data = data.slice(0, 10);
   renderSuivi(data);
   if (sante) renderBienEtre(sante);
   $("rows").replaceChildren();
