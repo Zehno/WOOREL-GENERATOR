@@ -2795,6 +2795,7 @@ input,select,textarea{border-radius:10px;background:var(--input-bg);border-color
   <button class="tab tab-home" data-page="homePage"><span class="tab-icon">⌂</span><span class="tab-text">ACCUEIL</span></button>
   <button class="tab" data-page="planningPage"><span class="tab-icon">▦</span><span class="tab-text">PLANNING</span></button>
   <button class="tab" data-page="capSessionsPage"><span class="tab-icon">🏃</span><span class="tab-text">SÉANCES CAP</span></button>
+  <button class="tab" data-page="veloSessionsPage"><span class="tab-icon">🚴</span><span class="tab-text">SÉANCES VÉLO</span></button>
   <button class="tab" data-page="vmaPage"><span class="tab-icon">↗</span><span class="tab-text">VMA &amp; ALLURES</span></button>
   <button class="tab" data-page="libraryPage"><span class="tab-icon">▤</span><span class="tab-text">BIBLIOTHÈQUE WOD</span></button>
   <button class="tab" data-page="timer"><span class="tab-icon">◷</span><span class="tab-text">CHRONOMÈTRE</span></button>
@@ -3019,6 +3020,42 @@ input,select,textarea{border-radius:10px;background:var(--input-bg);border-color
 </section>
 
 <!-- BIBLIOTHEQUE -->
+<section id="veloSessionsPage" class="page">
+  <div class="planning-page-heading"><div><div class="planning-eyebrow">CYCLING LIBRARY · TRIATHLON S ET M</div><h2>SÉANCES VÉLO</h2><p class="muted">Séances spécifiques vélo, avec leur intensité en pourcentage de FTP.</p></div></div>
+  <div class="cap-library-intro"><div class="cap-info-card"><strong>COMMENT UTILISER CETTE BIBLIOTHÈQUE ?</strong><p>Les intensités sont des repères à adapter à votre niveau. Échauffez-vous 15 à 20 minutes avant toute séance intense.</p></div><div class="cap-info-card"><strong>REPÈRE FTP</strong><p>Puissance que l’on peut tenir environ une heure à vélo.</p></div></div>
+<div class="cap-family" data-tone="green"><div class="cap-family-head"><span class="cap-family-mark"></span><div><h3>01 · LES SÉANCES D’ENDURANCE</h3><p>Développement aérobie</p></div></div><div class="cap-table-wrap"><table class="cap-table"><thead><tr><th>Type de séance</th><th>% FTP</th><th>Objectif</th><th>Exemple</th><th>Récupération</th></tr></thead><tbody>
+<tr><td>Récupération active</td><td><span class="cap-chip cap-green">&lt; 55 %</span></td><td>Favoriser la récupération</td><td>30 à 45 min très souples, 90–100 rpm</td><td><span class="cap-rest">Aucune : effort continu.</span></td></tr>
+<tr><td>Endurance fondamentale (EF)</td><td><span class="cap-chip cap-green">56–70 %</span></td><td>Développer la base aérobie</td><td>1 h à 1 h 30</td><td><span class="cap-rest">Aucune : effort continu.</span></td></tr>
+<tr><td>Sortie longue</td><td><span class="cap-chip cap-green">60–75 %</span></td><td>Développer l’endurance et la résistance à la fatigue</td><td>S : 1 h 30 à 2 h<br>M : 2 h à 3 h</td><td><span class="cap-rest">Aucune : sortie continue.</span></td></tr>
+<tr><td>Sortie progressive</td><td><span class="cap-chip cap-green">60–85 %</span></td><td>Apprendre à accélérer avec la fatigue</td><td>1 h EF + 20 min tempo</td><td><span class="cap-rest">Aucune : transition progressive.</span></td></tr>
+<tr><td>Tempo</td><td><span class="cap-chip cap-green">76–87 %</span></td><td>Tenir une allure soutenue en aérobie</td><td>3 × 15 min</td><td><span class="cap-rest">5 min souples entre les blocs.</span></td></tr>
+</tbody></table></div></div>
+<div class="cap-family" data-tone="orange"><div class="cap-family-head"><span class="cap-family-mark"></span><div><h3>02 · LES SÉANCES AU SEUIL</h3><p>Sweet spot / Seuil / Puissance durable</p></div></div><div class="cap-table-wrap"><table class="cap-table"><thead><tr><th>Type de séance</th><th>% FTP</th><th>Objectif</th><th>Exemple</th><th>Récupération</th></tr></thead><tbody>
+<tr><td>Sweet spot</td><td><span class="cap-chip cap-orange">88–94 %</span></td><td>Augmenter la puissance durable à moindre fatigue</td><td>3 × 12 min</td><td><span class="cap-rest">4 min souples entre les blocs.</span></td></tr>
+<tr><td>Seuil</td><td><span class="cap-chip cap-orange">95–100 %</span></td><td>Repousser le seuil</td><td>3 × 10 min</td><td><span class="cap-rest">5 min souples entre les blocs.</span></td></tr>
+<tr><td>Over-under</td><td><span class="cap-chip cap-orange">90–105 %</span></td><td>Tolérer les variations autour du seuil</td><td>3 × (4 × 2 min à 90 % / 1 min à 105 %)</td><td><span class="cap-rest">5 min souples entre les séries.</span></td></tr>
+</tbody></table></div></div>
+<div class="cap-family" data-tone="red"><div class="cap-family-head"><span class="cap-family-mark"></span><div><h3>03 · LES SÉANCES DE FRACTIONNÉ</h3><p>VO₂max / Puissance aérobie</p></div></div><div class="cap-table-wrap"><table class="cap-table"><thead><tr><th>Type de séance</th><th>% FTP</th><th>Objectif</th><th>Exemple</th><th>Récupération</th></tr></thead><tbody>
+<tr><td>30/30</td><td><span class="cap-chip cap-red">110–120 %</span></td><td>Développer le VO₂max</td><td>2 × 10 × 30″/30″</td><td><span class="cap-rest">30 s souples entre répétitions ; 4 min entre séries.</span></td></tr>
+<tr><td>40/20</td><td><span class="cap-chip cap-red">110–120 %</span></td><td>Prolonger le temps passé à haute intensité</td><td>2 × 8 × 40″/20″</td><td><span class="cap-rest">20 s souples entre répétitions ; 4 min entre séries.</span></td></tr>
+<tr><td>Intervalles de 3 min</td><td><span class="cap-chip cap-red">106–115 %</span></td><td>Développer la puissance maximale aérobie</td><td>5 × 3 min</td><td><span class="cap-rest">3 min souples entre répétitions.</span></td></tr>
+<tr><td>Relances</td><td><span class="cap-chip cap-red">120–150 %</span></td><td>Encaisser les relances après les virages</td><td>2 × 8 × 15″/45″</td><td><span class="cap-rest">45 s souples ; 5 min entre séries.</span></td></tr>
+</tbody></table></div></div>
+<div class="cap-family" data-tone="purple"><div class="cap-family-head"><span class="cap-family-mark"></span><div><h3>04 · FORCE ET TECHNIQUE</h3><p>Force spécifique / Pédalage</p></div></div><div class="cap-table-wrap"><table class="cap-table"><thead><tr><th>Type de séance</th><th>% FTP</th><th>Objectif</th><th>Exemple</th><th>Récupération</th></tr></thead><tbody>
+<tr><td>Force en côte</td><td><span class="cap-chip cap-purple">75–90 %</span></td><td>Renforcer la force musculaire, 50–65 rpm</td><td>5 × 5 min en côte</td><td><span class="cap-rest">3 min en descente ou souple.</span></td></tr>
+<tr><td>Vélocité</td><td><span class="cap-chip cap-purple">55–70 %</span></td><td>Améliorer la fluidité du pédalage</td><td>8 × 1 min à 105–120 rpm</td><td><span class="cap-rest">2 min à cadence libre.</span></td></tr>
+<tr><td>Sprints</td><td><span class="cap-chip cap-purple">Maximal</span></td><td>Développer l’explosivité</td><td>6 × 10″</td><td><span class="cap-rest">3 à 5 min très souples.</span></td></tr>
+<tr><td>Pédalage sur une jambe</td><td><span class="cap-chip cap-purple">50–65 %</span></td><td>Corriger les points morts (sur home-trainer)</td><td>6 × 30″ par jambe</td><td><span class="cap-rest">1 min à deux jambes.</span></td></tr>
+</tbody></table></div></div>
+<div class="cap-family" data-tone="cyan"><div class="cap-family-head"><span class="cap-family-mark"></span><div><h3>05 · SPÉCIFIQUE TRIATHLON S ET M</h3><p>Allure course / Enchaînement</p></div></div><div class="cap-table-wrap"><table class="cap-table"><thead><tr><th>Type de séance</th><th>% FTP</th><th>Objectif</th><th>Exemple</th><th>Récupération</th></tr></thead><tbody>
+<tr><td>Allure course S (20 km)</td><td><span class="cap-chip cap-blue">90–100 %</span></td><td>Mémoriser l’allure du format S</td><td>3 × 8 min en position aérodynamique</td><td><span class="cap-rest">3 min souples entre les blocs.</span></td></tr>
+<tr><td>Allure course M (40 km)</td><td><span class="cap-chip cap-blue">83–90 %</span></td><td>Mémoriser l’allure du format M</td><td>2 × 20 min en position aérodynamique</td><td><span class="cap-rest">5 min souples entre les blocs.</span></td></tr>
+<tr><td>Enchaînement S</td><td><span class="cap-chip cap-blue">85–95 %</span></td><td>S’adapter à la transition vélo-course</td><td>45 min dont 2 × 10 min allure S + 15 min de course</td><td><span class="cap-rest">5 min souples entre les blocs ; transition rapide.</span></td></tr>
+<tr><td>Enchaînement M</td><td><span class="cap-chip cap-blue">80–90 %</span></td><td>Courir sur des jambes fatiguées</td><td>1 h 30 dont 2 × 20 min allure M + 20 à 30 min de course</td><td><span class="cap-rest">5 min souples entre les blocs ; transition rapide.</span></td></tr>
+<tr><td>Multi-enchaînement</td><td><span class="cap-chip cap-blue">85–95 %</span></td><td>Automatiser les transitions</td><td>3 × (10 min vélo + 5 min course)</td><td><span class="cap-rest">2 min souples entre les tours.</span></td></tr>
+</tbody></table></div></div>
+</section>
+
 <section id="libraryPage" class="page">
   <h2>MA BIBLIOTHÈQUE DE WOD</h2>
   <div class="library-subtabs" role="tablist" aria-label="Bibliothèque">
