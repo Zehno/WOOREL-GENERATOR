@@ -2746,6 +2746,18 @@ input,select,textarea{border-radius:10px;background:var(--input-bg);border-color
 @media(max-width:600px){.hub-health-panel{padding:13px}.hub-checkin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hub-health-metric{padding:11px}.hub-health-metric strong{font-size:21px}.hub-load-indicators{gap:5px}.hub-load-indicators>div{padding:8px}.hub-load-indicators strong{font-size:15px}}
 </style>
 
+<style id="hub-v2">
+#homePage .hx-actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+#homePage .hx-actions button{flex:1 1 180px;min-height:48px;border-radius:12px;font-weight:800}
+#homePage .hx-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+#homePage .hx-two>section{margin:0}
+#homePage .hub-welcome{border-radius:20px;margin-bottom:14px}
+#homePage .hub-health-panel,#homePage .hub-dashboard-panel{border-radius:18px}
+#homePage .hub-readiness-score strong{font-size:64px}
+#homePage .hx-manual{margin-top:14px}
+#homePage .hx-manual>summary{cursor:pointer;padding:13px 15px;border:1px dashed var(--border);border-radius:12px;font-weight:800}
+@media(max-width:900px){#homePage .hx-two{grid-template-columns:1fr}}
+</style>
 </head>
 
 <body>
@@ -2811,7 +2823,7 @@ input,select,textarea{border-radius:10px;background:var(--input-bg);border-color
 
 <!-- ACCUEIL / HUB EN TUILES -->
 <section id="homePage" class="page">
-  <div class="hub-welcome">
+<div class="hub-welcome">
     <div>
       <div class="hub-eyebrow">TRAINING HUB · PRÉPARATION PHYSIQUE</div>
       <h1>HUB SANTÉ &amp; PERFORMANCE</h1>
@@ -2821,36 +2833,8 @@ input,select,textarea{border-radius:10px;background:var(--input-bg);border-color
     <div class="hub-date" id="hubTodayLabel">ESPACE PERSONNEL</div>
   </div>
 
-  <div class="hub-dashboard-grid">
-    <article class="hub-kpi hub-kpi-planned"><span class="hub-kpi-label">SÉANCES PRÉVUES</span><strong id="hubPlannedCount">—</strong><small id="hubPlannedDetail">Cette semaine</small></article>
-    <article class="hub-kpi hub-kpi-done"><span class="hub-kpi-label">SÉANCES RÉALISÉES</span><strong id="hubDoneCount">—</strong><small id="hubDoneDetail">Sur les séances prévues</small></article>
-    <article class="hub-kpi hub-kpi-run"><span class="hub-kpi-label">VOLUME COURSE À PIED</span><strong id="hubRunDistance">—</strong><small id="hubRunDetail">Réalisé cette semaine</small></article>
-    <article class="hub-kpi hub-kpi-time"><span class="hub-kpi-label">TEMPS D’ENTRAÎNEMENT</span><strong id="hubTrainingTime">—</strong><small id="hubTrainingDetail">Durée réellement renseignée</small></article>
-  </div>
-
-  <div class="hub-dashboard-columns">
-    <section class="hub-dashboard-panel">
-      <div class="hub-panel-heading"><div><span class="hub-eyebrow">PROGRAMMATION</span><h2>TA SEMAINE</h2></div><button type="button" class="hub-link-button" data-hub-page="planningPage">OUVRIR LE PLANNING ↗</button></div>
-      <div id="hubWeekChart" class="hub-week-chart" aria-label="Graphique des séances prévues et réalisées cette semaine"></div>
-      <div class="hub-chart-legend"><span><i class="hub-legend-planned"></i>Prévues</span><span><i class="hub-legend-done"></i>Réalisées</span></div>
-      <div id="hubUpcomingSessions" class="hub-upcoming-list"><div class="hub-empty">Chargement des séances…</div></div>
-    </section>
-    <section class="hub-dashboard-panel">
-      <div class="hub-panel-heading"><div><span class="hub-eyebrow">SUIVI CONNECTÉ</span><h2>DONNÉES GARMIN</h2></div><button type="button" class="hub-link-button" data-hub-page="garminPage">MON SUIVI ↗</button></div>
-      <div class="hub-garmin-status" id="hubGarminStatus">Données Garmin en attente de chargement.</div>
-      <div class="hub-garmin-kpis">
-        <div><span>ACTIVITÉS · 7 JOURS</span><strong id="hubGarminActivities">—</strong></div>
-        <div><span>DISTANCE · 7 JOURS</span><strong id="hubGarminDistance">—</strong></div>
-        <div><span>TEMPS ACTIF · 7 JOURS</span><strong id="hubGarminDuration">—</strong></div>
-        <div><span>FC MOYENNE</span><strong id="hubGarminHr">—</strong></div>
-      </div>
-      <div class="hub-garmin-chart-title">ACTIVITÉ DES 7 DERNIERS JOURS</div>
-      <div id="hubGarminChart" class="hub-garmin-chart"><div class="hub-empty">Ouvre « Mon suivi » pour charger les données Garmin.</div></div>
-      <p class="hub-data-note">Les indicateurs sont calculés à partir des activités retournées par ta connexion Garmin. Les données non disponibles restent affichées « — ».</p>
-    </section>
-  </div>
-
-  <section class="hub-health-panel" aria-labelledby="hubReadinessTitle">
+  <div class="hx-actions"><button type="button" class="primary" data-hub-page="planningPage">+ Ajouter une activité</button><button type="button" class="secondary" data-hub-page="timer">Lancer le chrono</button><button type="button" class="secondary" data-hub-page="veloSessionsPage">Séances vélo</button></div>
+<section class="hub-health-panel" aria-labelledby="hubReadinessTitle">
     <div class="hub-panel-heading">
       <div><span class="hub-eyebrow">RÉCUPÉRATION · INDICATEURS QUOTIDIENS</span><h2 id="hubReadinessTitle">ÉTAT DE FORME</h2></div>
       <span id="hubReadinessBadge" class="hub-readiness-badge neutral">À RENSEIGNER</span>
@@ -2870,7 +2854,8 @@ input,select,textarea{border-radius:10px;background:var(--input-bg);border-color
         <article class="hub-health-metric stress"><span>STRESS GARMIN</span><strong id="hubHealthStressValue">—</strong><small>Échelle Garmin 0–100</small></article>
       </div>
     </div>
-    <div class="hub-checkin-wrap">
+    <details class="hx-manual"><summary>✎ Saisir ou corriger mes données de santé</summary>
+<div class="hub-checkin-wrap">
       <div class="hub-checkin-heading"><div><strong>POINT QUOTIDIEN</strong><small>Renseigne les valeurs du jour, idéalement au réveil.</small></div><span id="hubCheckinDate"></span></div>
       <div class="hub-checkin-grid">
         <label>Sommeil (heures)<input id="hubInputSleep" type="number" min="0" max="16" step="0.1" placeholder="Ex. 7.5"></label>
@@ -2889,7 +2874,36 @@ input,select,textarea{border-radius:10px;background:var(--input-bg);border-color
       </details>
       <div class="hub-checkin-actions"><button type="button" id="hubSaveCheckin" class="primary">ENREGISTRER MON POINT QUOTIDIEN</button><button type="button" id="hubResetCheckin" class="secondary">EFFACER</button><span id="hubCheckinMessage" role="status"></span></div>
     </div>
-  </section>
+  </details>
+</section>
+
+  <div class="hx-two">
+<section class="hub-dashboard-panel">
+      <div class="hub-panel-heading"><div><span class="hub-eyebrow">SUIVI CONNECTÉ</span><h2>DONNÉES GARMIN</h2></div><button type="button" class="hub-link-button" data-hub-page="garminPage">MON SUIVI ↗</button></div>
+      <div class="hub-garmin-status" id="hubGarminStatus">Données Garmin en attente de chargement.</div>
+      <div class="hub-garmin-kpis">
+        <div><span>ACTIVITÉS · 7 JOURS</span><strong id="hubGarminActivities">—</strong></div>
+        <div><span>DISTANCE · 7 JOURS</span><strong id="hubGarminDistance">—</strong></div>
+        <div><span>TEMPS ACTIF · 7 JOURS</span><strong id="hubGarminDuration">—</strong></div>
+        <div><span>FC MOYENNE</span><strong id="hubGarminHr">—</strong></div>
+      </div>
+      <div class="hub-garmin-chart-title">ACTIVITÉ DES 7 DERNIERS JOURS</div>
+      <div id="hubGarminChart" class="hub-garmin-chart"><div class="hub-empty">Chargement automatique des données Garmin…</div></div>
+      <p class="hub-data-note">Les indicateurs sont calculés à partir des activités retournées par ta connexion Garmin. Les données non disponibles restent affichées « — ».</p>
+    </section>
+  <section class="hub-dashboard-panel">
+      <div class="hub-panel-heading"><div><span class="hub-eyebrow">PROGRAMMATION</span><h2>TA SEMAINE</h2></div><button type="button" class="hub-link-button" data-hub-page="planningPage">OUVRIR LE PLANNING ↗</button></div>
+      <div id="hubWeekChart" class="hub-week-chart" aria-label="Graphique des séances prévues et réalisées cette semaine"></div>
+      <div class="hub-chart-legend"><span><i class="hub-legend-planned"></i>Prévues</span><span><i class="hub-legend-done"></i>Réalisées</span></div>
+      <div id="hubUpcomingSessions" class="hub-upcoming-list"><div class="hub-empty">Chargement des séances…</div></div>
+    </section>
+    </div>
+<div class="hub-dashboard-grid">
+    <article class="hub-kpi hub-kpi-planned"><span class="hub-kpi-label">SÉANCES PRÉVUES</span><strong id="hubPlannedCount">—</strong><small id="hubPlannedDetail">Cette semaine</small></article>
+    <article class="hub-kpi hub-kpi-done"><span class="hub-kpi-label">SÉANCES RÉALISÉES</span><strong id="hubDoneCount">—</strong><small id="hubDoneDetail">Sur les séances prévues</small></article>
+    <article class="hub-kpi hub-kpi-run"><span class="hub-kpi-label">VOLUME COURSE À PIED</span><strong id="hubRunDistance">—</strong><small id="hubRunDetail">Réalisé cette semaine</small></article>
+    <article class="hub-kpi hub-kpi-time"><span class="hub-kpi-label">TEMPS D’ENTRAÎNEMENT</span><strong id="hubTrainingTime">—</strong><small id="hubTrainingDetail">Durée réellement renseignée</small></article>
+  </div>
 
   <div class="hub-health-bottom-grid">
     <section class="hub-dashboard-panel">
@@ -2905,7 +2919,6 @@ input,select,textarea{border-radius:10px;background:var(--input-bg);border-color
     </section>
   </div>
 </section>
-
 
 <!-- BIBLIOTHÈQUE DES SÉANCES DE COURSE À PIED -->
 <section id="capSessionsPage" class="page">
@@ -7856,6 +7869,18 @@ async function loadGarmin() {
 }
 document.getElementById("garminRefresh").addEventListener("click", loadGarmin);
 document.querySelector('.tab[data-page="garminPage"]').addEventListener("click", loadGarmin);
+
+// Actualisation automatique : toutes les 15 min et au retour sur la page.
+let lastGarminAuto = Date.now();
+async function autoGarmin() {
+  if (document.hidden || Date.now() - lastGarminAuto < 15 * 60 * 1000) return;
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session) return;
+  lastGarminAuto = Date.now();
+  loadGarmin().catch(e => console.warn("Actualisation Garmin impossible :", e));
+}
+setInterval(autoGarmin, 60 * 1000);
+document.addEventListener("visibilitychange", autoGarmin);
 
 const { data: { session } } = await supabase.auth.getSession();
 if (session) {
