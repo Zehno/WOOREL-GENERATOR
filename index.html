@@ -2657,6 +2657,58 @@ input,select,textarea{border-radius:10px;background:var(--input-bg);border-color
 }
 
 </style>
+
+<style id="full-width-workspace-fix">
+/* Espace de travail : toutes les rubriques occupent la largeur disponible */
+@media (min-width: 761px) {
+  #appShell > main {
+    width: calc(100% - 250px) !important;
+    max-width: none !important;
+    margin: 0 0 0 250px !important;
+    box-sizing: border-box !important;
+  }
+  #appShell > main > .page,
+  #appShell > main > .page.active {
+    display: none;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #appShell > main > .page.active {
+    display: block !important;
+  }
+  #appShell > main > .page > * {
+    max-width: none !important;
+    box-sizing: border-box;
+  }
+  #appShell > main > .page > .panel,
+  #appShell > main > .page > .planning-view-tabs,
+  #appShell > main > .page > .planning-view-tabs-new,
+  #appShell > main > .page > .planning-calendar-panel,
+  #appShell > main > .page > .garmin-panel,
+  #appShell > main > .page > .library-subtabs,
+  #appShell > main > .page > .library-panel,
+  #appShell > main > .page > .hub-welcome,
+  #appShell > main > .page > .hub-grid {
+    width: 100% !important;
+    max-width: none !important;
+  }
+  #appShell > main > .page .planning-week-layout,
+  #appShell > main > .page .planning-week-content {
+    min-width: 0;
+    width: 100%;
+  }
+  #appShell > main > .page .planning-calendar-scroll {
+    width: 100%;
+    max-width: none;
+  }
+}
+/* Le mode smartphone conserve sa mise en page compacte existante. */
+</style>
+
 </head>
 
 <body>
