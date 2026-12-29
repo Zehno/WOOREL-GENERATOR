@@ -2707,6 +2707,43 @@ input,select,textarea{border-radius:10px;background:var(--input-bg);border-color
   }
 }
 /* Le mode smartphone conserve sa mise en page compacte existante. */
+
+/* HUB PERFORMANCE — tableau de bord d'accueil */
+.hub-dashboard-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:18px 0}
+.hub-kpi{padding:18px;border:1px solid var(--border);border-radius:13px;min-height:112px;background:var(--panel);display:flex;flex-direction:column;gap:7px}
+.hub-kpi-label{font-size:10px;font-weight:900;letter-spacing:1px;color:var(--muted)}
+.hub-kpi strong{font-size:29px;line-height:1.1;font-weight:950;color:var(--text)}.hub-kpi small{font-size:10px;color:var(--muted)}
+.hub-kpi-planned{border-top:3px solid #35a9dc}.hub-kpi-done{border-top:3px solid #28bd83}.hub-kpi-run{border-top:3px solid #f0a43b}.hub-kpi-time{border-top:3px solid #a77be8}
+.hub-dashboard-columns{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:14px;align-items:stretch}
+.hub-dashboard-panel,.hub-shortcuts{min-width:0;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:19px;margin:0 0 15px}
+.hub-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.hub-panel-heading h2{font-size:15px;margin:4px 0 0;letter-spacing:.8px}
+.hub-link-button{border:1px solid var(--border);background:var(--panel2);color:var(--text);border-radius:7px;padding:8px 10px;font-size:9px;font-weight:900;cursor:pointer}
+.hub-week-chart{height:142px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;align-items:end;padding:10px 2px 0;border-bottom:1px solid var(--border)}
+.hub-day-column{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px;min-width:0}.hub-day-bars{height:104px;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:4px}.hub-day-bar{width:min(25px,38%);min-height:3px;border-radius:5px 5px 0 0;background:#35a9dc}.hub-day-bar.done{background:#28bd83}.hub-day-label{font-size:9px;color:var(--muted);font-weight:800}.hub-chart-legend{display:flex;gap:16px;margin:10px 0 14px;color:var(--muted);font-size:10px}.hub-chart-legend span{display:flex;align-items:center;gap:6px}.hub-chart-legend i{width:8px;height:8px;border-radius:2px;display:inline-block}.hub-legend-planned{background:#35a9dc}.hub-legend-done{background:#28bd83}
+.hub-upcoming-list{display:grid;gap:7px}.hub-session-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;background:var(--card-bg);border:1px solid var(--border);border-radius:8px}.hub-session-row strong{font-size:11px;display:block}.hub-session-row small{font-size:9px;color:var(--muted)}.hub-session-state{font-size:9px;font-weight:900;white-space:nowrap;color:#35a9dc}.hub-session-state.done{color:#28bd83}.hub-empty{padding:17px;border:1px dashed var(--border);border-radius:9px;text-align:center;color:var(--muted);font-size:11px}
+.hub-garmin-status{font-size:10px;color:var(--muted);margin:-4px 0 13px}.hub-garmin-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.hub-garmin-kpis>div{padding:12px;background:var(--card-bg);border:1px solid var(--border);border-radius:9px}.hub-garmin-kpis span{display:block;color:var(--muted);font-size:9px;font-weight:900;letter-spacing:.5px}.hub-garmin-kpis strong{display:block;font-size:21px;margin-top:6px}.hub-garmin-chart-title{font-size:9px;color:var(--muted);font-weight:900;letter-spacing:.8px;margin:17px 0 8px}.hub-garmin-chart{height:105px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;padding:8px 3px 0;border-bottom:1px solid var(--border)}.hub-garmin-day{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px}.hub-garmin-day i{display:block;width: min(25px,65%);min-height:3px;background:#35a9dc;border-radius:4px 4px 0 0}.hub-garmin-day small{font-size:8px;color:var(--muted)}.hub-data-note{font-size:9px;line-height:1.5;color:var(--muted);margin:12px 0 0}.hub-shortcuts{margin-top:0}.hub-shortcut-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.hub-shortcut-grid button{display:flex;align-items:center;gap:9px;text-align:left;padding:12px;background:var(--card-bg);border:1px solid var(--border);border-radius:8px;color:#53bce8;font-weight:900;font-size:17px;cursor:pointer}.hub-shortcut-grid button span{font-size:9px;letter-spacing:.3px;color:var(--text)}.hub-shortcut-grid button:hover{border-color:#35a9dc}
+@media(max-width:1050px){.hub-dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hub-dashboard-columns{grid-template-columns:1fr}.hub-shortcut-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.hub-dashboard-grid{gap:8px}.hub-kpi{padding:12px;min-height:96px}.hub-kpi strong{font-size:23px}.hub-kpi-label{font-size:8px}.hub-dashboard-panel,.hub-shortcuts{padding:13px}.hub-panel-heading{align-items:flex-start}.hub-link-button{font-size:8px;padding:7px}.hub-shortcut-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hub-shortcut-grid button{padding:10px}.hub-session-row{align-items:flex-start}.hub-week-chart{gap:4px}}
+</style>
+
+
+<style>
+/* HUB santé et préparation à l'entraînement */
+.hub-health-panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px;margin:0 0 15px;min-width:0}
+.hub-readiness-layout{display:grid;grid-template-columns:minmax(230px,.8fr) minmax(0,1.5fr);gap:14px;margin-top:12px}
+.hub-readiness-score-card{border:1px solid var(--border);border-radius:12px;padding:17px;background:var(--card-bg);display:flex;flex-direction:column;justify-content:center;min-height:190px}
+.hub-health-label,.hub-health-metric>span,.hub-load-indicators span{font-size:9px;letter-spacing:.8px;font-weight:900;color:var(--muted)}
+.hub-readiness-score{display:flex;align-items:baseline;gap:5px;margin:9px 0}.hub-readiness-score strong{font-size:48px;line-height:1;font-weight:950}.hub-readiness-score small{font-size:13px;color:var(--muted)}
+#hubReadinessAdvice{font-size:11px;line-height:1.5;color:var(--muted);margin:0 0 12px}.hub-readiness-meter{height:8px;background:var(--border);border-radius:20px;overflow:hidden}.hub-readiness-meter i{display:block;width:0;height:100%;background:#7c8792;border-radius:20px;transition:width .25s ease}.hub-health-footnote{font-size:9px;color:var(--muted);line-height:1.4;margin-top:10px}
+.hub-readiness-badge{font-size:9px;font-weight:950;letter-spacing:.7px;border-radius:20px;padding:7px 10px;background:rgba(130,140,150,.13);color:var(--muted);white-space:nowrap}.hub-readiness-badge.good{background:rgba(40,189,131,.15);color:#39c98f}.hub-readiness-badge.caution{background:rgba(240,164,59,.15);color:#f0a43b}.hub-readiness-badge.low{background:rgba(235,85,85,.15);color:#ef7777}
+.hub-health-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.hub-health-metric{border:1px solid var(--border);border-radius:10px;padding:14px;background:var(--card-bg);display:flex;flex-direction:column;gap:5px;min-width:0}.hub-health-metric strong{font-size:25px;line-height:1.1}.hub-health-metric small{font-size:9px;color:var(--muted)}.hub-health-metric.sleep{border-top:3px solid #35a9dc}.hub-health-metric.hrv{border-top:3px solid #a77be8}.hub-health-metric.rhr{border-top:3px solid #28bd83}.hub-health-metric.stress{border-top:3px solid #f0a43b}
+.hub-checkin-wrap{border-top:1px solid var(--border);margin-top:17px;padding-top:15px}.hub-checkin-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.hub-checkin-heading strong{display:block;font-size:10px;letter-spacing:.8px}.hub-checkin-heading small{display:block;font-size:10px;color:var(--muted);margin-top:4px}.hub-checkin-heading>span{font-size:9px;color:var(--muted)}
+.hub-checkin-grid,.hub-baseline-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.hub-checkin-grid label,.hub-baseline-grid label{display:flex;flex-direction:column;gap:5px;font-size:10px;font-weight:800;color:var(--muted)}.hub-checkin-grid input,.hub-checkin-grid select,.hub-baseline-grid input{width:100%;min-width:0;background:var(--card-bg);border:1px solid var(--border);border-radius:8px;padding:10px;color:var(--text);font:inherit;font-size:12px}
+.hub-baseline-settings{margin-top:13px;border:1px solid var(--border);border-radius:9px;padding:10px 12px}.hub-baseline-settings summary{font-size:10px;font-weight:850;cursor:pointer;color:var(--text)}.hub-baseline-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0 8px}.hub-baseline-settings>small{font-size:9px;line-height:1.5;color:var(--muted)}
+.hub-checkin-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:13px}.hub-checkin-actions button{font-size:9px;padding:10px 13px}.hub-checkin-actions span{font-size:10px;color:var(--muted)}
+.hub-health-bottom-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.hub-load-explain,.hub-load-note,.hub-readiness-reminder{font-size:10px;line-height:1.55;color:var(--muted)}.hub-load-indicators{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}.hub-load-indicators>div{background:var(--card-bg);border:1px solid var(--border);border-radius:9px;padding:11px;min-width:0}.hub-load-indicators strong{display:block;font-size:19px;margin-top:6px;overflow-wrap:anywhere}.hub-session-recommendation{padding:13px;border:1px solid var(--border);border-radius:9px;background:var(--card-bg);font-size:11px;line-height:1.6;margin:10px 0}.hub-readiness-reminder{padding-top:10px;border-top:1px solid var(--border)}
+@media(max-width:850px){.hub-readiness-layout,.hub-health-bottom-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.hub-health-panel{padding:13px}.hub-checkin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hub-health-metric{padding:11px}.hub-health-metric strong{font-size:21px}.hub-load-indicators{gap:5px}.hub-load-indicators>div{padding:8px}.hub-load-indicators strong{font-size:15px}}
 </style>
 
 </head>
@@ -2757,6 +2794,8 @@ input,select,textarea{border-radius:10px;background:var(--input-bg);border-color
   <div class="sidebar-label">ESPACE PERSONNEL</div>
   <button class="tab tab-home" data-page="homePage"><span class="tab-icon">⌂</span><span class="tab-text">ACCUEIL</span></button>
   <button class="tab" data-page="planningPage"><span class="tab-icon">▦</span><span class="tab-text">PLANNING</span></button>
+  <button class="tab" data-page="capSessionsPage"><span class="tab-icon">🏃</span><span class="tab-text">SÉANCES CAP</span></button>
+  <button class="tab" data-page="vmaPage"><span class="tab-icon">↗</span><span class="tab-text">VMA &amp; ALLURES</span></button>
   <button class="tab" data-page="libraryPage"><span class="tab-icon">▤</span><span class="tab-text">BIBLIOTHÈQUE WOD</span></button>
   <button class="tab" data-page="timer"><span class="tab-icon">◷</span><span class="tab-text">CHRONOMÈTRE</span></button>
   <button class="tab" data-page="historyPage"><span class="tab-icon">↺</span><span class="tab-text">HISTORIQUE</span></button>
@@ -2774,40 +2813,96 @@ input,select,textarea{border-radius:10px;background:var(--input-bg);border-color
   <div class="hub-welcome">
     <div>
       <div class="hub-eyebrow">TRAINING HUB · PRÉPARATION PHYSIQUE</div>
-      <h1>Bienvenue dans ton espace d’entraînement.</h1>
-      <p>Retrouve rapidement tes outils et tes séances depuis un seul écran.</p>
+      <h1>HUB SANTÉ &amp; PERFORMANCE</h1>
+      <p>Récupération, charge d’entraînement et disponibilité physique avant ta séance.</p>
       <div id="hubTodaySession" class="hub-today-session"><strong>SÉANCE DU JOUR</strong><span>Chargement du planning…</span></div>
     </div>
     <div class="hub-date" id="hubTodayLabel">ESPACE PERSONNEL</div>
   </div>
 
-  <div class="hub-section-title"><h2>MES OUTILS</h2><span>Accès direct</span></div>
-  <div class="hub-grid" aria-label="Accès aux fonctionnalités">
-    <button class="hub-tile" type="button" data-hub-page="planningPage">
-      <span class="hub-tile-icon">▦</span><span class="hub-tile-copy"><strong>PLANNING</strong><small>Organiser tes séances et consulter tes statistiques</small></span>
-    </button>
-    <button class="hub-tile library-tile" type="button" data-hub-page="libraryPage">
-      <span class="hub-tile-icon">▤</span><span class="hub-tile-copy"><strong>BIBLIOTHÈQUE WOD</strong><small>Créer, retrouver et gérer tes WOD et mouvements</small></span>
-    </button>
-    <button class="hub-tile timer-tile" type="button" data-hub-page="timer">
-      <span class="hub-tile-icon">◷</span><span class="hub-tile-copy"><strong>CHRONOMÈTRE</strong><small>Lancer un AMRAP, EMOM, TABATA, FOR TIME ou chrono libre</small></span>
-    </button>
-    <button class="hub-tile" type="button" data-hub-page="vmaPage">
-      <span class="hub-tile-icon">↗</span><span class="hub-tile-copy"><strong>VMA &amp; ALLURES</strong><small>Convertir chaque pourcentage de VMA en vitesse et allure au kilomètre</small></span>
-    </button>
-
-    <button class="hub-tile" type="button" data-hub-page="capSessionsPage">
-      <span class="hub-tile-icon">🏃</span><span class="hub-tile-copy"><strong>SÉANCES CAP</strong><small>Bibliothèque des formats de course, objectifs, exemples et variantes</small></span>
-    </button>
-    <button class="hub-tile history-tile" type="button" data-hub-page="historyPage">
-      <span class="hub-tile-icon">↺</span><span class="hub-tile-copy"><strong>HISTORIQUE</strong><small>Retrouver les séances réalisées et enregistrées</small></span>
-    </button>
-    <button class="hub-tile" type="button" data-hub-page="karvonenPage">
-      <span class="hub-tile-icon">♥</span><span class="hub-tile-copy"><strong>FRÉQUENCE CARDIAQUE</strong><small>Calculer tes zones d'entraînement avec la formule de Karvonen</small></span>
-    </button>
+  <div class="hub-dashboard-grid">
+    <article class="hub-kpi hub-kpi-planned"><span class="hub-kpi-label">SÉANCES PRÉVUES</span><strong id="hubPlannedCount">—</strong><small id="hubPlannedDetail">Cette semaine</small></article>
+    <article class="hub-kpi hub-kpi-done"><span class="hub-kpi-label">SÉANCES RÉALISÉES</span><strong id="hubDoneCount">—</strong><small id="hubDoneDetail">Sur les séances prévues</small></article>
+    <article class="hub-kpi hub-kpi-run"><span class="hub-kpi-label">VOLUME COURSE À PIED</span><strong id="hubRunDistance">—</strong><small id="hubRunDetail">Réalisé cette semaine</small></article>
+    <article class="hub-kpi hub-kpi-time"><span class="hub-kpi-label">TEMPS D’ENTRAÎNEMENT</span><strong id="hubTrainingTime">—</strong><small id="hubTrainingDetail">Durée réellement renseignée</small></article>
   </div>
-  <button type="button" class="hub-tile" data-hub-page="treadmillPage"><span class="hub-tile-icon">◉</span><span class="hub-tile-copy"><strong>ODOMÈTRE TAPIS</strong><small>Kilométrage cumulé, séances et entretien de ton Atletica Flash.</small></span></button>
-  <div class="hub-bottom-note">Toutes tes fonctionnalités existantes restent accessibles. Cet accueil est une nouvelle porte d’entrée : il ne remplace ni le planning, ni la bibliothèque, ni le chronomètre, ni l’historique.</div>
+
+  <div class="hub-dashboard-columns">
+    <section class="hub-dashboard-panel">
+      <div class="hub-panel-heading"><div><span class="hub-eyebrow">PROGRAMMATION</span><h2>TA SEMAINE</h2></div><button type="button" class="hub-link-button" data-hub-page="planningPage">OUVRIR LE PLANNING ↗</button></div>
+      <div id="hubWeekChart" class="hub-week-chart" aria-label="Graphique des séances prévues et réalisées cette semaine"></div>
+      <div class="hub-chart-legend"><span><i class="hub-legend-planned"></i>Prévues</span><span><i class="hub-legend-done"></i>Réalisées</span></div>
+      <div id="hubUpcomingSessions" class="hub-upcoming-list"><div class="hub-empty">Chargement des séances…</div></div>
+    </section>
+    <section class="hub-dashboard-panel">
+      <div class="hub-panel-heading"><div><span class="hub-eyebrow">SUIVI CONNECTÉ</span><h2>DONNÉES GARMIN</h2></div><button type="button" class="hub-link-button" data-hub-page="garminPage">MON SUIVI ↗</button></div>
+      <div class="hub-garmin-status" id="hubGarminStatus">Données Garmin en attente de chargement.</div>
+      <div class="hub-garmin-kpis">
+        <div><span>ACTIVITÉS · 7 JOURS</span><strong id="hubGarminActivities">—</strong></div>
+        <div><span>DISTANCE · 7 JOURS</span><strong id="hubGarminDistance">—</strong></div>
+        <div><span>TEMPS ACTIF · 7 JOURS</span><strong id="hubGarminDuration">—</strong></div>
+        <div><span>FC MOYENNE</span><strong id="hubGarminHr">—</strong></div>
+      </div>
+      <div class="hub-garmin-chart-title">ACTIVITÉ DES 7 DERNIERS JOURS</div>
+      <div id="hubGarminChart" class="hub-garmin-chart"><div class="hub-empty">Ouvre « Mon suivi » pour charger les données Garmin.</div></div>
+      <p class="hub-data-note">Les indicateurs sont calculés à partir des activités retournées par ta connexion Garmin. Les données non disponibles restent affichées « — ».</p>
+    </section>
+  </div>
+
+  <section class="hub-health-panel" aria-labelledby="hubReadinessTitle">
+    <div class="hub-panel-heading">
+      <div><span class="hub-eyebrow">RÉCUPÉRATION · INDICATEURS QUOTIDIENS</span><h2 id="hubReadinessTitle">ÉTAT DE FORME</h2></div>
+      <span id="hubReadinessBadge" class="hub-readiness-badge neutral">À RENSEIGNER</span>
+    </div>
+    <div class="hub-readiness-layout">
+      <div class="hub-readiness-score-card">
+        <span class="hub-health-label">DISPONIBILITÉ PHYSIQUE ESTIMÉE</span>
+        <div class="hub-readiness-score"><strong id="hubReadinessScore">—</strong><small>/ 100</small></div>
+        <p id="hubReadinessAdvice">Renseigne tes indicateurs du jour pour obtenir une tendance de disponibilité.</p>
+        <div class="hub-readiness-meter"><i id="hubReadinessMeter"></i></div>
+        <small class="hub-health-footnote">Indice indicatif d'aide à la décision, non médical et non validé cliniquement.</small>
+      </div>
+      <div class="hub-health-metrics">
+        <article class="hub-health-metric sleep"><span>SOMMEIL</span><strong id="hubHealthSleepValue">—</strong><small>Durée de la nuit</small></article>
+        <article class="hub-health-metric hrv"><span>VFC / HRV</span><strong id="hubHealthHrvValue">—</strong><small>Valeur nocturne</small></article>
+        <article class="hub-health-metric rhr"><span>FC AU REPOS</span><strong id="hubHealthRhrValue">—</strong><small>Battements / min</small></article>
+        <article class="hub-health-metric stress"><span>STRESS GARMIN</span><strong id="hubHealthStressValue">—</strong><small>Échelle Garmin 0–100</small></article>
+      </div>
+    </div>
+    <div class="hub-checkin-wrap">
+      <div class="hub-checkin-heading"><div><strong>POINT QUOTIDIEN</strong><small>Renseigne les valeurs du jour, idéalement au réveil.</small></div><span id="hubCheckinDate"></span></div>
+      <div class="hub-checkin-grid">
+        <label>Sommeil (heures)<input id="hubInputSleep" type="number" min="0" max="16" step="0.1" placeholder="Ex. 7.5"></label>
+        <label>VFC nocturne (ms)<input id="hubInputHrv" type="number" min="1" max="300" step="1" placeholder="Ex. 65"></label>
+        <label>FC au repos (bpm)<input id="hubInputRhr" type="number" min="25" max="120" step="1" placeholder="Ex. 48"></label>
+        <label>Stress Garmin (0–100)<input id="hubInputStress" type="number" min="0" max="100" step="1" placeholder="Ex. 25"></label>
+        <label>Fatigue ressentie (1–5)<select id="hubInputFatigue"><option value="">Choisir</option><option value="1">1 · Très faible</option><option value="2">2 · Faible</option><option value="3">3 · Modérée</option><option value="4">4 · Élevée</option><option value="5">5 · Très élevée</option></select></label>
+        <label>Douleurs / courbatures (1–5)<select id="hubInputSoreness"><option value="">Choisir</option><option value="1">1 · Aucune</option><option value="2">2 · Légères</option><option value="3">3 · Modérées</option><option value="4">4 · Importantes</option><option value="5">5 · Très importantes</option></select></label>
+      </div>
+      <details class="hub-baseline-settings"><summary>Paramétrer mes valeurs habituelles (références)</summary>
+        <div class="hub-baseline-grid">
+          <label>VFC habituelle (ms)<input id="hubBaselineHrv" type="number" min="1" max="300" step="1" placeholder="Ta moyenne habituelle"></label>
+          <label>FC repos habituelle (bpm)<input id="hubBaselineRhr" type="number" min="25" max="120" step="1" placeholder="Ex. 48"></label>
+        </div>
+        <small>Utilise une référence personnelle stable, idéalement la moyenne de plusieurs semaines, plutôt qu'une valeur générique.</small>
+      </details>
+      <div class="hub-checkin-actions"><button type="button" id="hubSaveCheckin" class="primary">ENREGISTRER MON POINT QUOTIDIEN</button><button type="button" id="hubResetCheckin" class="secondary">EFFACER</button><span id="hubCheckinMessage" role="status"></span></div>
+    </div>
+  </section>
+
+  <div class="hub-health-bottom-grid">
+    <section class="hub-dashboard-panel">
+      <div class="hub-panel-heading"><div><span class="hub-eyebrow">CHARGE EXTERNE</span><h2>ENTRAÎNEMENT RÉCENT</h2></div><button type="button" class="hub-link-button" data-hub-page="planningPage">PLANNING ↗</button></div>
+      <div class="hub-load-explain">À surveiller sur la semaine : volume total, répétition des séances intenses et récupération entre deux sollicitations exigeantes.</div>
+      <div class="hub-load-indicators"><div><span>VOLUME PROGRAMMÉ</span><strong id="hubLoadPlanned">—</strong></div><div><span>VOLUME RÉALISÉ</span><strong id="hubLoadDone">—</strong></div><div><span>DERNIÈRE SÉANCE</span><strong id="hubLoadLast">—</strong></div></div>
+      <div class="hub-load-note">Les durées proviennent du planning lorsqu'elles sont renseignées. Elles ne constituent pas une mesure physiologique de charge interne.</div>
+    </section>
+    <section class="hub-dashboard-panel">
+      <div class="hub-panel-heading"><div><span class="hub-eyebrow">DÉCISION DU JOUR</span><h2>PRÉPARER MA SÉANCE</h2></div></div>
+      <div id="hubSessionRecommendation" class="hub-session-recommendation">La séance du jour et ton état de forme apparaîtront ici après saisie des indicateurs.</div>
+      <div class="hub-readiness-reminder">Un score bas n'impose pas automatiquement le repos : tiens compte des symptômes, de la douleur, de la qualité du mouvement et de ton ressenti. En cas de signe inhabituel ou inquiétant, ne force pas.</div>
+    </section>
+  </div>
 </section>
 
 
@@ -6931,8 +7026,23 @@ resetTimer();
  function openEditor(item=null){ editingId=item?.id||null; $('planningDeleteFromEditor').classList.toggle('hidden',!item?.id); $('planningEditorPanel').classList.remove('hidden'); $('planningEditorTitle').textContent=item?'MODIFIER LA SÉANCE':'AJOUTER UNE SÉANCE'; $('planningSessionId').value=item?.id||''; $('planningDate').value=item?.session_date||dateKey(selectedDate); $('planningCategory').value=normalizeCategory(item?.category||'COURSE'); planningSelectedCategories=(item?decodePlanningCategories(item.details||''):null)||[$('planningCategory').value]; if(!planningSelectedCategories.includes($('planningCategory').value))planningSelectedCategories.unshift($('planningCategory').value); planningCategoryTypes=item?decodePlanningCategoryTypes(item.details||''):{}; if(item?.session_type&&!planningCategoryTypes[normalizeCategory(item.category)])planningCategoryTypes[normalizeCategory(item.category)]=item.session_type; $('planningSpecialty').value=planningSpecialtyFromDetails(item?.details)||(specialtyChoices.some(([value])=>value===item?.session_type)?item.session_type:'Libre'); updateTypes(planningCategoryTypes[normalizeCategory($('planningCategory').value)]||(specialtyChoices.some(([value])=>value===item?.session_type)?'LIBRE':(item?.session_type||''))); if(!$('planningType').value) $('planningType').value=(typeOptions[$('planningCategory').value]||typeOptions.COURSE)[0]; $('planningTitle').value=item?.title||''; $('planningDuration').value=item?.duration_minutes??''; $('planningStatusSelect').value=item?.status||'PLANNED'; $('planningActualDuration').value=item?.actual_duration_minutes??''; $('planningActualDurationWrap').classList.toggle('hidden',$('planningStatusSelect').value!=='DONE'); $('planningDistanceKm').value=item?.distance_km??''; $('planningDistanceWrap').classList.toggle('hidden',normalizeCategory($('planningCategory').value)!=='COURSE'); [1,2,3,4,5].forEach(z=>$('planningHrZone'+z).value=Number(item?.['hr_zone_'+z+'_minutes']||0)); $('planningHrZonesWrap').classList.toggle('hidden',$('planningStatusSelect').value!=='DONE'); $('planningSessionRpe').value=item?.session_rpe??''; $('planningRpeWrap').classList.toggle('hidden',!(['WOD','HYROX','FORCE'].includes(normalizeCategory(item?.category||'COURSE')))||$('planningStatusSelect').value!=='DONE'); const savedPlanningBlocks=item?decodePlanningBlocks(item.details||''):null;const savedStandalone=item?decodeStandaloneForce(item.details||''):null;planningBlockDraft=savedPlanningBlocks||[];$('planningMultiBlockToggle').checked=!!savedPlanningBlocks;$('planningMultiBlockEditor').classList.toggle('hidden',!savedPlanningBlocks);$('planningDetails').value=stripPlanningCategories(stripStandaloneForce(stripPlanningSpecialty(stripPlanningBlocks(item?.details||''))));planningStandaloneForceDraft=savedStandalone||[];renderStandaloneForce(planningStandaloneForceDraft);if(savedPlanningBlocks)renderPlanningBlocks(savedPlanningBlocks);else renderPlanningBlocks([]);updateForceEditorVisibility();$('planningWodSourceWrap').classList.toggle('hidden',!!savedPlanningBlocks||normalizeCategory($('planningCategory').value)!=='WOD');$('planningSaveToLibrary').classList.toggle('hidden',!!savedPlanningBlocks||normalizeCategory($('planningCategory').value)!=='WOD'); if(item)loadPlanningWodConfigFromDetails(item.details||'');else{$('planningWodFortimeFormat').value='simple';$('planningWodFortimeCap').value='0:00';$('planningWodFortimeRounds').value=5;$('planningWodFortimeRest').value=60;setTriggerIntervalFields("planningWodFortime",300);$('planningWodFortimeIntermediateMoves').value='';updatePlanningWodFormatFields();} $('planningNotes').value=item?.notes||''; $('planningWodSource').value=item?.wod_id||''; $('planningFormStatus').textContent=''; $('planningSaveToLibrary').classList.toggle('hidden',normalizeCategory($('planningCategory').value)!=='WOD'); syncPlanningChoiceButtons();fillWodSelect();$('planningEditorPanel').scrollIntoView({behavior:'smooth',block:'start'}); }
  function closeEditor(){ planningSelectedCategories=[];planningCategoryTypes={}; $('planningEditorPanel').classList.add('hidden'); $('planningSessionForm').reset();planningBlockDraft=[];planningStandaloneForceDraft=[];renderStandaloneForce([]);$('planningStandaloneForceEditor').classList.add('hidden');$('planningMultiBlockToggle').checked=false;$('planningMultiBlockEditor').classList.add('hidden');$('planningDetailsWrap').classList.remove('hidden');renderPlanningBlocks([]); $('planningSpecialty').value='Libre'; $('planningActualDurationWrap').classList.add('hidden'); $('planningDistanceWrap').classList.add('hidden'); $('planningDistanceKm').value=''; $('planningHrZonesWrap').classList.add('hidden'); $('planningRpeWrap').classList.add('hidden'); $('planningSessionRpe').value=''; syncPlanningChoiceButtons();editingId=null; }
  function fillWodSelect(){const select=$('planningWodSource');if(!select)return;const current=select.value;const list=(window.wods||[]).filter(w=>w.collection!=='ELODIE');select.innerHTML='<option value="">— CRÉATION MANUELLE —</option>'+list.map(w=>`<option value="${esc(w.id)}">${esc(w.name)} · ${esc(w.type)}</option>`).join('');if(current)select.value=current;}
+ function renderHubDashboard(){
+  const now=new Date(),start=monday(now),end=addDays(start,6),today=dateKey(now);
+  const week=sessionsInRange(start,end),done=week.filter(x=>x.status==='DONE'),runDone=done.filter(x=>normalizeCategory(x.category)==='COURSE');
+  const km=runDone.reduce((sum,x)=>sum+Math.max(0,Number(x.distance_km||0)),0);
+  const mins=done.reduce((sum,x)=>sum+Math.max(0,Number(x.actual_duration_minutes||0)),0);
+  const set=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
+  set('hubPlannedCount',String(week.length));set('hubPlannedDetail',`${week.filter(x=>x.status==='PLANNED').length} à faire · cette semaine`);
+  set('hubDoneCount',String(done.length));set('hubDoneDetail',`Sur ${week.length} séance(s) programmée(s)`);
+  set('hubRunDistance',km.toLocaleString('fr-FR',{maximumFractionDigits:1})+' km');set('hubRunDetail',`${runDone.length} séance(s) CAP réalisée(s)`);
+  set('hubTrainingTime',minutesLabel(mins));set('hubTrainingDetail','Durée réelle des séances validées');
+  const days=Array.from({length:7},(_,i)=>{const d=addDays(start,i),key=dateKey(d),items=week.filter(x=>x.session_date===key);return {d,planned:items.length,done:items.filter(x=>x.status==='DONE').length};});
+  const max=Math.max(1,...days.map(x=>x.planned));
+  const chart=$('hubWeekChart');if(chart)chart.innerHTML=days.map(x=>`<div class="hub-day-column"><div class="hub-day-bars"><i class="hub-day-bar" title="${x.planned} prévue(s)" style="height:${x.planned?Math.max(5,x.planned/max*100):3}%"></i><i class="hub-day-bar done" title="${x.done} réalisée(s)" style="height:${x.done?Math.max(5,x.done/max*100):3}%"></i></div><span class="hub-day-label">${new Intl.DateTimeFormat('fr-FR',{weekday:'short'}).format(x.d).replace('.','')}</span></div>`).join('');
+  const upcoming=$('hubUpcomingSessions');if(upcoming){const items=week.filter(x=>x.status!=='CANCELLED').sort((a,b)=>a.session_date.localeCompare(b.session_date)).slice(0,6);upcoming.innerHTML=items.length?items.map(x=>{const d=new Date(x.session_date+'T12:00:00');const state=x.status==='DONE'?'RÉALISÉE':'À FAIRE';return `<div class="hub-session-row"><div><strong>${esc(x.title||x.session_type||categoryName(x.category))}</strong><small>${new Intl.DateTimeFormat('fr-FR',{weekday:'short',day:'2-digit',month:'short'}).format(d)} · ${esc(x.session_type||categoryName(x.category))}${x.duration_minutes?' · '+Number(x.duration_minutes)+' min':''}</small></div><span class="hub-session-state ${x.status==='DONE'?'done':''}">${state}</span></div>`;}).join(''):'<div class="hub-empty">Aucune séance programmée cette semaine.</div>';}
+ }
  function renderHubToday(){const host=$('hubTodaySession');if(!host)return;const today=dateKey(new Date());const todays=(sessions||[]).filter(x=>x.session_date===today&&x.status!=='CANCELLED').sort((a,b)=>(a.created_at||'').localeCompare(b.created_at||''));if(!todays.length){host.innerHTML='<strong>SÉANCE DU JOUR</strong><span>Aucune séance prévue aujourd’hui.</span>';return;}host.innerHTML='<strong>SÉANCE'+(todays.length>1?'S':'')+' DU JOUR</strong>'+todays.map(x=>{const type=x.session_type||categoryName(x.category);const duration=x.duration_minutes?` · ${Number(x.duration_minutes)} min`:'';const status=x.status==='DONE'?' · Réalisée':' · À faire';const details=planningCardExerciseText(x.details);return `<span class="hub-session-item"><b>${esc(x.title||type)}</b> — ${esc(type)}${duration}${status}${details?`<span class="hub-session-meta">${esc(details.split(/\r?\n/).slice(0,2).join(' · '))}</span>`:''}</span>`;}).join('');}
- async function refresh(){try{if(window.loadPlanningSessions){sessions=await window.loadPlanningSessions();}render();renderHubToday();fillWodSelect();$('planningStatus').textContent='Planning synchronisé avec Supabase.';}catch(e){$('planningStatus').textContent='Chargement du planning impossible : '+(e.message||e);}}
+ async function refresh(){try{if(window.loadPlanningSessions){sessions=await window.loadPlanningSessions();}render();renderHubToday();renderHubDashboard();fillWodSelect();$('planningStatus').textContent='Planning synchronisé avec Supabase.';}catch(e){$('planningStatus').textContent='Chargement du planning impossible : '+(e.message||e);}}
  $('planningPrevWeek').addEventListener('click',()=>{selectedDate=addDays(selectedDate,-7);render()});
  $('planningWeekSelector').addEventListener('click',e=>{const btn=e.target.closest('[data-week-start]');if(!btn)return;selectedDate=parseDate(btn.dataset.weekStart);render()});
  $('planningNextWeek').addEventListener('click',()=>{selectedDate=addDays(selectedDate,7);render()});
@@ -7626,6 +7736,7 @@ async function showLoggedIn() {
     await importCrossfitGirlsWods();
     const openedSharedWod = await openSharedWodFromLink();
     openPage(openedSharedWod ? "timer" : "homePage");
+    if (!openedSharedWod) loadGarmin().catch(error => console.warn("Chargement Garmin du HUB impossible :", error));
   } catch (error) {
     console.error("Erreur chargement WOD :", error);
     alert("Connexion réussie, mais impossible de charger les WOD. Vérifie les autorisations Supabase. Détail : " + error.message);
@@ -7660,6 +7771,21 @@ document.getElementById("logoutButton").addEventListener("click", async () => {
   showLoggedOut();
 });
 
+// Synthèse Garmin affichée dans le HUB : uniquement les données réellement reçues.
+window.renderHubGarmin = function(data){
+  const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+  if(!Array.isArray(data))return;
+  const now=new Date(),from=new Date(now);from.setDate(now.getDate()-6);from.setHours(0,0,0,0);
+  const recent=data.filter(a=>{const d=new Date(a.startTimeLocal||a.startTimeGMT||'');return !Number.isNaN(d.getTime())&&d>=from&&d<=now;});
+  const distance=recent.reduce((s,a)=>s+Math.max(0,Number(a.distance||0)),0)/1000;
+  const seconds=recent.reduce((s,a)=>s+Math.max(0,Number(a.duration||0)),0);
+  const hrs=recent.filter(a=>Number(a.averageHR)>0);const avg=hrs.length?Math.round(hrs.reduce((s,a)=>s+Number(a.averageHR),0)/hrs.length):null;
+  set('hubGarminActivities',String(recent.length));set('hubGarminDistance',distance.toLocaleString('fr-FR',{maximumFractionDigits:1})+' km');set('hubGarminDuration',Math.floor(seconds/3600)+' h '+String(Math.floor(seconds%3600/60)).padStart(2,'0'));
+  set('hubGarminHr',avg?avg+' bpm':'—');set('hubGarminStatus',`Actualisé · ${data.length} activité(s) reçue(s) · période des 7 derniers jours`);
+  const days=Array.from({length:7},(_,i)=>{const d=new Date(from);d.setDate(from.getDate()+i);const key=d.toISOString().slice(0,10);return {d,seconds:recent.filter(a=>(a.startTimeLocal||a.startTimeGMT||'').slice(0,10)===key).reduce((s,a)=>s+Number(a.duration||0),0)};});
+  const max=Math.max(1,...days.map(x=>x.seconds));const chart=document.getElementById('hubGarminChart');if(chart)chart.innerHTML=days.map(x=>`<div class="hub-garmin-day"><i title="${Math.round(x.seconds/60)} min" style="height:${x.seconds?Math.max(5,x.seconds/max*82):3}px"></i><small>${new Intl.DateTimeFormat('fr-FR',{weekday:'short'}).format(x.d).replace('.','')}</small></div>`).join('');
+};
+
 // Garmin : lecture via la fonction Supabase « garmin »
 async function loadGarmin() {
   const status = document.getElementById("garminStatus");
@@ -7689,6 +7815,7 @@ async function loadGarmin() {
   }
   status.className = "garmin-status ok";
   status.textContent = data.length + " activité(s)";
+  window.renderHubGarmin?.(data);
 }
 document.getElementById("garminRefresh").addEventListener("click", loadGarmin);
 document.querySelector('.tab[data-page="garminPage"]').addEventListener("click", loadGarmin);
@@ -8136,6 +8263,54 @@ function renderLibrary(){const q=norm($('movementSearch')?.value),cat=$('movemen
 </script>
 
 
+
+
+<script>
+// Point quotidien santé/récupération. Stockage local au navigateur : aucune donnée médicale n'est envoyée à Supabase.
+(function(){
+ const $=id=>document.getElementById(id), KEY='wodorel_readiness_v1';
+ const fields=['Sleep','Hrv','Rhr','Stress','Fatigue','Soreness','BaselineHrv','BaselineRhr'];
+ const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+ const readStore=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{"entries":{},"baseline":{}}')}catch{return {entries:{},baseline:{}}}};
+ const store=readStore();
+ const val=id=>{const el=$(id);return el?el.value.trim():''};
+ const num=id=>val(id)===''?null:Number(val(id));
+ const clamp=n=>Math.max(0,Math.min(100,n));
+ function scoreEntry(e,b){
+   if(e.sleep==null||e.hrv==null||e.rhr==null||e.stress==null||e.fatigue==null||e.soreness==null||!b.hrv||!b.rhr)return null;
+   const sleep=clamp(e.sleep/8*100), hrv=clamp((e.hrv/b.hrv)*100), rhr=clamp(100-Math.max(0,e.rhr-b.rhr)*8), stress=clamp(100-e.stress), fatigue=clamp((5-e.fatigue)*25), soreness=clamp((5-e.soreness)*25);
+   return Math.round(sleep*.20+hrv*.20+rhr*.15+stress*.15+fatigue*.15+soreness*.15);
+ }
+ function render(){
+   const date=todayKey(),entry=store.entries[date]||null,b=store.baseline||{};
+   if($('hubCheckinDate'))$('hubCheckinDate').textContent=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
+   if(entry){fields.slice(0,6).forEach(k=>{const el=$('hubInput'+k);if(el&&entry[k.toLowerCase()]!=null)el.value=entry[k.toLowerCase()]});}
+   if($('hubBaselineHrv')&&b.hrv)$('hubBaselineHrv').value=b.hrv;
+   if($('hubBaselineRhr')&&b.rhr)$('hubBaselineRhr').value=b.rhr;
+   const score=entry?scoreEntry(entry,b):null;
+   const set=(id,v)=>{if($(id))$(id).textContent=v};
+   set('hubHealthSleepValue',entry&&entry.sleep!=null?entry.sleep.toLocaleString('fr-FR')+' h':'—');
+   set('hubHealthHrvValue',entry&&entry.hrv!=null?entry.hrv+' ms':'—');
+   set('hubHealthRhrValue',entry&&entry.rhr!=null?entry.rhr+' bpm':'—');
+   set('hubHealthStressValue',entry&&entry.stress!=null?entry.stress+'/100':'—');
+   const badge=$('hubReadinessBadge'),meter=$('hubReadinessMeter'),recommend=$('hubSessionRecommendation');
+   if(score===null){set('hubReadinessScore','—');set('hubReadinessAdvice','Complète les six indicateurs et renseigne tes références habituelles de VFC et de FC au repos.');if(badge){badge.className='hub-readiness-badge neutral';badge.textContent='À RENSEIGNER'}if(meter)meter.style.width='0%';if(recommend)recommend.textContent='Pas encore assez de données pour estimer ta disponibilité. Utilise ton ressenti et les éventuels symptômes pour adapter la séance.';}
+   else{set('hubReadinessScore',String(score));const level=score>=80?'good':score>=60?'caution':'low';const label=score>=80?'DISPONIBILITÉ FAVORABLE':score>=60?'VIGILANCE':'RÉCUPÉRATION À PRIORISER';if(badge){badge.className='hub-readiness-badge '+level;badge.textContent=label}if(meter){meter.style.width=score+'%';meter.style.background=score>=80?'#28bd83':score>=60?'#f0a43b':'#e45c5c'}set('hubReadinessAdvice',score>=80?'Les indicateurs saisis sont globalement favorables. Maintiens la séance prévue si l’échauffement et les sensations sont normaux.':score>=60?'Certains indicateurs invitent à la prudence. Réévalue après l’échauffement et envisage de réduire le volume ou l’intensité.':'Plusieurs indicateurs sont défavorables. Privilégie la récupération ou une séance très légère, surtout en présence de symptômes ou de douleurs.');if(recommend)recommend.textContent=score>=80?'Tu peux envisager de maintenir la séance prévue, sous réserve de sensations normales à l’échauffement.':score>=60?'Option prudente : conserver le travail technique ou l’endurance facile et réduire les intervalles intenses / le volume si nécessaire.':'Option prudente : repos ou récupération active. Ne réalise pas une séance intense si la fatigue, la douleur ou un symptôme inhabituel persiste.';}
+   // Volumes du planning, calculés à partir des séances réellement présentes.
+   try{const list=Array.isArray(window.sessions)?window.sessions:(typeof sessions!=='undefined'?sessions:[]);const from=new Date();from.setHours(0,0,0,0);from.setDate(from.getDate()-6);const recent=list.filter(x=>{const d=new Date((x.session_date||'')+'T12:00:00');return !Number.isNaN(d.getTime())&&d>=from&&x.status!=='CANCELLED'});const planned=recent.filter(x=>x.status!=='DONE').reduce((n,x)=>n+Number(x.duration_minutes||0),0),done=recent.filter(x=>x.status==='DONE').reduce((n,x)=>n+Number(x.actual_duration_minutes||x.duration_minutes||0),0);set('hubLoadPlanned',planned?Math.round(planned)+' min':'—');set('hubLoadDone',done?Math.round(done)+' min':'—');const last=list.filter(x=>x.status==='DONE').sort((a,b)=>String(b.session_date||'').localeCompare(String(a.session_date||'')))[0];set('hubLoadLast',last?new Intl.DateTimeFormat('fr-FR',{day:'2-digit',month:'2-digit'}).format(new Date(last.session_date+'T12:00:00')):'—');}catch{}
+ }
+ $('hubSaveCheckin')?.addEventListener('click',()=>{
+   const e={sleep:num('hubInputSleep'),hrv:num('hubInputHrv'),rhr:num('hubInputRhr'),stress:num('hubInputStress'),fatigue:num('hubInputFatigue'),soreness:num('hubInputSoreness')};
+   const b={hrv:num('hubBaselineHrv'),rhr:num('hubBaselineRhr')};
+   const required=[e.sleep,e.hrv,e.rhr,e.stress,e.fatigue,e.soreness,b.hrv,b.rhr];
+   if(required.some(v=>v===null||!Number.isFinite(v))){$('hubCheckinMessage').textContent='Complète tous les champs et les deux valeurs de référence.';return;}
+   if(e.sleep<0||e.sleep>16||e.hrv<=0||e.rhr<25||e.rhr>120||e.stress<0||e.stress>100||e.fatigue<1||e.fatigue>5||e.soreness<1||e.soreness>5||b.hrv<=0||b.rhr<25||b.rhr>120){$('hubCheckinMessage').textContent='Vérifie les valeurs saisies.';return;}
+   store.baseline=b;store.entries[todayKey()]=e;localStorage.setItem(KEY,JSON.stringify(store));$('hubCheckinMessage').textContent='Point quotidien enregistré sur cet appareil.';render();
+ });
+ $('hubResetCheckin')?.addEventListener('click',()=>{delete store.entries[todayKey()];localStorage.setItem(KEY,JSON.stringify(store));fields.slice(0,6).forEach(k=>{const el=$('hubInput'+k);if(el)el.value=''});$('hubCheckinMessage').textContent='Point du jour effacé.';render();});
+ render();
+})();
+</script>
 
 </body>
 </html>
