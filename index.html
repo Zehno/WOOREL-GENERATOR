@@ -2758,6 +2758,16 @@ input,select,textarea{border-radius:10px;background:var(--input-bg);border-color
 #homePage .hx-manual>summary{cursor:pointer;padding:13px 15px;border:1px dashed var(--border);border-radius:12px;font-weight:800}
 @media(max-width:900px){#homePage .hx-two{grid-template-columns:1fr}}
 </style>
+<style>
+.meso-box{margin:0 0 16px}
+.meso-card{border:1px solid #3a4146;border-left:4px solid #35a9dc;border-radius:8px;background:#252a2e;padding:11px 13px;margin-bottom:8px;color:#f2f4f5}
+.meso-card small{display:block;color:#98a2aa;font-size:11px;margin-top:4px}
+.meso-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.meso-bar{height:5px;border-radius:9px;background:#3a4146;margin-top:8px;overflow:hidden}.meso-bar i{display:block;height:100%;background:#35a9dc}
+.meso-form{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:8px}
+.meso-form label{flex:1;min-width:130px;font-size:10px;font-weight:900;color:#98a2aa}
+.meso-box button{width:auto;padding:8px 11px;font-size:11px}
+</style>
 </head>
 
 <body>
@@ -3570,6 +3580,7 @@ input,select,textarea{border-radius:10px;background:var(--input-bg);border-color
       </div>
     </div>
 
+    <div class="meso-box" data-meso-view="week"></div>
     <div class="planning-week-layout">
       <aside class="planning-week-sidebar" aria-label="Navigation des semaines">
         <div class="planning-week-sidebar-title">SEMAINES DU MOIS</div>
@@ -3605,6 +3616,7 @@ input,select,textarea{border-radius:10px;background:var(--input-bg);border-color
 
   <div class="panel planning-calendar-panel hidden" id="planningMonthPanel">
     <div class="planning-toolbar"><div class="planning-week-title"><div id="planningMonthViewTitle">MOIS</div><span>Vue d’ensemble des séances et de la charge programmée</span></div><div class="planning-navigation"><button class="secondary" id="planningMonthPrev" type="button">‹</button><button class="secondary planning-today-btn" id="planningMonthToday" type="button">CE MOIS</button><button class="secondary" id="planningMonthNext" type="button">›</button></div></div>
+    <div class="meso-box" data-meso-view="month"></div>
     <div class="planning-month-summary" id="planningMonthSummary"></div>
     <div class="planning-work-legend"><i></i> Journée de travail</div>
     <div class="planning-month-grid" id="planningMonthGrid"></div>
@@ -3612,6 +3624,7 @@ input,select,textarea{border-radius:10px;background:var(--input-bg);border-color
 
   <div class="panel planning-calendar-panel hidden" id="planningYearPanel">
     <div class="planning-toolbar"><div class="planning-week-title"><div id="planningYearViewTitle">SAISON</div><span>Répartition annuelle des entraînements</span></div><div class="planning-navigation"><button class="secondary" id="planningYearPrev" type="button">‹</button><button class="secondary planning-today-btn" id="planningYearToday" type="button">CETTE ANNÉE</button><button class="secondary" id="planningYearNext" type="button">›</button></div></div>
+    <div class="meso-box" data-meso-view="year"></div>
     <div class="planning-year-summary" id="planningYearSummary"></div>
     <div class="planning-year-grid" id="planningYearGrid"></div>
   </div>
@@ -6916,7 +6929,7 @@ resetTimer();
  const monthLabel=d=>new Intl.DateTimeFormat('fr-FR',{month:'long',year:'numeric'}).format(d);
  const summaryCard=(label,value)=>`<div class="planning-summary-card"><span>${label}</span><strong>${value}</strong></div>`;
  function sessionsInRange(start,end){const a=dateKey(start),b=dateKey(end);return sessions.filter(x=>x.session_date>=a&&x.session_date<=b&&x.status!=='CANCELLED');}
- function renderPlanningMonth(){
+ function renderPlanningMonth(){renderMeso();
   const y=selectedDate.getFullYear(),m=selectedDate.getMonth(),first=new Date(y,m,1,12),last=new Date(y,m+1,0,12),gridStart=monday(first),gridEnd=addDays(monday(last),6),items=sessionsInRange(first,last),done=items.filter(x=>x.status==='DONE');
   $('planningMonthViewTitle').textContent=monthLabel(first).toUpperCase();
   $('planningMonthSummary').innerHTML=summaryCard('SÉANCES PROGRAMMÉES',items.length)+summaryCard('SÉANCES RÉALISÉES',done.length)+summaryCard('VOLUME PRÉVU',minutesLabel(items.reduce((a,x)=>a+Number(x.duration_minutes||0),0)))+summaryCard('DISTANCE COURSE',done.filter(x=>normalizeCategory(x.category)==='COURSE').reduce((a,x)=>a+Number(x.distance_km||0),0).toLocaleString('fr-FR',{maximumFractionDigits:1})+' km');
@@ -6928,7 +6941,7 @@ resetTimer();
   }
   $('planningMonthGrid').innerHTML=heads+cells;
  }
- function renderPlanningYear(){const y=selectedDate.getFullYear(),all=sessionsInRange(new Date(y,0,1,12),new Date(y,11,31,12)),done=all.filter(x=>x.status==='DONE');$('planningYearViewTitle').textContent='SAISON '+y;$('planningYearSummary').innerHTML=summaryCard('SÉANCES PROGRAMMÉES',all.length)+summaryCard('SÉANCES RÉALISÉES',done.length)+summaryCard('TEMPS RÉALISÉ',minutesLabel(done.reduce((a,x)=>a+Number(x.actual_duration_minutes||0),0)))+summaryCard('COURSE À PIED',done.filter(x=>normalizeCategory(x.category)==='COURSE').reduce((a,x)=>a+Number(x.distance_km||0),0).toLocaleString('fr-FR',{maximumFractionDigits:1})+' km');const counts=Array.from({length:12},(_,m)=>{const a=new Date(y,m,1,12),b=new Date(y,m+1,0,12),arr=sessionsInRange(a,b),completed=arr.filter(x=>x.status==='DONE'),mins=arr.reduce((v,x)=>v+Number(x.duration_minutes||0),0);return {m,arr,completed,mins};});const max=Math.max(1,...counts.map(x=>x.arr.length));$('planningYearGrid').innerHTML=counts.map(x=>`<button type="button" class="planning-year-month" data-year-month="${x.m}"><h3>${monthLabel(new Date(y,x.m,1,12))}</h3><div class="planning-year-month-stats"><span>${x.arr.length} séance(s)</span><span>${x.completed.length} réalisée(s)</span></div><div class="planning-year-bar"><span style="width:${Math.round(x.arr.length/max*100)}%"></span></div><div class="planning-year-month-stats" style="margin-top:8px"><span>${minutesLabel(x.mins)} planifiées</span><span>${x.arr.filter(a=>a.status==='PLANNED').length} à venir</span></div></button>`).join('');}
+ function renderPlanningYear(){renderMeso();const y=selectedDate.getFullYear(),all=sessionsInRange(new Date(y,0,1,12),new Date(y,11,31,12)),done=all.filter(x=>x.status==='DONE');$('planningYearViewTitle').textContent='SAISON '+y;$('planningYearSummary').innerHTML=summaryCard('SÉANCES PROGRAMMÉES',all.length)+summaryCard('SÉANCES RÉALISÉES',done.length)+summaryCard('TEMPS RÉALISÉ',minutesLabel(done.reduce((a,x)=>a+Number(x.actual_duration_minutes||0),0)))+summaryCard('COURSE À PIED',done.filter(x=>normalizeCategory(x.category)==='COURSE').reduce((a,x)=>a+Number(x.distance_km||0),0).toLocaleString('fr-FR',{maximumFractionDigits:1})+' km');const counts=Array.from({length:12},(_,m)=>{const a=new Date(y,m,1,12),b=new Date(y,m+1,0,12),arr=sessionsInRange(a,b),completed=arr.filter(x=>x.status==='DONE'),mins=arr.reduce((v,x)=>v+Number(x.duration_minutes||0),0);return {m,arr,completed,mins};});const max=Math.max(1,...counts.map(x=>x.arr.length));$('planningYearGrid').innerHTML=counts.map(x=>`<button type="button" class="planning-year-month" data-year-month="${x.m}"><h3>${monthLabel(new Date(y,x.m,1,12))}</h3><div class="planning-year-month-stats"><span>${x.arr.length} séance(s)</span><span>${x.completed.length} réalisée(s)</span></div><div class="planning-year-bar"><span style="width:${Math.round(x.arr.length/max*100)}%"></span></div><div class="planning-year-month-stats" style="margin-top:8px"><span>${minutesLabel(x.mins)} planifiées</span><span>${x.arr.filter(a=>a.status==='PLANNED').length} à venir</span></div></button>`).join('');}
  function renderWeekSelector(){
   const month=new Date(selectedDate.getFullYear(),selectedDate.getMonth(),1,12);
   const monthEnd=new Date(selectedDate.getFullYear(),selectedDate.getMonth()+1,0,12);
@@ -6982,8 +6995,58 @@ resetTimer();
   }
   return bits.join(' · ');
  }
+
+ // MÉSOCYCLES : nom, lundi de début, nombre de semaines (enregistrés dans ce navigateur)
+ const MESO_KEY='woorel_mesocycles_v1';
+ let mesos=[],mesoEdit=null;
+ try{const m=JSON.parse(localStorage.getItem(MESO_KEY)||'[]');if(Array.isArray(m))mesos=m;}catch(_){}
+ function mesoEnd(m){return addDays(parseDate(m.start),m.weeks*7-1);}
+ function mesoRange(view){
+  const y=selectedDate.getFullYear(),mo=selectedDate.getMonth();
+  if(view==='year')return [new Date(y,0,1,12),new Date(y,11,31,12)];
+  if(view==='month')return [new Date(y,mo,1,12),new Date(y,mo+1,0,12)];
+  const a=monday(selectedDate);return [a,addDays(a,6)];
+ }
+ function renderMeso(){
+  const fr=d=>d.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
+  document.querySelectorAll('.meso-box').forEach(box=>{
+   const view=box.dataset.mesoView,[a,b]=mesoRange(view);
+   const list=mesos.filter(m=>m.start<=dateKey(b)&&dateKey(mesoEnd(m))>=dateKey(a)).sort((x,y)=>x.start.localeCompare(y.start));
+   let html=list.map(m=>{
+    // semaine de référence : la semaine affichée, sinon la semaine actuelle
+    const ref=view==='week'?a:new Date();
+    const n=Math.floor(Math.round((monday(ref)-parseDate(m.start))/864e5)/7)+1;
+    const on=n>=1&&n<=m.weeks;
+    return `<div class="meso-card"><div class="meso-head"><strong>MÉSOCYCLE · ${esc(m.name)}${on?` — semaine ${n}/${m.weeks}`:''}</strong><button type="button" class="secondary" data-meso-edit="${esc(m.id)}" aria-label="Modifier ce mésocycle">✎</button></div><small>Du ${fr(parseDate(m.start))} au ${fr(mesoEnd(m))} · ${m.weeks} semaine(s)</small>${on?`<div class="meso-bar"><i style="width:${n/m.weeks*100}%"></i></div>`:''}</div>`;
+   }).join('');
+   if(mesoEdit&&mesoEdit.view===view){
+    const m=mesos.find(x=>x.id===mesoEdit.id);
+    html+=`<form class="meso-form"><label>NOM<input name="n" required maxlength="60" placeholder="Ex. : Développement VMA" value="${m?esc(m.name):''}"></label><label>DÉBUT<input name="s" type="date" required value="${m?m.start:dateKey(monday(a<=new Date()&&b>=new Date()?new Date():a))}"></label><label>SEMAINES<input name="w" type="number" min="1" max="26" required value="${m?m.weeks:4}"></label><button class="primary" type="submit">ENREGISTRER</button><button class="secondary" type="button" data-meso-cancel>ANNULER</button>${m?'<button class="secondary" type="button" data-meso-delete>SUPPRIMER</button>':''}</form>`;
+   }else html+=`<button type="button" class="secondary" data-meso-new>＋ ${list.length?'AUTRE':'DÉFINIR UN'} MÉSOCYCLE</button>`;
+   box.innerHTML=html;
+  });
+ }
+ function saveMesos(){try{localStorage.setItem(MESO_KEY,JSON.stringify(mesos));}catch(_){alert('Enregistrement impossible dans ce navigateur.');}mesoEdit=null;renderMeso();}
+ document.addEventListener('click',e=>{
+  const box=e.target.closest('.meso-box');if(!box)return;
+  const t=e.target.closest('button');if(!t)return;
+  const view=box.dataset.mesoView;
+  if(t.hasAttribute('data-meso-new')){mesoEdit={view,id:null};renderMeso();}
+  else if(t.dataset.mesoEdit){mesoEdit={view,id:t.dataset.mesoEdit};renderMeso();}
+  else if(t.hasAttribute('data-meso-cancel')){mesoEdit=null;renderMeso();}
+  else if(t.hasAttribute('data-meso-delete')&&confirm('Supprimer ce mésocycle ?')){mesos=mesos.filter(m=>m.id!==mesoEdit.id);saveMesos();}
+ });
+ document.addEventListener('submit',e=>{
+  if(!e.target.classList.contains('meso-form'))return;e.preventDefault();
+  const f=e.target.elements,id=mesoEdit.id||String(Date.now());
+  const m={id,name:f.n.value.trim(),start:dateKey(monday(parseDate(f.s.value))),weeks:Number(f.w.value)};
+  if(!m.name)return;
+  if(mesos.some(o=>o.id!==id&&o.start<=dateKey(mesoEnd(m))&&dateKey(mesoEnd(o))>=m.start)){alert('Ces dates chevauchent un autre mésocycle.');return;}
+  mesos=mesos.filter(o=>o.id!==id).concat(m);saveMesos();
+ });
  function render(){
   renderStats();
+  renderMeso();
   if(activePlanningView==='month')renderPlanningMonth();if(activePlanningView==='year')renderPlanningYear();
   renderWeekSelector();
   const start=monday(selectedDate),end=addDays(start,6),today=dateKey(new Date());
