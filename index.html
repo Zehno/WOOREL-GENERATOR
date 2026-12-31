@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#101419">
 <title>LES WODs D'OREL</title>
 
@@ -2767,6 +2767,63 @@ input,select,textarea{border-radius:10px;background:var(--input-bg);border-color
 .meso-form{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:8px}
 .meso-form label{flex:1;min-width:130px;font-size:10px;font-weight:900;color:#98a2aa}
 .meso-box button{width:auto;padding:8px 11px;font-size:11px}
+</style>
+<style>
+/* Barre latérale rétractable (écrans larges) */
+#navToggle{display:none}
+@media(min-width:761px){
+ #navToggle{display:block;position:fixed;z-index:130;top:50%;left:236px;width:28px;height:52px;padding:0;border-radius:8px;border:1px solid var(--border);background:var(--panel2);color:var(--text);font-size:18px;cursor:pointer}
+ body.nav-collapsed #navToggle{left:0}
+ body.nav-collapsed #appShell nav.tabs{display:none!important}
+ body.nav-collapsed #appShell>main{width:100%!important;margin-left:0!important}
+ body.nav-collapsed #appShell>header{margin-left:0!important;width:100%!important}
+ body.nav-collapsed #appShell .page{max-width:none}
+}
+/* Adaptation téléphone, portrait et paysage */
+@media(max-width:760px),(max-height:500px) and (max-width:950px){
+ html,body{max-width:100%;overflow-x:hidden}
+ #appShell>header,#appShell>main{min-width:0;max-width:100%!important}
+ #appShell .header-controls{flex-wrap:wrap;width:100%}
+
+ input,select,textarea{font-size:16px!important;max-width:100%;min-width:0}
+ #appShell .planning-view-tabs-new{display:grid;grid-template-columns:1fr 1fr}
+ #appShell .planning-week-layout{grid-template-columns:minmax(0,1fr)}
+ #appShell .planning-week-content{min-width:0}
+ #appShell .planning-week{grid-template-columns:minmax(0,1fr);min-width:0}
+ #appShell .planning-day-column{min-height:0}
+ #appShell .planning-month-summary,#appShell .planning-year-summary{grid-template-columns:1fr 1fr}
+ #appShell .planning-month-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;min-width:0}
+ #appShell .planning-month-grid>*{min-width:0;overflow:hidden}
+ #appShell .planning-month-cell{padding:3px}
+ #appShell .planning-month-cell>div:first-child{flex-direction:column;align-items:stretch!important;gap:2px!important}
+ #appShell .planning-month-cell-number{text-align:center}
+ #appShell .ui-mode-toggle{display:none}
+ #appShell .planning-month-cell .planning-work-toggle,#appShell .planning-month-cell .planning-shift-toggle{font-size:7px;padding:2px}
+ #appShell .planning-month-preview span{display:none}
+ #appShell .planning-month-cell .planning-partner-shifts{flex-direction:column;align-items:stretch;gap:2px}
+ #appShell .planning-month-cell .planning-partner-shifts>*,#appShell .planning-month-cell .planning-work-toggle{min-width:0;max-width:100%;overflow:hidden;gap:1px;justify-content:center}
+ #appShell .planning-month-cell .work-check{display:none}
+}
+@media(max-width:760px){
+ #appShell nav.tabs{justify-content:flex-start;flex-wrap:nowrap}
+ #appShell nav.tabs .tab{flex:0 0 74px}
+ #appShell nav.tabs .tab-text{white-space:normal;line-height:1.15}
+}
+</style>
+<style>
+/* Téléphone : menu entier visible et tableaux affichés en fiches */
+@media(max-width:760px){
+ #appShell nav.tabs{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));max-height:none;overflow:visible;padding:4px 3px calc(4px + env(safe-area-inset-bottom));gap:2px}
+ #appShell nav.tabs .tab{min-height:46px;min-width:0;padding:3px 1px}
+ #appShell nav.tabs .tab-text{font-size:7.5px}
+ #appShell>main{padding-bottom:calc(130px + env(safe-area-inset-bottom))!important}
+ #appShell table.m-cards,#appShell table.m-cards tbody,#appShell table.m-cards tr,#appShell table.m-cards td{display:block;width:100%!important;min-width:0!important}
+ #appShell table.m-cards thead,#appShell table.m-cards tr:has(>th){display:none}
+ #appShell table.m-cards tr{padding:9px 10px;border-bottom:1px solid var(--border)}
+ #appShell table.m-cards td{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:3px 0!important;border:0!important;text-align:right;white-space:normal}
+ #appShell table.m-cards td[data-label]::before{content:attr(data-label);color:var(--muted);font-size:10px;font-weight:800;text-align:left;flex:0 0 38%}
+ #appShell table.m-cards td[colspan]{display:block;text-align:left}
+}
 </style>
 </head>
 
@@ -8437,5 +8494,27 @@ function renderLibrary(){const q=norm($('movementSearch')?.value),cat=$('movemen
 })();
 </script>
 
+<button type="button" id="navToggle"></button>
+<script>
+(()=>{const b=document.getElementById('navToggle'),shell=document.getElementById('appShell');
+ shell.appendChild(b);
+ const set=c=>{document.body.classList.toggle('nav-collapsed',c);b.textContent=c?'›':'‹';b.title=c?'Afficher le menu':'Masquer le menu';b.setAttribute('aria-label',b.title);b.setAttribute('aria-expanded',String(!c));};
+ let c=false;try{c=localStorage.getItem('woorel_nav_collapsed')==='1';}catch(_){}
+ set(c);
+ b.addEventListener('click',()=>{const n=!document.body.classList.contains('nav-collapsed');set(n);try{localStorage.setItem('woorel_nav_collapsed',n?'1':'0');}catch(_){}});
+})();
+</script>
+<script>
+// Recopie les titres de colonnes dans les cellules, pour l'affichage en fiches sur téléphone
+(()=>{const shell=document.getElementById('appShell');
+ const run=()=>shell.querySelectorAll('table').forEach(t=>{
+  const heads=[...t.querySelectorAll('tr')].find(r=>r.querySelector('th'));if(!heads)return;
+  const names=[...heads.children].map(c=>c.textContent.trim());
+  t.classList.add('m-cards');
+  t.querySelectorAll('tr').forEach(r=>[...r.children].forEach((c,i)=>{if(c.tagName==='TD'&&!c.colSpan.valueOf().toString().match(/^[2-9]|^\d\d/)&&names[i]&&c.dataset.label!==names[i])c.dataset.label=names[i];}));
+ });
+ run();new MutationObserver(run).observe(shell,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>
