@@ -2928,6 +2928,85 @@ input,select,textarea{border-radius:10px;background:var(--input-bg);border-color
   </div>
 
   <div class="hx-actions"><button type="button" class="primary" data-hub-page="planningPage">+ Ajouter une activité</button><button type="button" class="secondary" data-hub-page="timer">Lancer le chrono</button><button type="button" class="secondary" data-hub-page="veloSessionsPage">Séances vélo</button></div>
+<section class="hub-dashboard-panel" id="suivi">
+<span class="hub-eyebrow">SUIVI QUOTIDIEN</span><h2>FORME &amp; CHARGE</h2>
+<div id="svEtat" class="sv-etat"></div>
+<div class="sv-grid">
+<label>DATE<input type="date" id="sv_date"></label>
+<label>SOMMEIL (h)<input type="number" id="sv_som" min="0" max="16" step="0.1"></label>
+<label>FC AU REPOS<input type="number" id="sv_fc" min="25" max="150"></label>
+<label>VFC (ms)<input type="number" id="sv_vfc" min="5" max="300"></label>
+<label>FATIGUE (1-5)<input type="number" id="sv_fat" min="1" max="5"></label>
+<label>DOULEURS (1-5)<input type="number" id="sv_dou" min="1" max="5"></label>
+</div>
+<button type="button" class="primary" id="svJour">ENREGISTRER MA JOURNÉE</button>
+<h3>AJOUTER UNE SÉANCE</h3>
+<div class="sv-grid">
+<label>DURÉE (min)<input type="number" id="sv_dur" min="1" max="900"></label>
+<label>EFFORT RESSENTI (1-10)<input type="number" id="sv_rpe" min="1" max="10"></label>
+</div>
+<button type="button" class="primary" id="svSeance">AJOUTER LA SÉANCE</button>
+<button type="button" class="secondary" id="svRepos">JOUR DE REPOS / EFFACER LES SÉANCES</button>
+<p id="svMsg" role="status"></p>
+<div class="sv-grid"><label>GRAPHIQUES<select id="svPer"><option value="7">7 jours</option><option value="28" selected>4 semaines</option><option value="365">1 an</option></select></label></div>
+<div id="svGraphs"></div>
+<button type="button" class="secondary" id="svExport">SAUVEGARDER MES DONNÉES</button>
+<label class="sv-imp">RESTAURER UNE SAUVEGARDE<input type="file" id="svImport" accept=".json"></label>
+</section>
+<style>
+#homePage .hub-health-panel{display:none!important}
+.sv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0}
+.sv-grid label,.sv-imp{font-size:10px;font-weight:900;color:var(--muted)}
+#suivi button{width:auto;margin:0 6px 6px 0}
+.sv-etat{border:1px solid var(--border);border-left:5px solid var(--c,#888);border-radius:8px;padding:12px;margin-top:10px}
+.sv-etat strong{display:block;color:var(--c);font-size:17px}
+.sv-g{margin:14px 0;font-size:12px}.sv-g svg{width:100%;height:110px;display:block}
+</style>
+<script>
+(()=>{
+const KEY='woorel_suivi_v1',$=i=>document.getElementById(i);
+let db={};try{db=JSON.parse(localStorage.getItem(KEY))||{};}catch(_){}
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const ago=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return iso(d);};
+const load=k=>db[k]?.charge||0;
+const sum=(from,n)=>{let t=0;for(let i=from;i<from+n;i++)t+=load(ago(i));return t;};
+const avg=(key,n)=>{const v=[];for(let i=0;i<n;i++){const x=db[ago(i)]?.[key];if(x!=null)v.push(x);}return v.length?v.reduce((a,b)=>a+b,0)/v.length:null;};
+const fields=['som','fc','vfc','fat','dou'];
+function save(msg){try{localStorage.setItem(KEY,JSON.stringify(db));$('svMsg').textContent=msg;}catch(_){$('svMsg').textContent='Enregistrement impossible.';}draw();}
+function etat(){
+ const first=Object.keys(db).filter(k=>db[k].charge!=null).sort()[0];
+ const days=first?Math.round((new Date(ago(0))-new Date(first))/864e5)+1:0;
+ const a=sum(0,7),c=sum(0,28)/4,r=c?a/c:0;
+ let col='#888',t='Historique en construction',d=`${Math.min(days,28)}/28 jours. Notez chaque séance pour obtenir votre état.`;
+ if(days>=28&&c){[col,t,d]=r<0.8?['#35a9dc','Charge en baisse','Récupération ou désentraînement.']:r<=1.3?['#4caf50','Charge équilibrée','Vous êtes proche de votre rythme habituel.']:r<=1.5?['#ff9800','Charge élevée','Surveillez la récupération.']:['#f44336','Pic de charge','Prévoyez du repos ou des séances faciles.'];d+=` Ratio 7 j / 4 sem. : ${r.toFixed(2)}.`;}
+ const w=[],fc=avg('fc',7),fb=avg('fc',28),v=avg('vfc',7),vb=avg('vfc',28),som=avg('som',7);
+ if(days>=28&&fc&&fc>fb+4)w.push('FC au repos en hausse');
+ if(days>=28&&v&&v<vb*0.9)w.push('VFC en baisse');
+ if(som&&som<7)w.push('sommeil inférieur à 7 h');
+ if(avg('fat',3)>=4)w.push('fatigue élevée');
+ if(avg('dou',3)>=4)w.push('douleurs importantes');
+ $('svEtat').style.setProperty('--c',col);
+ $('svEtat').innerHTML=`<strong>${t}</strong>${d}<br>Charge 7 jours : <b>${a}</b> · Moyenne hebdo sur 4 semaines : <b>${Math.round(c)}</b>${w.length?`<br>⚠ À surveiller : ${w.join(', ')}.`:''}`;
+}
+function graph(title,key,n){
+ const pts=[];for(let i=n-1;i>=0;i--){const x=db[ago(i)]?.[key];if(x!=null)pts.push([n-1-i,x]);}
+ if(!pts.length)return `<div class="sv-g"><b>${title}</b> : aucune donnée</div>`;
+ const ys=pts.map(p=>p[1]),lo=Math.min(...ys),hi=Math.max(...ys),m=ys.reduce((a,b)=>a+b,0)/ys.length;
+ const X=x=>5+x*590/(n-1),Y=y=>hi===lo?55:100-(y-lo)*90/(hi-lo);
+ return `<div class="sv-g"><b>${title}</b> · moyenne ${m.toFixed(1)} · min ${lo} · max ${hi}<svg viewBox="0 0 600 110" preserveAspectRatio="none" role="img" aria-label="${title}"><line x1="0" x2="600" y1="${Y(m)}" y2="${Y(m)}" stroke="#888" stroke-dasharray="6"/><path fill="none" stroke="#35a9dc" stroke-width="3" stroke-linecap="round" d="${pts.map((p,i)=>(i?'L':'M')+X(p[0])+' '+Y(p[1])).join('')}${pts.length===1?'h.1':''}"/></svg></div>`;
+}
+function draw(){etat();const n=+$('svPer').value;$('svGraphs').innerHTML=[['Charge par jour','charge'],['Sommeil (h)','som'],['FC au repos','fc'],['VFC (ms)','vfc'],['Fatigue','fat'],['Douleurs','dou']].map(g=>graph(g[0],g[1],n)).join('');}
+function fill(){fields.forEach(f=>$('sv_'+f).value=db[$('sv_date').value]?.[f]??'');}
+function day(){const k=$('sv_date').value;if(!k||k>ago(0)){$('svMsg').textContent='Choisissez une date passée ou celle du jour.';return null;}return db[k]||(db[k]={});}
+$('sv_date').value=ago(0);$('sv_date').onchange=fill;$('svPer').onchange=draw;
+$('svJour').onclick=()=>{const bad=fields.find(f=>!$('sv_'+f).checkValidity()&&!$('sv_'+f).validity.stepMismatch);if(bad){$('svMsg').textContent='Une valeur est hors limites.';return;}const d=day();if(!d)return;fields.forEach(f=>{const v=$('sv_'+f).value;if(v==='')delete d[f];else d[f]=+v;});save('Journée enregistrée.');};
+$('svSeance').onclick=()=>{const m=+$('sv_dur').value,r=+$('sv_rpe').value;if(!(m>0&&r>=1&&r<=10)){$('svMsg').textContent='Indiquez la durée et un effort de 1 à 10.';return;}const d=day();if(!d)return;d.charge=(d.charge||0)+Math.round(m*r);$('sv_dur').value=$('sv_rpe').value='';save(`Séance ajoutée. Charge du jour : ${d.charge}`);};
+$('svRepos').onclick=()=>{const d=day();if(!d||(d.charge&&!confirm('Effacer la charge de ce jour ?')))return;d.charge=0;save('Jour noté en repos.');};
+$('svExport').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='suivi-'+ago(0)+'.json';a.click();};
+$('svImport').onchange=async e=>{try{const o=JSON.parse(await e.target.files[0].text());if(!o||Array.isArray(o))throw 0;for(const[k,v]of Object.entries(o)){if(!/^\d{4}-\d\d-\d\d$/.test(k))continue;const c={};[...fields,'charge'].forEach(f=>{if(Number.isFinite(v?.[f]))c[f]=v[f];});db[k]=c;}fill();save('Sauvegarde restaurée.');}catch(_){$('svMsg').textContent='Fichier non reconnu.';}};
+fill();draw();
+})();
+</script>
 <section class="hub-health-panel" aria-labelledby="hubReadinessTitle">
     <div class="hub-panel-heading">
       <div><span class="hub-eyebrow">RÉCUPÉRATION · INDICATEURS QUOTIDIENS</span><h2 id="hubReadinessTitle">ÉTAT DE FORME</h2></div>
@@ -3006,7 +3085,7 @@ input,select,textarea{border-radius:10px;background:var(--input-bg);border-color
       <div class="hub-load-indicators"><div><span>VOLUME PROGRAMMÉ</span><strong id="hubLoadPlanned">—</strong></div><div><span>VOLUME RÉALISÉ</span><strong id="hubLoadDone">—</strong></div><div><span>DERNIÈRE SÉANCE</span><strong id="hubLoadLast">—</strong></div></div>
       <div class="hub-load-note">Les durées proviennent du planning lorsqu'elles sont renseignées. Elles ne constituent pas une mesure physiologique de charge interne.</div>
     </section>
-    <section class="hub-dashboard-panel">
+    <section class="hub-dashboard-panel" hidden>
       <div class="hub-panel-heading"><div><span class="hub-eyebrow">DÉCISION DU JOUR</span><h2>PRÉPARER MA SÉANCE</h2></div></div>
       <div id="hubSessionRecommendation" class="hub-session-recommendation">La séance du jour et ton état de forme apparaîtront ici après saisie des indicateurs.</div>
       <div class="hub-readiness-reminder">Un score bas n'impose pas automatiquement le repos : tiens compte des symptômes, de la douleur, de la qualité du mouvement et de ton ressenti. En cas de signe inhabituel ou inquiétant, ne force pas.</div>
