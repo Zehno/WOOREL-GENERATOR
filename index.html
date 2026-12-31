@@ -2825,6 +2825,16 @@ input,select,textarea{border-radius:10px;background:var(--input-bg);border-color
  #appShell table.m-cards td[colspan]{display:block;text-align:left}
 }
 </style>
+<style>
+/* Transitions douces : se rejouent à chaque fois qu'un écran réapparaît */
+@media(prefers-reduced-motion:no-preference){
+ @keyframes douce-entree{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+ @keyframes douce-fondu{from{opacity:0}to{opacity:1}}
+ .page.active,.planning-calendar-panel:not(.hidden),.planning-stats-panel:not(.hidden),#planningEditorPanel:not(.hidden){animation:douce-entree .35s ease-out}
+ .page.active .panel:not(.hidden),.modal-card,.meso-form,#authScreen,#appShell{animation:douce-fondu .35s ease-out}
+ html{scroll-behavior:smooth}
+}
+</style>
 </head>
 
 <body>
