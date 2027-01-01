@@ -2901,6 +2901,7 @@ input,select,textarea{border-radius:10px;background:var(--input-bg);border-color
   <button class="tab tab-home" data-page="homePage"><span class="tab-icon">⌂</span><span class="tab-text">ACCUEIL</span></button>
   <button class="tab" data-page="planningPage"><span class="tab-icon">▦</span><span class="tab-text">PLANNING</span></button>
   <button class="tab" data-page="capSessionsPage"><span class="tab-icon">🏃</span><span class="tab-text">SÉANCES CAP</span></button>
+  <button class="tab" data-page="creationPage"><span class="tab-icon">✨</span><span class="tab-text">CRÉATION</span></button>
   <button class="tab" data-page="veloSessionsPage"><span class="tab-icon">🚴</span><span class="tab-text">SÉANCES VÉLO</span></button>
   <button class="tab" data-page="vmaPage"><span class="tab-icon">↗</span><span class="tab-text">VMA &amp; ALLURES</span></button>
   <button class="tab" data-page="libraryPage"><span class="tab-icon">▤</span><span class="tab-text">BIBLIOTHÈQUE WOD</span></button>
@@ -3205,6 +3206,12 @@ fill();draw();
 <div class="panel"><h2>REPÈRES POUR CONSTRUIRE UNE SÉANCE</h2><div class="cap-method-grid"><div class="cap-method"><strong>Échauffement</strong><span>15 à 20 min faciles, mobilité dynamique et quelques accélérations progressives avant les séances intenses.</span></div><div class="cap-method"><strong>Corps de séance</strong><span>Choisir une qualité principale. Éviter d’empiler plusieurs séances très exigeantes dans le même entraînement.</span></div><div class="cap-method"><strong>Récupération</strong><span>Adapter la récupération à l’objectif : courte et active au seuil, plus longue pour la vitesse et les efforts très intenses.</span></div><div class="cap-method"><strong>Retour au calme</strong><span>5 à 10 min de footing facile, puis mobilité douce si nécessaire.</span></div></div><div class="cap-note">Les % VMA sont des repères, pas des valeurs universelles. L’allure au seuil et les allures de compétition doivent être ajustées à partir des chronos et des capacités réelles de soutien.</div></div>
 </section>
 
+<section id="creationPage" class="page">
+<div class="panel"><h2>CRÉER MA SÉANCE</h2><p class="muted">Choisis un type de séance : le volume et les allures sont calculés selon ton niveau.</p>
+<div class="karvonen-input-grid"><div class="field"><label for="crType">TYPE DE SÉANCE</label><select id="crType"></select></div><div class="field"><label for="crLevel">MON NIVEAU</label><select id="crLevel"><option value="0">Débutant</option><option value="1">Intermédiaire</option><option value="2">Confirmé</option></select></div><div class="field"><label for="crVma">MA VMA (KM/H)</label><input type="number" id="crVma" min="7" max="25" step="0.1" value="" inputmode="decimal"></div><div class="field"><label for="crWeek">KM PAR SEMAINE (moyenne du dernier mois)</label><input type="number" id="crWeek" min="0" max="250" step="0.1" value="" inputmode="decimal"></div><div class="field"><label for="crLong">PLUS LONGUE SORTIE RÉCENTE (min)</label><input type="number" id="crLong" min="0" max="300" step="0.1" value="" inputmode="decimal"></div><div class="field"><label for="crGoal">OBJECTIF DE COURSE</label><select id="crGoal"><option value="95">5 km</option><option value="90">10 km</option><option value="83">Semi-marathon</option><option value="78">Marathon</option></select></div><div class="field"><label for="crForm">FORME DU JOUR</label><select id="crForm"><option value="ok">En forme</option><option value="tired">Fatigué</option><option value="pain">Douleur ou malade</option></select></div><div class="field"><label for="crRecent">SÉANCE INTENSE DANS LES 48 H ?</label><select id="crRecent"><option value="0">Non</option><option value="1">Oui</option></select></div></div>
+<button type="button" class="primary" id="crGo">GÉNÉRER MA SÉANCE</button></div>
+<div class="panel" id="crOut" aria-live="polite" hidden></div>
+</section>
 <!-- BIBLIOTHEQUE -->
 <section id="veloSessionsPage" class="page">
   <div class="planning-page-heading"><div><div class="planning-eyebrow">CYCLING LIBRARY · TRIATHLON S ET M</div><h2>SÉANCES VÉLO</h2><p class="muted">Séances spécifiques vélo, avec leur intensité en pourcentage de FTP.</p></div></div>
@@ -8620,6 +8627,93 @@ function renderLibrary(){const q=norm($('movementSearch')?.value),cat=$('movemen
   t.querySelectorAll('tr').forEach(r=>[...r.children].forEach((c,i)=>{if(c.tagName==='TD'&&!c.colSpan.valueOf().toString().match(/^[2-9]|^\d\d/)&&names[i]&&c.dataset.label!==names[i])c.dataset.label=names[i];}));
  });
  run();new MutationObserver(run).observe(shell,{childList:true,subtree:true});
+})();
+</script>
+<script>
+(()=>{
+const $=i=>document.getElementById(i);
+// [séries, répétitions, effort, unité, récup (s)] pour un niveau intermédiaire ; nombre seul = minutes en continu
+const S={'Endurance fondamentale (EF)':50,'Endurance active (EA)':[1,3,600,'s',120],'Endurance modérée':30,'Sortie longue (SL)':90,'Sortie longue progressive':70,'Sortie longue avec blocs':80,'Footing de récupération':35,'Footing d’assimilation':40,
+'30/30':[2,8,30,'s',30],'20/20':[2,10,20,'s',20],'15/15':[2,10,15,'s',15],'10/10':[2,10,10,'s',10],'200 m':[1,10,200,'m',70],'300 m':[1,8,300,'m',80],'400 m':[1,10,400,'m',80],'500 m':[1,8,500,'m',105],'600 m':[1,6,600,'m',105],'800 m':[1,5,800,'m',135],'1000 m':[1,5,1000,'m',135],'1200 m':[1,4,1200,'m',135],'1500 m':[1,4,1500,'m',165],'1600 m':[1,3,1600,'m',165],'2000 m':[1,3,2000,'m',120],'3000 m':[1,2,3000,'m',150],'4000 m':[1,2,4000,'m',180],'5000 m':[1,2,5000,'m',210],
+'Seuil continu':20,'Seuil fractionné court':[1,4,300,'s',75],'Seuil fractionné long':[1,3,600,'s',120],'Seuil progressif':[1,3,480,'s',120],'Seuil haut':[1,3,360,'s',120],'Seuil bas':[1,2,900,'s',150],'Tempo run':27,'Cruise intervals':[1,5,360,'s',75],
+'Lignes droites':[1,6,100,'m',55],'Accélérations progressives':[1,8,80,'m',75],'Sprint court':[1,6,30,'m',150],'Sprint en côte':[1,8,10,'s',90],'Gammes athlétiques':[4,3,30,'m',40],'Travail de foulée':[1,6,100,'m',55],'Vitesse gestuelle':[1,8,15,'s',55],'Relâchement':[1,6,80,'m',55],
+'Côte courte':[1,10,10,'s',105],'Côte moyenne':[1,8,30,'s',105],'Côte longue':[1,6,60,'s',120],'Côte très longue':[1,5,180,'s',165],'Côte en continu':15,'Côte progressive':[1,6,45,'s',105],'Côtes en descente':[1,6,60,'s',150],
+'Allure 5 km':[1,5,1000,'m',150],'Allure 10 km':[1,3,2000,'m',150],'Allure semi-marathon':[1,3,3000,'m',150],'Allure marathon':[1,2,5000,'m',240],'Allure compétition progressive':30,'Simulation compétition':[1,2,3000,'m',180],'Negative split':40,'Spécifique fatigue':45,
+'Fartlek':[1,10,60,'s',60],'Fartlek pyramidal':[1,7,150,'s',90],'Progressif':45,'Alternance d’allures':[1,5,120,'s',180],'Course en nature':60,'Trail':90,'Run & intervals':[1,4,1000,'m',150],'Brick training':20,
+'EF 45–60 min':50,'Sortie longue 1 h 15':75,'400 à 600 m':[1,8,500,'m',105],'800 à 1000 m':[1,5,900,'m',135],'Seuil 3 × 10 min':[1,3,600,'s',120],'Tempo 20–30 min':25,'Course sous fatigue':[1,4,1000,'m',120]};
+const info={};
+document.querySelectorAll('#capSessionsPage .cap-family').forEach(f=>{
+ const title=f.querySelector('h3').textContent;
+ if(title.startsWith('09'))return;
+ const g=document.createElement('optgroup');g.label=title.slice(5);
+ f.querySelectorAll('tbody tr').forEach(tr=>{const c=[...tr.cells].map(x=>x.textContent.trim());if(!(c[0] in S))return;
+  const key=title.slice(0,2)+c[0];info[key]={fam:+title.slice(0,2),name:c[0],pct:c[1],goal:c[2]};g.append(new Option(c[0],key));});
+ $('crType').append(g);
+});
+const ids=['crLevel','crVma','crWeek','crLong','crGoal'],K='woorel_creation_v1';
+try{const s=JSON.parse(localStorage.getItem(K))||{};ids.forEach(i=>{if(s[i]!=null)$(i).value=s[i];});}catch(_){}
+if(!$('crVma').value){let v;try{v=localStorage.getItem('wodFactoryVMA');}catch(_){}$('crVma').value=v||$('vmaInput')?.value||'';}
+function ratio(){try{const d=JSON.parse(localStorage.getItem('woorel_suivi_v1'))||{};const day=n=>{const x=new Date();x.setDate(x.getDate()-n);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;};
+ const old=Object.keys(d).filter(k=>d[k].charge!=null).sort()[0];if(!old||old>day(27))return 0;
+ let a=0,c=0;for(let i=0;i<28;i++){const v=d[day(i)]?.charge||0;c+=v;if(i<7)a+=v;}return c?a/(c/4):0;}catch(_){return 0;}}
+const mmss=s=>{s=Math.round(s);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;};
+const dur=s=>s<60?`${s} s`:s%60?`${Math.floor(s/60)} min ${s%60}`:`${s/60} min`;
+function show(html){$('crOut').hidden=false;$('crOut').innerHTML=html;$('crOut').scrollIntoView({behavior:'smooth',block:'nearest'});}
+$('crGo').onclick=()=>{
+ const vma=+$('crVma').value,week=+$('crWeek').value,long=+$('crLong').value,lv=+$('crLevel').value;
+ if(!(vma>=7&&vma<=25)||$('crWeek').value===''||!(week>=0&&week<=250)||!(long>0))return show('<p>Renseigne ta VMA (7 à 25), tes km par semaine et ta plus longue sortie récente.</p>');
+ try{localStorage.setItem(K,JSON.stringify(Object.fromEntries(ids.map(i=>[i,$(i).value]))));}catch(_){}
+ if($('crForm').value==='pain')return show('<h2>REPOS CONSEILLÉ</h2><p>Douleur ou maladie : pas de course aujourd’hui. Si cela persiste, consulte un professionnel de santé.</p>');
+ let x=info[$('crType').value],S0=S[x.name];const notes=[],r=ratio();
+ let easy=Array.isArray(S0)?false:(x.fam===1||/EF|Sortie|nature|Trail/.test(x.name));
+ const tired=$('crForm').value==='tired'||r>1.3;
+ if(!easy&&($('crRecent').value==='1'||r>1.5)){notes.push(`« ${x.name} » remplacée par un footing facile : ${r>1.5?'ta charge récente est en pic':'séance intense il y a moins de 48 h'}.`);x={fam:1,name:'Footing de récupération',pct:'55–65 %',goal:'Récupérer'};S0=35;easy=true;}
+ if(tired)notes.push('Volume réduit d’un quart et intensité abaissée (fatigue ou charge élevée).');
+ const n=(x.pct.match(/\d+/g)||[]).map(Number),f=tired?0.15:[0.2,0.5,0.8][lv];
+ let pct=n.length>1?n[0]+(n[1]-n[0])*f:(/cible|effort/.test(x.pct)?+$('crGoal').value-(tired?5:0):null);
+ if(x.name==='Allure 5 km')pct=tired?92:96;
+ const speed=p=>vma*p/100, pace=p=>mmss(3600/speed(p))+' /km', km=(sec,p)=>speed(p)*sec/3600;
+ const vol=[0.7,1,1.15][lv]*(tired?0.75:1), steps=[];let total=0,dist=0,rpe=easy?3:7;
+ const add=(label,text,sec,p)=>{steps.push([label,text]);total+=sec;dist+=km(sec,p);};
+ const hill=x.fam===6, feel=x.fam===5||hill||pct===null;
+ const wu=week<20?600:lv?1200:900, cd=week<20?300:600;
+ if(!easy)add('Échauffement',`${wu/60} min faciles (${pace(62)}), mobilité, 3 accélérations progressives`,wu,62);
+ if(Array.isArray(S0)){
+  let [sets,reps,w,u,rec]=S0;reps=Math.max(3,Math.round(reps*vol));
+  if(tired&&sets>1&&x.name!=='Gammes athlétiques')sets=1;
+  const p=pct||90, one=u==='s'?w:w/1000/speed(p)*3600;
+  if(!feel){const share=p>=95?0.10:p>=85?0.15:0.25,cap=Math.max(1.5,week*share),min=sets>1?4:2;
+   let cut=false;while(reps>min&&sets*reps*km(one,p)>cap){reps--;cut=true;}
+   if(sets>1&&sets*reps*km(one,p)>cap){sets=1;cut=true;}
+   if(cut)notes.push(`Répétitions limitées pour rester adaptées à tes ${week} km par semaine.`);}
+  const eff=u==='m'?`${w} m`:dur(w);
+  const target=feel?(hill?'en côte, effort soutenu mais foulée propre':'vif et relâché, sans forcer au maximum'):`à ${pace(p)} (${Math.round(p)} % VMA, soit ${u==='m'?mmss(one)+' par répétition':(speed(p)*w/3.6).toFixed(0)+' m environ'})`;
+  let text=`${sets>1?sets+' × ':''}${reps} × ${eff} ${target}. Récupération : ${hill?'redescente en marchant, ':''}${dur(rec)}${sets>1?' ; 3 min entre les séries':''}`;
+  if(x.name==='Fartlek pyramidal'){reps=7;text=`${tired||!lv?'1-2-3-2-1':'1-2-3-4-3-2-1'} min à ${pace(p)}, 1 à 2 min de trot entre les efforts`;}
+  if(x.name==='Run & intervals'||x.name==='Course sous fatigue')text+='. Ajoute un exercice fonctionnel léger avant chaque course';
+  const count=x.name==='Fartlek pyramidal'?(tired||!lv?4:6.4):sets*reps;
+  add('Corps de séance',text,count*one,feel?75:p);
+  total+=(count-1)*rec;dist+=km((count-1)*rec,55);rpe=feel?6:p>=95?8:7;
+ }else{
+  let min=S0*vol;const long1=/Sortie longue|Trail/.test(x.name);
+  const p=pct||(x.name==='Côte en continu'?75:70);
+  if(easy){const lim=Math.max(20,long*1.1),maxKm=Math.max(3,week*(long1?0.4:0.35));
+   const before=min;min=Math.min(min,lim,maxKm/speed(p)*60);min=Math.max(20,min);
+   if(min<before-1)notes.push('Durée limitée selon ton volume hebdomadaire et ta plus longue sortie (+10 % maximum).');}
+  else{const cap=Math.max(2,week*(p>=85?0.15:0.25));min=Math.min(min,cap/speed(p)*60);}
+  min=Math.max(10,Math.round(min/5)*5);const s=min*60,lo=n[0]||65,hi=n[1]||p;
+  if(/progressi|Negative/i.test(x.name)){const a=n.length>1?lo:p-10,b=n.length>1?a+(hi-a)*(tired?0.5:[0.6,0.8,1][lv]):p+3;
+   [a,(a+b)/2,b].forEach((q,i)=>add(`Tiers ${i+1}`,`${dur(s/3)} à ${pace(q)}`,s/3,q));}
+  else if(x.name==='Sortie longue avec blocs'){const blk=Math.round(min/8);add('Début',`${min-3*blk-4} min à ${pace(65)}`,(min-3*blk-4)*60,65);add('Blocs',`3 × ${blk} min à ${pace(75)}, 2 min de trot entre les blocs`,(3*blk+4)*60,74);}
+  else if(x.name==='Spécifique fatigue'){add('Endurance',`${min-15} min à ${pace(65)}`,(min-15)*60,65);const d=Math.min(3,Math.max(1,Math.round(week*0.08)));add('Allure cible',`${d} km à ${pace(p)}`,d/speed(p)*3600,p);}
+  else{if(x.name==='Brick training')add('Vélo',`${[30,45,60][lv]} min faciles, puis transition de 2 min`,0,0);add(hill?'Montée':'Course',`${min} min à ${hill?'effort régulier en côte':pace(p)}`,s,p);}
+  if(!easy)rpe=7;
+ }
+ if(!easy)add('Retour au calme',`${cd/60} min très faciles (${pace(58)})`,cd,58);
+ if(week&&dist>week*0.45)notes.push('Cette séance pèse lourd dans ta semaine : allège les autres sorties ou choisis un footing.');
+ show(`<h2>${x.name.toUpperCase()}</h2><p class="muted">${x.goal}</p>`+steps.map(([a,b])=>`<div class="cap-method" style="margin:8px 0"><strong>${a}</strong><span style="font-size:14px">${b}</span></div>`).join('')+
+ `<p><b>Total estimé : ${Math.round(total/60)} min · ${dist.toFixed(1)} km</b> · effort visé ${rpe}/10</p>`+notes.map(t=>`<p class="muted">⚠ ${t}</p>`).join('')+'<p class="muted">Repères indicatifs : ralentis ou arrête en cas de douleur ou d’essoufflement anormal.</p>');
+};
 })();
 </script>
 </body>
